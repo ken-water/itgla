@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Pool } from "pg";
 import { adminCredentialRedirect, daysFromUrl, hash, isMeaningfulVisitor, parseLogLine, passwordDigest, publicPagePaths, safeEqual } from "./lib.mjs";
+import { reclassifyDownloads } from "./download-classification.mjs";
 import { lookupGeo } from "./geo.mjs";
 import { createGoogleAuth } from "./google-auth.mjs";
 
@@ -314,6 +315,13 @@ async function overview(days) {
        coalesce(sum(event_count) filter (where event_name='download_page_view'),0)::int as download_page_views,
        count(distinct visitor_key) filter (where event_name='download_page_view')::int as download_page_visitors,
        coalesce(sum(event_count) filter (where event_name='download_failure'),0)::int as download_failures,
+       coalesce(sum(event_count) filter (where event_name='download_probe'),0)::int as download_probes,
+       coalesce(sum(event_count) filter (where event_name='download_metadata'),0)::int as download_metadata,
+       coalesce(sum(event_count) filter (where event_name='download_checksum_success'),0)::int as checksum_requests,
+       coalesce(sum(event_count) filter (where event_name='download_checksum_failure'),0)::int as checksum_failures,
+       coalesce(sum(event_count) filter (where event_name='download_partial'),0)::int as partial_requests,
+       coalesce(sum(event_count) filter (where event_name='download_cancelled'),0)::int as cancelled_requests,
+       coalesce(sum(event_count) filter (where event_name='download_other'),0)::int as other_package_requests,
        coalesce(sum(event_count) filter (where event_name='page_error'),0)::int as errors,
        max(occurred_at) as latest_event_at
      from itgla_report_events($1) where occurred_at >= now() - ($1::int * interval '1 day')
@@ -426,7 +434,7 @@ async function downloadEvents(days) {
      from analytics_events
      where occurred_at >= now() - ($1::int * interval '1 day')
        and visitor_quality='meaningful'
-       and event_name in ('download_page_view','download_success','download_failure','download')
+       and (left(event_name,9)='download_' or event_name='download')
      order by occurred_at desc limit 200`,
     [days],
   );
@@ -439,7 +447,7 @@ async function downloadEventPage(days, cursor = null) {
      from analytics_events
      where occurred_at >= now() - ($1::int * interval '1 day')
        and visitor_quality='meaningful'
-       and event_name in ('download_page_view','download_success','download_failure','download')
+       and (left(event_name,9)='download_' or event_name='download')
        and ($2::bigint is null or (occurred_at,id) <
          (select occurred_at,id from analytics_events where id=$2::bigint))
      order by occurred_at desc,id desc limit 26`,
@@ -890,6 +898,8 @@ await pool.query(
   `update analytics_events set visitor_quality='probe'
    where visitor_quality <> 'probe' and lower(user_agent) ~ '(curl|wget|go-http-client|python|node([./ -]|$)|java|okhttp|opsprobe|bot|crawler|spider|scraper|ahrefs|semrush|dataforseo|seranking|gptbot|chatgpt-user|claudebot|anthropic-ai|amazonbot|censys|nutch|cms[- ]checker|webapp[- ]mapper)'`,
 );
+const reclassifiedDownloads = await reclassifyDownloads(pool);
+console.info(JSON.stringify({ event: "download_classification_updated", changed: reclassifiedDownloads }));
 await pool.query("delete from admin_sessions where expires_at <= now()");
 await ingestAccessLog();
 await refreshReportSnapshots();
@@ -906,7 +916,7 @@ setInterval(() => {
        ip_address=null, country_code=null, country_name=null, region=null, city=null,
        latitude=null, longitude=null, timezone=null, asn=null, organization=null, isp=null, geo_source=null
      where occurred_at < now() - ($1::int * interval '1 day')
-       and event_name in ('page_view','download_page_view','download_success','download_failure','download')`,
+       and (event_name='page_view' or left(event_name,9)='download_' or event_name='download')`,
     [config.geoRetentionDays],
   );
   void pool.query("delete from analytics_events where occurred_at < now() - ($1::int * interval '1 day')", [config.retentionDays]);

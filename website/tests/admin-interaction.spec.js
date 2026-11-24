@@ -113,3 +113,14 @@ test('Downloads separates request counts from unique visitors and plots both uni
  await page.locator('#downloads-trend summary').click();await expect(page.locator('#downloads-trend tbody tr').first().locator('td').nth(2)).toHaveText('18');
  await page.locator('#download-visitors-trend summary').click();await expect(page.locator('#download-visitors-trend tbody tr').first().locator('td').nth(2)).toHaveText('10');
 });
+
+test('Downloads distinguishes scans, HEAD, checksums and partial transfers from package failures',async({page})=>{
+ await page.route('**/admin/api/overview?*',route=>route.fulfill({json:{days:30,page_views:100,unique_visitors:20,downloads:10,download_page_views:30,download_failures:1,partial_requests:2,cancelled_requests:3,other_package_requests:4,checksum_requests:5,checksum_failures:6,download_metadata:7,download_probes:87,errors:0}}));
+ await page.route('**/admin/api/download-events-page?*',route=>route.fulfill({json:{events:[{id:'1',event_name:'download_probe',path:'/downloads/.env',method:'GET',status_code:404,bytes_sent:100,occurred_at:'2026-11-24T00:00:00Z'}],next_cursor:null}}));
+ await page.goto('http://127.0.0.1:4174/admin');await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.getByRole('tab',{name:'Downloads',exact:true}).click();
+ const cards=page.locator('#download-request-metrics strong');
+ await expect(cards).toHaveText(['30','10','1','20','2','3','5','6','7','87','4']);
+ await expect(page.locator('#downloads-events')).toContainText('Invalid path / scan');
+ await expect(page.getByText('They do not confirm that the entire file was received or installed.',{exact:false})).toBeVisible();
+});

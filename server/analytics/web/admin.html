@@ -102,7 +102,7 @@
 
         <section class="tab-panel" id="panel-downloads" role="tabpanel" aria-labelledby="tab-downloads" data-panel="downloads" hidden>
           <h2 class="download-section-title">Download requests — counts</h2>
-          <p class="muted">Every recorded request counts, including repeat downloads, retries and range requests. A successful response does not confirm a completed installation.</p>
+          <p class="muted">Successful download requests count package GET responses with HTTP 200, including repeats and retries. They do not confirm that the entire file was received or installed. Partial / resume responses (206), client cancellations (499), HEAD checks, checksum requests and invalid paths are listed separately; they do not inflate successful or failed package downloads.</p>
           <section id="download-request-metrics" class="metrics" aria-label="Download request counts"></section>
           <h2 class="download-section-title">Download visitors — unique visitors</h2>
           <p class="muted">Each anonymous visitor is counted once per metric in the selected period. One visitor can make several download requests.</p>

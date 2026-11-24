@@ -1,7 +1,7 @@
 create table if not exists analytics_events (
     id bigserial primary key,
     event_key text not null unique,
-    event_name text not null check (event_name in ('page_view', 'download_page_view', 'download_success', 'download_failure', 'download', 'page_error')),
+    event_name text not null check (event_name in ('page_view', 'download_page_view', 'download_success', 'download_failure', 'download', 'page_error', 'download_probe', 'download_metadata', 'download_checksum_success', 'download_checksum_failure', 'download_partial', 'download_cancelled', 'download_other')),
     path text not null,
     method text not null,
     status_code integer not null,
@@ -52,7 +52,7 @@ do $$
 begin
   alter table analytics_events drop constraint if exists analytics_events_event_name_check;
   alter table analytics_events add constraint analytics_events_event_name_check
-    check (event_name in ('page_view', 'download_page_view', 'download_success', 'download_failure', 'download', 'page_error'));
+    check (event_name in ('page_view', 'download_page_view', 'download_success', 'download_failure', 'download', 'page_error', 'download_probe', 'download_metadata', 'download_checksum_success', 'download_checksum_failure', 'download_partial', 'download_cancelled', 'download_other'));
 exception when duplicate_object then null;
 end $$;
 

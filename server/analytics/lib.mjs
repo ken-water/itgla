@@ -54,9 +54,26 @@ export function parseRequestLine(requestLine) {
   return { method: match[1], path: parsed.pathname };
 }
 
-export function eventName({ path, contentType, statusCode }) {
+// Match published ITGLA package names, not arbitrary files in /downloads/.
+const releasePath = "(?:v?\\d+\\.\\d+\\.\\d+(?:[-.][a-z0-9]+)*/)?";
+const packageName = "itgla-v?\\d+\\.\\d+\\.\\d+(?:[-.][a-z0-9]+)*-(?:windows|linux|macos)-(?:x86_64|aarch64|arm64)(?:-setup)?\\.(?:exe|msi|zip|deb|rpm|appimage|dmg|tar\\.gz)";
+const packagePath = new RegExp(`^/downloads/${releasePath}${packageName}$`, "i");
+const checksumPath = new RegExp(`^/downloads/${releasePath}(?:sha256sums(?:\\.txt)?|${packageName}\\.sha256)$`, "i");
+
+export function eventName({ path, contentType, statusCode, method = "GET" }) {
   if (path.startsWith("/admin") || path === "/healthz" || path.startsWith("/.well-known/")) return null;
-  if (path.startsWith("/downloads/")) return statusCode >= 400 ? "download_failure" : "download_success";
+  if (path.startsWith("/downloads/")) {
+    if (!packagePath.test(path) && !checksumPath.test(path)) return "download_probe";
+    if (method === "HEAD") return "download_metadata";
+    if (method !== "GET") return "download_probe";
+    if (checksumPath.test(path)) return statusCode >= 400 ? "download_checksum_failure" : "download_checksum_success";
+    if (statusCode === 499) return "download_cancelled";
+    if (statusCode >= 400) return "download_failure";
+    if (statusCode === 206) return "download_partial";
+    if (statusCode === 200) return "download_success";
+    return "download_other";
+  }
+  if (method !== "GET") return null;
   if (publicPagePaths.includes(path) && contentType?.startsWith("text/html")) {
     if (path === "/downloads.html" && statusCode < 400) return "download_page_view";
     return statusCode >= 400 ? "page_error" : "page_view";
@@ -87,6 +104,7 @@ export function parseLogLine(line, visitorSalt) {
       path: parsed.path,
       contentType: entry.content_type,
       statusCode,
+      method: parsed.method,
     });
     if (!name) return null;
     const userAgent = String(entry.user_agent || "").slice(0, 1000) || null;

@@ -103,7 +103,7 @@ function renderOverviewMetrics(overview) {
   renderMetrics("overview-metrics", [
     ["Page views (PV)", overview.page_views],
     ["Unique visitors (UV)", overview.unique_visitors],
-    ["Package downloads", overview.downloads],
+    ["Package responses (HTTP 200)", overview.downloads],
     ["Page errors", overview.errors],
   ]);
   renderMetrics("traffic-metrics", [["Page views (PV)", overview.page_views], ["Unique visitors (UV)", overview.unique_visitors]]);
@@ -111,7 +111,14 @@ function renderOverviewMetrics(overview) {
     ["Download page views", overview.download_page_views],
     ["Successful download requests", overview.downloads],
     ["Failed download requests", overview.download_failures],
-    ["Total package requests", Number(overview.downloads || 0) + Number(overview.download_failures || 0)],
+    ["Total package requests", Number(overview.downloads || 0) + Number(overview.download_failures || 0) + Number(overview.partial_requests || 0) + Number(overview.cancelled_requests || 0) + Number(overview.other_package_requests || 0)],
+    ["Partial / resume responses (206)", overview.partial_requests || 0],
+    ["Client closed requests (499)", overview.cancelled_requests || 0],
+    ["Checksum responses", overview.checksum_requests || 0],
+    ["Checksum request failures", overview.checksum_failures || 0],
+    ["Metadata checks (HEAD)", overview.download_metadata || 0],
+    ["Invalid paths / scan requests", overview.download_probes || 0],
+    ["Other package responses", overview.other_package_requests || 0],
   ]);
   renderMetrics("errors-metrics", [["Page errors", overview.errors]]);
   const eventTime = overview.latest_event_at ? `Latest event: ${formatTime(overview.latest_event_at)}` : "No traffic recorded yet";
@@ -272,9 +279,16 @@ function renderEvents(target, rows) {
 function renderDownloadEvents(target, rows) {
   const names = {
     download_page_view: "Download page visit",
-    download_success: "Download success",
+    download_success: "Package response (HTTP 200)",
+    download_probe: "Invalid path / scan",
+    download_metadata: "Metadata check (HEAD)",
+    download_checksum_success: "Checksum response",
+    download_checksum_failure: "Checksum request failed",
+    download_partial: "Partial / resume response (206)",
+    download_cancelled: "Client closed request (499)",
+    download_other: "Other package response",
     download_failure: "Download failed",
-    download: "Download success",
+    download: "Legacy package request",
   };
   element(target).innerHTML = table(rows, [
     ["Time", "occurred_at", formatTime],
