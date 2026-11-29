@@ -1,7 +1,7 @@
 {
   "name": "itgla-website",
   "private": true,
-  "version": "0.6.5",
+  "version": "0.6.6",
   "scripts": {
     "test": "npm run test:language && npm run test:footer && npm run test:plans && playwright test",
     "test:language": "node ../scripts/check-english-ui.mjs",

@@ -1,5 +1,8 @@
 [advisories]
 ignore = [
+    # Maintenance-only warning, not a known vulnerability. No patched chrono exists.
+    # Slint 1.18.1 owns this transitive dependency; owner ken-water, review by 2026-12-29.
+    { id = "RUSTSEC-2026-0543", reason = "Slint 1.18.1 core/window backends require chrono 0.4.45. The advisory reports upstream maintenance status for all versions, with no fixed release. ITGLA uses its own bounded date routines rather than a direct chrono API. Track Slint's replacement without disabling accessibility or changing the native UI stack during packaging." },
     # Same verified non-affected parser configuration as RUSTSEC-2026-0414 below.
     # Owner ken-water; reassess by 2026-11-24. See workspace implementation evidence.
     { id = "RUSTSEC-2026-0433", reason = "Slint i-slint-common 1.18.1 styled_text::parse_interpolated enables only ENABLE_STRIKETHROUGH. ITGLA has no direct Markdown parser and does not enable ENABLE_WIKILINKS or Options::all; the advisory explicitly excludes this configuration." },

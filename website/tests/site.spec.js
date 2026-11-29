@@ -24,7 +24,7 @@ for (const viewport of viewports) {
     await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/assets/itgla-overview-preview-20261122.webp");
     await expect(page.locator(".hero-product img")).toHaveAttribute("alt", /ITGLA desktop/);
     await expect(page.locator(".release-line")).toContainText("Free local desktop");
-    await expect(page.locator(".hero-note")).toContainText("ITGLA 0.6.5");
+    await expect(page.locator(".hero-note")).toContainText("ITGLA 0.6.6");
     await expect(page.locator(".nav-login")).toHaveText("Log in");
     await expect(page.locator(".nav-signup")).toHaveText("Sign up");
     await expect(page.getByRole("heading", { name: "Import your table" })).toBeHidden();
@@ -58,7 +58,7 @@ test("download page exposes current verified artifacts", async ({ page, request 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/downloads.html");
 
-  await expect(page.getByRole("heading", { name: "Download ITGLA v0.6.5" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Download ITGLA v0.6.6" })).toBeVisible();
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
   await expect(page.locator('link[href^="/marketing.css?v="]')).toHaveAttribute(
     "href",
@@ -71,7 +71,7 @@ test("download page exposes current verified artifacts", async ({ page, request 
   await expect(page.locator(".verify-guides details[open]")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Download EXE" })).toHaveAttribute(
     "href",
-    "https://itgla.com/downloads/v0.6.5/itgla-v0.6.5-windows-x86_64-setup.exe",
+    "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-windows-x86_64-setup.exe",
   );
 
   for (const name of ["Download ZIP", "Download DEB", "Download RPM", "Download AppImage", "Download Apple silicon DMG", "Download Intel DMG", "Download sha256sums"]) {
@@ -83,23 +83,23 @@ test("download page exposes current verified artifacts", async ({ page, request 
   );
   await page.goto("/release-notes.html");
   await expect(page.getByRole("heading", { name: "Release notes" })).toBeVisible();
-  await expect(page.getByText("v0.6.5 · November 29, 2026").first()).toBeVisible();
+  await expect(page.getByText("v0.6.6 · November 29, 2026").first()).toBeVisible();
   await expect(page.getByText("v0.3.29 · October 18, 2026")).toBeVisible();
   await expect(page.getByText("v0.3.28 · October 18, 2026")).toBeVisible();
   await expect(page.getByText("v0.0.1 · September 19, 2026")).toBeVisible();
 
   const artifacts = [
-    "itgla-v0.6.5-windows-x86_64-setup.exe",
-    "itgla-v0.6.5-windows-x86_64.zip",
-    "itgla-v0.6.5-linux-x86_64.deb",
-    "itgla-v0.6.5-linux-x86_64.rpm",
-    "itgla-v0.6.5-linux-x86_64.AppImage",
-    "itgla-v0.6.5-macos-arm64.dmg",
-    "itgla-v0.6.5-macos-x86_64.dmg",
+    "itgla-v0.6.6-windows-x86_64-setup.exe",
+    "itgla-v0.6.6-windows-x86_64.zip",
+    "itgla-v0.6.6-linux-x86_64.deb",
+    "itgla-v0.6.6-linux-x86_64.rpm",
+    "itgla-v0.6.6-linux-x86_64.AppImage",
+    "itgla-v0.6.6-macos-arm64.dmg",
+    "itgla-v0.6.6-macos-x86_64.dmg",
     "sha256sums",
   ];
   for (const artifact of artifacts) {
-    const response = await request.head(`${process.env.ITGLA_RELEASE_ORIGIN || ""}/downloads/v0.6.5/${artifact}`);
+    const response = await request.head(`${process.env.ITGLA_RELEASE_ORIGIN || ""}/downloads/v0.6.6/${artifact}`);
     expect(response.ok(), `${artifact} should be downloadable`).toBeTruthy();
     expect(Number(response.headers()["content-length"] ?? 0), `${artifact} should not be empty`).toBeGreaterThan(0);
   }
@@ -269,7 +269,7 @@ test("login and signup remain optional along the desktop download journey", asyn
   await page.getByRole("link", { name: "Sign up" }).click();
   await expect(page.locator(".account-boundary")).toContainText("does not sync your desktop inventory");
   await page.getByRole("link", { name: "Download the desktop app" }).click();
-  await expect(page.getByRole("heading", { name: "Download ITGLA v0.6.5" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Download ITGLA v0.6.6" })).toBeVisible();
 });
 
 test("download platform anchors and verification instructions are usable", async ({ page }) => {
@@ -327,7 +327,7 @@ for (const viewport of viewports) {
     await page.goto("/downloads.html");
     for (const [label, arch] of [["Apple silicon", "arm64"], ["Intel", "x86_64"]]) {
       await expect(page.getByRole("heading", { name: `macOS 14+ \u00b7 ${label}`, exact: true })).toBeVisible();
-      await expect(page.getByRole("link", { name: `Download ${label} DMG`, exact: true })).toHaveAttribute("href", `https://itgla.com/downloads/v0.6.5/itgla-v0.6.5-macos-${arch}.dmg`);
+      await expect(page.getByRole("link", { name: `Download ${label} DMG`, exact: true })).toHaveAttribute("href", `https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-${arch}.dmg`);
     }
     const downloads = page.locator(".package-row a");
     await expect(downloads).toHaveCount(7);

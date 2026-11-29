@@ -102,6 +102,7 @@ fn warn(report: &mut DiscoveryReport, warning: impl Into<String>) {
 }
 
 fn command(name: &str) -> Command {
+    #[cfg_attr(not(target_os = "windows"), allow(unused_mut))]
     let mut command = Command::new(name);
     #[cfg(target_os = "windows")]
     {

@@ -30,7 +30,7 @@ for (const width of [390, 768, 1440]) {
     });
     expect(ratio).toBeGreaterThanOrEqual(4.5);
     await page.goto("/getting-started.html#local-preview");
-    await expect(page.locator("#local-preview")).toContainText("current 0.6.5 desktop release includes");
+    await expect(page.locator("#local-preview")).toContainText("current 0.6.6 desktop release includes");
     await expect(page.locator("#local-preview")).toContainText("no closed-app notifications");
     expect(errors).toEqual([]);
   });

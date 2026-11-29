@@ -992,7 +992,7 @@ pub fn refresh(window: &AppWindow, repository: &Repository) -> Result<(), Storag
                 r.get::<_, i64>(0)?,
                 r.get::<_, i64>(1)?,
                 r.get::<_, i64>(2)?,
-                r.get::<_, usize>(3)?,
+                r.get::<_, u32>(3)?,
                 r.get::<_, String>(4)?,
             ))
         })?
@@ -1014,7 +1014,7 @@ pub fn refresh(window: &AppWindow, repository: &Repository) -> Result<(), Storag
                     "{}{} → {} → {}{}",
                     from.details.name,
                     if from.hidden { " [hidden]" } else { "" },
-                    labels.get(kind).unwrap_or(&"related to"),
+                    labels.get(kind as usize).unwrap_or(&"related to"),
                     to.details.name,
                     if to.hidden { " [hidden]" } else { "" }
                 )

@@ -3321,7 +3321,8 @@ impl Repository {
     pub fn create_backup(&self, path: &Path) -> Result<(), StorageError> {
         self.ensure_external_path(path)?;
         create_parent(path)?;
-        self.connection.backup(MAIN_DB, path, None)?;
+        self.connection
+            .backup(MAIN_DB, path, None::<fn(rusqlite::backup::Progress)>)?;
         validate_backup(path)
     }
 
@@ -3668,7 +3669,8 @@ impl Repository {
             return Ok(());
         };
         create_parent(&path)?;
-        self.connection.backup(MAIN_DB, &path, None)?;
+        self.connection
+            .backup(MAIN_DB, &path, None::<fn(rusqlite::backup::Progress)>)?;
         Ok(())
     }
 
@@ -4957,7 +4959,7 @@ mod tests {
         );
         assert_eq!(
             connection.query_row("SELECT count(*) FROM operational_inventory", [], |r| r
-                .get::<_, usize>(0))?,
+                .get::<_, u32>(0))? as usize,
             count
         );
         drop(connection);

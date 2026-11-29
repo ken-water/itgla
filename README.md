@@ -2,7 +2,7 @@
 
 ITGLA is a local-first desktop inventory for keeping server details easy to find and copy.
 
-Current version: `0.6.5`
+Current version: `0.6.6`
 
 ## Run
 

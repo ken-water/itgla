@@ -352,7 +352,11 @@ mod tests {
                 .map_or(0, |d| d.as_nanos())
         ));
         repo.connection.pragma_update(None, "user_version", 18)?;
-        repo.connection.backup(rusqlite::MAIN_DB, &path, None)?;
+        repo.connection.backup(
+            rusqlite::MAIN_DB,
+            &path,
+            None::<fn(rusqlite::backup::Progress)>,
+        )?;
         let reopened = Repository::open(path.clone())?;
         assert_eq!(reopened.endpoints(server)?[0].purpose, "Admin");
         drop(reopened);

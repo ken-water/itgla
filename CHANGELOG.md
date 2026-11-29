@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-## 0.6.5 - 2026-11-29
+## 0.6.6 - 2026-11-29
+
+- Upgrade bundled SQLite to 3.54.1 and URL parsing to 2.5.9 after pre-release dependency audit.
 
 - Simplify navigation to Overview, Assets, Asset map, Reminders and Settings, with asset types grouped under Assets.
 - Improve asset-map grouping, collapse, focus and bounded large-inventory browsing, keeping hosting servers in selected business context.

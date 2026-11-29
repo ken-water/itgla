@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "id": "release-066-20261129",
+  "task_class": "release",
+  "objective": "Build and publish ITGLA 0.6.6 desktop packages, matching website and optional upgrade reporting",
+  "scope": {
+    "include": [
+      "Cargo.toml",
+      "Cargo.lock",
+      "src/**",
+      "ui/**",
+      "website/**",
+      "server/analytics/**",
+      "deploy/nginx/itgla.conf",
+      "packaging/**",
+      "scripts/**",
+      "docs/**",
+      ".github/workflows/package-release.yml",
+      ".github/workflows/package-macos-intel.yml",
+      ".gitignore",
+      "README.md",
+      "CHANGELOG.md",
+      "deny.toml"
+    ],
+    "exclude": [
+      "user databases",
+      "VeloWrite",
+      "DNS",
+      "payments"
+    ]
+  },
+  "current_stage": "IMPLEMENT",
+  "stop_stage": "RELEASE",
+  "target_environment": "production",
+  "risk_flags": [
+    "production_release",
+    "production_data",
+    "public_endpoint",
+    "personal_data",
+    "dependency_change"
+  ],
+  "requested_actions": [
+    "local_read",
+    "local_edit",
+    "local_test",
+    "local_build",
+    "local_evidence",
+    "modify_ci",
+    "deploy_production",
+    "migrate_production"
+  ],
+  "authority": {
+    "allowed_actions": [
+      "local_read",
+      "local_edit",
+      "local_test",
+      "local_build",
+      "local_evidence",
+      "modify_ci",
+      "deploy_production",
+      "migrate_production"
+    ]
+  }
+}
