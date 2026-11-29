@@ -1,56 +1,56 @@
 {
   "schema": 1,
-  "version": "0.6.4",
+  "version": "0.6.6",
   "download_url": "https://itgla.com/downloads.html",
-  "summary": "ITGLA 0.6.4 is the latest published stable release.",
+  "summary": "ITGLA 0.6.6 improves asset navigation, direct copying, map focus, reviewed discovery and verified in-client updates. Back up your workspace before upgrading.",
   "packages": [
     {
       "platform": "windows",
       "arch": "x86_64",
       "format": "exe",
-      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-windows-x86_64-setup.exe",
-      "size": 14124242,
-      "sha256": "eff345ca3f54330a631ba0df2a3287a709942d932252784f14e1f0b928e663cf"
+      "url": "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-windows-x86_64-setup.exe",
+      "size": 10505235,
+      "sha256": "371ffadebd32e4968f42ad5034303e1ae83bb212675eeacc2c6a083d0e052f26"
     },
     {
       "platform": "linux",
       "arch": "x86_64",
       "format": "deb",
-      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-linux-x86_64.deb",
-      "size": 12671292,
-      "sha256": "817d0672c2bc81790a7f1ed36dcf444d9845bcd552b1d4154630e771ab4cdded"
+      "url": "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-linux-x86_64.deb",
+      "size": 13225912,
+      "sha256": "ded5fb53186c2cf4fa30df2a6bfdc4f8b07ef987c9026bb973458a2fb109d701"
     },
     {
       "platform": "linux",
       "arch": "x86_64",
       "format": "rpm",
-      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-linux-x86_64.rpm",
-      "size": 16702477,
-      "sha256": "ff3f74de73083167b3cdd6263328f0c3d0a8a7725632b5d64e6159107fcedd0a"
+      "url": "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-linux-x86_64.rpm",
+      "size": 17529125,
+      "sha256": "00a78e43ca27b3cb634264fffc5e2cbe1ece3ad4255e39c5a7046f293af72d32"
     },
     {
       "platform": "linux",
       "arch": "x86_64",
       "format": "appimage",
-      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-linux-x86_64.AppImage",
-      "size": 15968760,
-      "sha256": "b1efb8764efca4a57fbb5c2fbb903766fcc7bd3766f3b0ec62db443774fd8234"
+      "url": "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-linux-x86_64.AppImage",
+      "size": 16878072,
+      "sha256": "2d4bde2f87248d424c27da1570f9fd6ffe5bcd7525a34313819981f58ba53ffe"
     },
     {
       "platform": "macos",
       "arch": "aarch64",
       "format": "dmg",
-      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-macos-arm64.dmg",
-      "size": 12671526,
-      "sha256": "1ffe39645588d7a3a4ac49fdcb6d84f4fae60db7014cedfc5caf3df240bf8b09"
+      "url": "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-arm64.dmg",
+      "size": 13352316,
+      "sha256": "6d5b809d4c972fdc82c2c05ad50119b5914bee0b14ed7af10dc9a2c332ca2421"
     },
     {
       "platform": "macos",
       "arch": "x86_64",
       "format": "dmg",
-      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-macos-x86_64.dmg",
-      "size": 13527590,
-      "sha256": "9012c1b9522cd726945edadae9ce7e40995e2e45e0d1e56952b111697ea4f1f2"
+      "url": "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-x86_64.dmg",
+      "size": 14302808,
+      "sha256": "659a35d27956b1e3f8927b06658325bc70fc6ef2a3f9b0932f758b0f138bb96a"
     }
   ]
 }
