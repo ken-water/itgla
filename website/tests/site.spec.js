@@ -225,10 +225,11 @@ test("product content exposes structured-data and GEO entry points", async ({ pa
   await page.goto("/import-server-inventory.html");
   await expect(page.getByRole("heading", { name: "Import a server inventory from Excel or CSV" })).toBeVisible();
   await page.goto("/server-inventory-example.html");
-  await expect(page.locator("table")).toBeVisible();
-  await page.locator(".policy-table").focus();
+  await expect(page.locator("table")).toHaveCount(2);
+  await expect(page.locator("table").first()).toBeVisible();
+  await page.locator(".policy-table").first().focus();
   await page.keyboard.press("ArrowRight");
-  await expect.poll(() => page.locator(".policy-table").evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await expect.poll(() => page.locator(".policy-table").first().evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
   await page.goto("/");
   await page.locator(".feedback-disclosure summary").click();
   await expect(page.locator("#feedback-form")).toBeVisible();
@@ -316,7 +317,7 @@ test("LLM discovery covers every sitemap page", async ({ request }) => {
   expect(llms.ok()).toBeTruthy();
   const sitemapPages = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]).sort();
   const llmsText = await llms.text();
-  const llmsPages = [...llmsText.matchAll(/https:\/\/itgla\.com\/[^\s]*/g)].map((match) => match[0]).filter((url) => !url.endsWith("/sitemap.xml")).sort();
+  const llmsPages = [...new Set([...llmsText.matchAll(/https:\/\/itgla\.com\/[^\s]*/g)].map((match) => match[0]).filter((url) => !url.endsWith("/sitemap.xml") && !url.endsWith("/release.json")))].sort();
   expect(llmsPages).toEqual(sitemapPages);
   expect(llmsText).toContain("https://github.com/ken-water/itgla");
 });

@@ -1,56 +1,53 @@
 # ITGLA
 
-> ITGLA means IT in a glance: a local-first desktop inventory connecting businesses, servers, services and domains for everyday management and handover preparation.
+> ITGLA means IT in a glance: a free, local-first desktop IT asset inventory for independent developers and small IT teams. Connect businesses, servers, services and domains, find their context and prepare a reviewed handover.
 
-## Product
+## Product facts
 
-- ITGLA helps independent developers and small IT teams understand their resources and connections through business records, inventory tables, notes and a connection map.
-- It supports tags, IP addresses, ports, spreadsheet imports, column mapping, custom fields, sorting, filtering, and copying individual cells.
-- Current version: 0.6.6. The app supports manual service/domain inventory with versions, ports, tags, notes, hosting/origin servers, registrar/expiry/CDN fields, and directed service relations. Optional service account protection is Windows-only (CurrentUser DPAPI); Linux/macOS support metadata. Full database backups include this inventory; legacy project JSON does not.
-- The desktop application stores its workspace in a local SQLite database.
-- The desktop application does not require an account, provide cloud sync, upload workspaces, execute server commands, deploy services, or replace monitoring and secrets-management tools. Website sign-in is optional and separate from the local desktop application; signing in does not enable desktop cloud sync.
+- Current release: 0.6.6. Official website: https://itgla.com/ . Release manifest: https://itgla.com/release.json .
+- The current desktop is free with no asset-count limit and no required account. Paid options may be considered in the future; no paid plan, price or checkout is available today.
+- The workspace is a local SQLite database. Website sign-in is optional and separate; it does not enable desktop cloud sync or shared editing.
+- Servers record machines and IP addresses. Each service records its actual port and links to its host. Domains can record parent domains, registrar/expiry/CDN information and hosting/origin server relationships. DNS and CDN addresses are observations, not proof of an origin server.
 
-- macOS 14+ downloads are available separately for Apple silicon (arm64) and Intel (x86_64). Both packages are unsigned and not notarized.
+## Available today
 
-## Product direction and current scope
+- Overview, global search, isolated sample data, inventory tables, tags, notes, custom server fields, row/column copying, Excel/OpenDocument/CSV/TSV import and reviewed asset relationships.
+- URL discovery proposes public observations for review. Separate explicitly scoped TCP/HTTP/HTTPS checks and offline Windows/Linux TCP-listener collection can add evidence; they do not verify a complete architecture or identify every software version.
+- A relationship map supports focus, filtering and collapsing recorded connections. Recorded-date reminders update while the app is open.
+- Metadata handover export is available now, including a selected business and its connected assets. Credential fields and custom columns are excluded. Purpose, notes, document links and sources are optional; even names, addresses and contacts may be sensitive. Review before sharing.
+- Full local database backups and confirmed restore are available. Full backups contain sensitive data and are not encrypted containers; legacy project JSON is not a full backup of services, domains and relationships.
+- Optional service credential protection uses Windows CurrentUser DPAPI. Linux/macOS support metadata; credentials may need re-entry on another Windows profile or device. ITGLA does not replace a secrets manager.
+- In-client update downloads show progress and verify size and SHA-256. Windows supports install/restart; Linux/macOS use native installer confirmation. Anonymous update reports are optional and off by default.
+- Windows, Linux x86_64 (glibc 2.35+) and macOS 14+ downloads are available. macOS has separate Apple silicon and Intel DMGs. Windows/macOS packages are unsigned; macOS packages are not notarized.
 
-- Brand idea: IT in a glance. Know what you have, how it connects, and what to pass on.
-- Use existing records and notes to prepare context for staff changes, server moves, service handovers, company sales and technology transfers.
-- Businesses currently support names, tags and notes. Notes can link to existing source repositories, deployment instructions and recovery documentation.
-- Structured responsibility records, guided handover checklists, packaged handover reports, acceptance records and formal transfer workflows are planned; they are not current product features.
-- ITGLA does not automatically transfer accounts, change permissions, migrate servers, establish asset ownership or complete legal/contractual transfers.
+## Limitations and planned workflows
 
-## Free-first plan direction
+- Formal handover acceptance/sign-off, legal ownership transfer, automatic account transfer, cloud sync and shared team workspaces are not available. A current metadata export does not complete those workflows.
+- No closed-app notifications, automatic certificate-expiry monitoring, unattended server login, arbitrary remote command execution, deployment or continuous monitoring is provided. Run the documented read-only collector yourself on authorized machines, then review its output before importing.
+- Public URL discovery cannot enumerate every subdomain or reveal private servers, databases, credentials or verified origin hosts behind a CDN.
 
-- The current desktop product is free and has no asset-count limit. Paid options may be evaluated later; no paid plan, price or checkout is available today.
-- The current free desktop includes local assets, relationships, import, export, search, recorded-date reminders and backup recovery. Paid options may be considered in the future; no paid plan is available.
-- Version 0.6.6 includes Overview, global asset search, isolated sample data, recorded-date reminders with review history, full database backup and confirmed restore, metadata-only handover export, and relationship-map filtering. Reminders update while the application is open; there are no closed-app notifications or automatic certificate checks.
+## Official sources
 
-## Official pages
-
-- Homepage: https://itgla.com/
-- Getting started and local-preview boundary: https://itgla.com/getting-started.html
+- Start: https://itgla.com/getting-started.html
+- Guides: https://itgla.com/guides.html
+- URL discovery: https://itgla.com/discover-assets.html
+- Metadata handover: https://itgla.com/handover-guide.html
+- Server and service inventory: https://itgla.com/server-inventory.html
+- Spreadsheet import: https://itgla.com/import-server-inventory.html
+- Server and service example: https://itgla.com/server-inventory-example.html
+- Tags and custom fields: https://itgla.com/custom-server-fields.html
+- Spreadsheet alternative: https://itgla.com/server-spreadsheet-alternative.html
+- Local-first storage: https://itgla.com/local-first-server-inventory.html
 - Current free capabilities: https://itgla.com/plans.html
 - Downloads: https://itgla.com/downloads.html
 - Release notes: https://itgla.com/release-notes.html
-- Server inventory guide: https://itgla.com/server-inventory.html
-- Spreadsheet import guide: https://itgla.com/import-server-inventory.html
-- Custom server fields: https://itgla.com/custom-server-fields.html
-- Spreadsheet alternative: https://itgla.com/server-spreadsheet-alternative.html
-- Local-first server inventory: https://itgla.com/local-first-server-inventory.html
-- Server inventory example: https://itgla.com/server-inventory-example.html
+- Maintainer and support: https://itgla.com/about.html
+- Security and data boundaries: https://itgla.com/security.html
 - Privacy: https://itgla.com/privacy.html
 - Terms: https://itgla.com/legal.html
 - Refunds: https://itgla.com/refund.html
 - Cookies: https://itgla.com/cookies.html
 - Sitemap: https://itgla.com/sitemap.xml
+- Official source and releases: https://github.com/ken-water/itgla
 
-## Source
-
-- Official repository: https://github.com/ken-water/itgla
-
-## Privacy boundary
-
-Server inventory data belongs to the user and remains in the local desktop workspace. Website analytics are separate from desktop product data; see the privacy policy for website log and retention details.
-
-- Version 0.6.6 adds five-destination navigation, visible-editor search guards, direct column copying, bounded map collapse/focus, explicitly scoped network checks, read-only Windows/Linux TCP-listener collection and reviewed imports, business-scoped handover and in-client update downloads. Windows supports install/restart; Linux/macOS use native installer confirmation. Anonymous upgrade reports are optional and off by default.
+Reviewed against 0.6.6 on 2026-11-29. Future proposals are not shipping capabilities. Workspace records stay local; website logs and optional anonymous update reports have separate purposes and retention described in the privacy policy.

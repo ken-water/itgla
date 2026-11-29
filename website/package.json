@@ -3,10 +3,11 @@
   "private": true,
   "version": "0.6.6",
   "scripts": {
-    "test": "npm run test:language && npm run test:footer && npm run test:plans && playwright test",
+    "test": "npm run test:language && npm run test:footer && npm run test:plans && npm run test:seo && playwright test",
     "test:language": "node ../scripts/check-english-ui.mjs",
     "test:footer": "node ../scripts/check-footer-consistency.mjs",
-    "test:plans": "node ../scripts/check-plan-config.mjs"
+    "test:plans": "node ../scripts/check-plan-config.mjs",
+    "test:seo": "node ../scripts/check-seo-content.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"
