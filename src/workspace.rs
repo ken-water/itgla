@@ -4,10 +4,69 @@ use std::{cell::RefCell, collections::HashMap, rc::Rc};
 use slint::{ComponentHandle, Model, ModelRc, VecModel};
 
 use crate::{
-    AppWindow, WorkspaceItem,
+    AppWindow, AssetDetailAction, AssetDetailField, WorkspaceItem,
     asset_context::ContextRecord,
     storage::{Repository, StorageError},
 };
+
+fn connection_actions(
+    repo: &Repository,
+    key: &str,
+) -> Result<Vec<AssetDetailAction>, StorageError> {
+    let Some(id) = key
+        .strip_prefix("service:")
+        .and_then(|id| id.parse::<i64>().ok())
+    else {
+        return Ok(Vec::new());
+    };
+    let Some(entry) = repo
+        .inventory_entries()?
+        .into_iter()
+        .find(|entry| entry.id == id && !entry.hidden)
+    else {
+        return Ok(Vec::new());
+    };
+    if entry.details.pending_confirmation {
+        return Ok(Vec::new());
+    }
+    let hosts = if entry.details.address.trim().is_empty() {
+        repo.display_server_records(false)?
+            .into_iter()
+            .filter(|host| entry.hosts.contains(&host.id))
+            .map(|host| (host.name, host.ip_address))
+            .collect::<Vec<_>>()
+    } else {
+        vec![("Recorded address".into(), entry.details.address.clone())]
+    };
+    let multiple = hosts.len() > 1;
+    let mut actions = Vec::new();
+    for (name, address) in hosts {
+        let mut details = entry.details.clone();
+        details.address = address;
+        // Reuse the same validation as the service page; no shell is executed.
+        let Ok((browser, value)) = crate::operational::connection_target(&details) else {
+            continue;
+        };
+        let label = if browser {
+            "Open in browser"
+        } else if details.protocol.eq_ignore_ascii_case("SSH") {
+            "Copy SSH command"
+        } else {
+            "Copy connection address"
+        };
+        actions.push(AssetDetailAction {
+            label: if multiple {
+                format!("{label} - {name}")
+            } else {
+                label.into()
+            }
+            .into(),
+            value: value.into(),
+            browser,
+        });
+    }
+    Ok(actions)
+}
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct InventoryResourceRef {
@@ -192,6 +251,53 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
     refresh_projection(w, repo, &all)
 }
 
+pub(crate) fn handover_readiness(
+    repo: &Repository,
+    all: &[AssetSummary],
+) -> Result<(usize, Vec<WorkspaceItem>), StorageError> {
+    let contexts = repo.asset_contexts()?;
+    let entries = repo
+        .inventory_entries()?
+        .into_iter()
+        .map(|entry| (entry.id, entry))
+        .collect::<HashMap<_, _>>();
+    let mut incomplete = Vec::new();
+
+    for asset in all {
+        let context = contexts
+            .get(&(asset.resource.kind.clone(), asset.resource.id))
+            .cloned()
+            .unwrap_or_default();
+        let mut reasons = Vec::new();
+        if context.data.owner.trim().is_empty() {
+            reasons.push("Add a responsible contact");
+        }
+        if asset.purpose.trim().is_empty() && context.data.documentation.trim().is_empty() {
+            reasons.push("Add purpose or a runbook link");
+        }
+        if asset.checked.trim().is_empty() || context.review_due {
+            reasons.push("Check recorded details");
+        }
+        if asset.resource.kind == "service"
+            && entries
+                .get(&asset.resource.id)
+                .is_some_and(|entry| entry.details.pending_confirmation)
+        {
+            reasons.push("Confirm the proposed service");
+        }
+        if !reasons.is_empty() {
+            incomplete.push(WorkspaceItem {
+                key: asset.key().into(),
+                title: asset.name.clone().into(),
+                subtitle: reasons.join(" | ").into(),
+            });
+        }
+    }
+
+    let count = incomplete.len();
+    Ok((count, incomplete))
+}
+
 fn refresh_projection(
     w: &AppWindow,
     repo: &Repository,
@@ -202,6 +308,14 @@ fn refresh_projection(
     w.set_workspace_has_assets(!all.is_empty());
     let kind = types.get(w.get_workspace_type() as usize).unwrap_or(&"");
     let mut found = search(all, w.get_workspace_query().as_str(), kind);
+    let (handover_gap_count, handover_gaps) = handover_readiness(repo, all)?;
+    if w.get_workspace_handover_only() {
+        let keys = handover_gaps
+            .iter()
+            .map(|row| row.key.as_str())
+            .collect::<std::collections::HashSet<_>>();
+        found.retain(|asset| keys.contains(asset.key().as_str()));
+    }
     let mode = w.get_workspace_sort();
     if mode >= 0 {
         let value = |a: &AssetSummary| {
@@ -247,6 +361,10 @@ fn refresh_projection(
             })
             .collect::<Vec<_>>(),
     )));
+    w.set_workspace_handover_gap_count(handover_gap_count as i32);
+    w.set_workspace_handover_gaps(ModelRc::new(VecModel::from(
+        handover_gaps.into_iter().take(5).collect::<Vec<_>>(),
+    )));
     let rows = found
         .iter()
         .take(1000)
@@ -283,7 +401,7 @@ fn refresh_projection(
     let managed = technical + businesses;
     w.set_workspace_count(
         format!(
-            "Free plan: {} assets | No current limit | Technical: {} | Businesses: {}",
+            "{} assets | {} technical | {} business groups",
             managed, technical, businesses
         )
         .into(),
@@ -328,6 +446,125 @@ pub fn details(w: &AppWindow, repo: &Repository, key: &str) -> Result<(), Storag
         )
     })?;
     let c = repo.asset_context(&a.resource.kind, a.resource.id)?;
+    let (_, gaps) = handover_readiness(repo, &all)?;
+    let mut fields = vec![
+        AssetDetailField {
+            label: "Address / host".into(),
+            value: recorded(&a.address).into(),
+            copyable: a.resource.kind == "server" && !a.address.is_empty(),
+        },
+        AssetDetailField {
+            label: "Technical contact".into(),
+            value: recorded(&a.owner).into(),
+            copyable: false,
+        },
+        AssetDetailField {
+            label: "Environment".into(),
+            value: recorded(&a.environment).into(),
+            copyable: false,
+        },
+    ];
+    let actions = connection_actions(repo, key)?;
+    if let Some(entry) = repo.inventory_entries()?.into_iter().find(|entry| {
+        entry.id == a.resource.id
+            && !entry.hidden
+            && matches!(
+                (a.resource.kind.as_str(), entry.kind),
+                ("service", 0) | ("domain", 1)
+            )
+    }) {
+        if entry.kind == 0 {
+            fields.insert(
+                1,
+                AssetDetailField {
+                    label: "Port".into(),
+                    value: recorded(&entry.details.ports).into(),
+                    copyable: !entry.details.ports.is_empty(),
+                },
+            );
+            fields.insert(
+                2,
+                AssetDetailField {
+                    label: "Version".into(),
+                    value: recorded(&entry.details.version).into(),
+                    copyable: false,
+                },
+            );
+            for host in repo
+                .display_server_records(false)?
+                .iter()
+                .filter(|host| entry.hosts.contains(&host.id))
+            {
+                fields.push(AssetDetailField {
+                    label: format!("Host IP - {}", host.name).into(),
+                    value: host.ip_address.clone().into(),
+                    copyable: true,
+                });
+            }
+            if entry.details.pending_confirmation {
+                fields.push(AssetDetailField {
+                    label: "Service confirmation".into(),
+                    value: "Review this proposed service in Edit record before connecting.".into(),
+                    copyable: false,
+                });
+            } else if actions.is_empty() {
+                fields.push(AssetDetailField {
+                    label: "Connection".into(),
+                    value:
+                        "Add a valid access host and one service port to enable connection actions."
+                            .into(),
+                    copyable: false,
+                });
+            }
+        } else {
+            fields.push(AssetDetailField {
+                label: "Domain".into(),
+                value: a.name.clone().into(),
+                copyable: true,
+            });
+            fields.push(AssetDetailField {
+                label: "Expiry".into(),
+                value: recorded(&entry.details.expires).into(),
+                copyable: false,
+            });
+            if !entry.details.cdn.is_empty() {
+                fields.push(AssetDetailField {
+                    label: "CDN / proxy".into(),
+                    value: entry.details.cdn.into(),
+                    copyable: false,
+                });
+            }
+        }
+    }
+    if !c.data.backup_contact.is_empty() {
+        fields.push(AssetDetailField {
+            label: "Backup contact".into(),
+            value: c.data.backup_contact.clone().into(),
+            copyable: false,
+        });
+    }
+    fields.push(AssetDetailField {
+        label: "Verification".into(),
+        value: c.verification().into(),
+        copyable: false,
+    });
+    if let Some(gap) = gaps.iter().find(|gap| gap.key == key) {
+        fields.push(AssetDetailField {
+            label: "Handover follow-up".into(),
+            value: gap.subtitle.clone(),
+            copyable: false,
+        });
+    }
+    w.set_workspace_detail_fields(ModelRc::new(VecModel::from(fields)));
+    w.set_workspace_detail_actions(ModelRc::new(VecModel::from(actions)));
+    w.set_workspace_detail_title(a.name.clone().into());
+    w.set_workspace_detail_kind(a.resource.kind.clone().into());
+    w.set_workspace_detail_notes(a.purpose.clone().into());
+    w.set_workspace_detail_documentation(if c.data.documentation_state == 3 {
+        c.data.documentation.clone().into()
+    } else {
+        "".into()
+    });
     let mut text = format!(
         "{}\n{}\n\nAddress / service: {}\nPurpose: {}\nEnvironment: {}\nContact: {}\nLast checked: {}\nSource: {}",
         a.name,
@@ -371,12 +608,16 @@ pub fn details(w: &AppWindow, repo: &Repository, key: &str) -> Result<(), Storag
         }
     }
     text.push_str(&format!(
-        "\n\nDocumentation: {}\n\nInformation is manually recorded, not a live health check.",
-        if c.data.documentation.is_empty() {
-            "Not recorded"
-        } else {
-            &c.data.documentation
-        }
+        "\n\nBackup contact: {}\nDocumentation: {}\nVerification: {}\n\nHandover follow-up: {}\n\nInformation is manually recorded, not a live health check.",
+        recorded(&c.data.backup_contact),
+        match c.data.documentation_state {
+            1 => "Unknown",
+            2 => "Not applicable",
+            3 => &c.data.documentation,
+            _ => "Not recorded",
+        },
+        c.verification(),
+        gaps.iter().find(|gap| gap.key == key).map(|gap| gap.subtitle.as_str()).unwrap_or("No missing handover basics")
     ));
     let index = all.iter().map(|a| (a.key(), a)).collect::<HashMap<_, _>>();
     let mut related = Vec::new();
@@ -480,6 +721,56 @@ fn report(w: &AppWindow, result: Result<(), StorageError>) {
 /// Poll only SQLite revision counters; rebuild visible projections after a write.
 /// This also catches existing editors/importers without duplicating their transactions.
 pub fn setup(window: &AppWindow, repo: Rc<RefCell<Repository>>) {
+    let weak = window.as_weak();
+    let action_repo = repo.clone();
+    window.on_workspace_connect(move |index| {
+        let Some(w) = weak.upgrade() else { return };
+        let result = (|| {
+            if index < 0 {
+                return Ok(());
+            }
+            let actions =
+                connection_actions(&action_repo.borrow(), w.get_workspace_detail_key().as_str())?;
+            let action = actions.get(index as usize).ok_or_else(|| {
+                StorageError::InvalidImport(
+                    "This connection changed. Reopen the asset details.".into(),
+                )
+            })?;
+            if action.browser {
+                webbrowser::open(action.value.as_str()).map_err(|error| {
+                    StorageError::InvalidImport(format!("Could not open browser: {error}"))
+                })?;
+                crate::show_status(
+                    &w,
+                    "Opened recorded service address; availability is not monitored.",
+                );
+            } else {
+                w.invoke_copy_value(action.value.clone(), "Connection".into());
+            }
+            Ok(())
+        })();
+        report(&w, result);
+    });
+    let weak = window.as_weak();
+    let document_repo = repo.clone();
+    window.on_workspace_open_documentation(move || {
+        let Some(w) = weak.upgrade() else { return };
+        let key = w.get_workspace_detail_key();
+        let result = (|| {
+            let Some((kind, id)) = key.split_once(':') else {
+                return Ok(());
+            };
+            let Ok(id) = id.parse::<i64>() else {
+                return Ok(());
+            };
+            let context = document_repo.borrow().asset_context(kind, id)?;
+            if context.data.documentation_state == 3 {
+                w.invoke_open_documentation(context.data.documentation.into());
+            }
+            Ok(())
+        })();
+        report(&w, result);
+    });
     if let Ok(saved) = repo.borrow().connection.query_row(
         "SELECT value FROM app_settings WHERE key='workspace_directory_layout'",
         [],
@@ -605,9 +896,7 @@ pub fn setup(window: &AppWindow, repo: Rc<RefCell<Repository>>) {
         if let Some(w) = weak.upgrade() {
             w.set_workspace_detail_open(false);
             w.invoke_tab_selected(7);
-            w.set_topology_view_expanded("".into());
-            w.set_topology_view_focus(key);
-            w.invoke_topology_refresh();
+            w.invoke_topology_view_action(6, key);
         }
     });
     let weak = window.as_weak();
@@ -682,6 +971,75 @@ pub fn setup(window: &AppWindow, repo: Rc<RefCell<Repository>>) {
 mod tests {
     use super::*;
     #[test]
+    fn details_copy_connection_without_entering_editor() -> Result<(), StorageError> {
+        use i_slint_backend_testing::ElementHandle;
+        i_slint_backend_testing::init_no_event_loop();
+        let mut repository = Repository::in_memory()?;
+        crate::topology::reset_demo(&mut repository)?;
+        let id = repository
+            .inventory_entries()?
+            .into_iter()
+            .find(|entry| entry.details.name == "PostgreSQL primary")
+            .expect("database")
+            .id;
+        let repo = Rc::new(RefCell::new(repository));
+        let w = AppWindow::new().expect("window");
+        setup(&w, repo.clone());
+        w.set_onboarding_open(false);
+        w.set_active_tab(4);
+        let copied = Rc::new(RefCell::new(String::new()));
+        let capture = copied.clone();
+        w.on_copy_value(move |value, _| *capture.borrow_mut() = value.to_string());
+        w.invoke_workspace_open(format!("service:{id}").into());
+        w.show().expect("show");
+        slint::platform::update_timers_and_animations();
+        ElementHandle::find_by_accessible_label(&w, "Copy Port")
+            .next()
+            .expect("copy port")
+            .invoke_accessible_default_action();
+        assert_eq!(copied.borrow().as_str(), "5432");
+        w.invoke_workspace_connect(0);
+        assert!(copied.borrow().ends_with(":5432"));
+        assert!(!w.get_inventory_editor_requested());
+        Ok(())
+    }
+    #[test]
+    fn connection_actions_use_visible_hosts_and_respect_pending_confirmation()
+    -> Result<(), StorageError> {
+        let mut repo = Repository::in_memory()?;
+        crate::topology::reset_demo(&mut repo)?;
+        let mut entry = repo
+            .inventory_entries()?
+            .into_iter()
+            .find(|entry| {
+                entry.kind == 0 && entry.details.protocol.eq_ignore_ascii_case("postgresql")
+            })
+            .expect("database");
+        let key = format!("service:{}", entry.id);
+        let initial = connection_actions(&repo, &key)?;
+        assert_eq!(initial.len(), 1);
+        assert!(initial[0].value.ends_with(":5432"));
+        assert!(!initial[0].browser);
+        let hosts = repo.display_server_records(false)?;
+        entry.hosts = hosts.iter().take(2).map(|host| host.id).collect();
+        repo.save_inventory(
+            entry.id,
+            entry.kind,
+            entry.details.clone(),
+            &entry.hosts,
+            None,
+        )?;
+        let actions = connection_actions(&repo, &key)?;
+        assert_eq!(actions.len(), 2);
+        assert!(actions.iter().all(|action| action.label.contains(" - ")));
+        assert_ne!(actions[0].value, actions[1].value);
+        entry.details.pending_confirmation = true;
+        // Proposed records are persisted by migration/discovery, not the manual Save command.
+        repo.connection.execute("UPDATE operational_inventory SET data=json_set(data,'$.pending_confirmation',json('true')) WHERE id=?1",[entry.id])?;
+        assert!(connection_actions(&repo, &key)?.is_empty());
+        Ok(())
+    }
+    #[test]
     fn search_is_literal_and_resource_ids_are_typed() {
         let a = AssetSummary {
             resource: InventoryResourceRef {
@@ -706,6 +1064,66 @@ mod tests {
         assert_eq!(search(&all, "Alex", "").len(), 2);
         assert_eq!(search(&all, "2001:db8", "service").len(), 1);
         assert!(search(&all, "secret-sentinel", "").is_empty());
+    }
+
+    #[test]
+    fn handover_readiness_names_specific_follow_up_actions() -> Result<(), StorageError> {
+        let mut repo = Repository::in_memory()?;
+        repo.save_server(
+            None,
+            &crate::domain::ServerDraft {
+                name: "Primary".into(),
+                ip_address: "203.0.113.10".into(),
+                ports: "22".into(),
+                tags: vec!["test".into()],
+                purpose: "Customer API".into(),
+                environment: "Production".into(),
+                status: "Active".into(),
+            },
+        )?;
+        let all = assets(&repo)?;
+        let (count, rows) = handover_readiness(&repo, &all)?;
+        assert_eq!(count, 2, "server and proposed SSH service need review");
+        let service = rows
+            .iter()
+            .find(|row| row.title.contains("SSH"))
+            .expect("proposed SSH service");
+        assert!(service.subtitle.contains("Confirm the proposed service"));
+        assert!(service.subtitle.contains("Add a responsible contact"));
+        Ok(())
+    }
+
+    #[test]
+    fn handover_filter_keeps_all_gaps_and_updates_after_edit() -> Result<(), StorageError> {
+        i_slint_backend_testing::init_no_event_loop();
+        let mut repo = Repository::in_memory()?;
+        for n in 0..7 {
+            repo.save_business(0, &format!("Business {n}"), "test", "Runbook")?;
+        }
+        let w = AppWindow::new().expect("window");
+        w.set_workspace_handover_only(true);
+        refresh(&w, &repo)?;
+        assert_eq!(w.get_workspace_handover_gap_count(), 7);
+        assert_eq!(w.get_workspace_handover_gaps().row_count(), 5);
+        assert_eq!(w.get_workspace_rows().row_count(), 7);
+        let id = repo.businesses()?[0].id;
+        repo.save_business_with_context(
+            id,
+            "Reviewed business",
+            "test",
+            "Runbook",
+            Some(&crate::AssetContextForm {
+                owner: "Operations".into(),
+                checked_now: true,
+                ..Default::default()
+            }),
+        )?;
+        refresh(&w, &repo)?;
+        assert_eq!(w.get_workspace_rows().row_count(), 6);
+        w.set_workspace_query("Business 6".into());
+        refresh(&w, &repo)?;
+        assert_eq!(w.get_workspace_rows().row_count(), 1);
+        Ok(())
     }
     #[test]
     fn projection_uses_live_inventory_and_excludes_custom_secret_values() -> Result<(), StorageError>
@@ -863,6 +1281,7 @@ mod tests {
             text: Key::Escape.into(),
         });
         assert!(!w.get_workspace_detail_open());
+        w.set_active_tab(0);
         w.set_server_editor_open(true);
         w.invoke_open_workspace_search();
         assert!(!w.get_workspace_search_open());
@@ -879,6 +1298,96 @@ mod tests {
         });
         assert!(w.get_workspace_search_open());
         Ok(())
+    }
+
+    #[test]
+    fn search_after_navigation_preserves_hidden_editor_drafts() -> Result<(), StorageError> {
+        use i_slint_backend_testing::ElementHandle;
+        i_slint_backend_testing::init_no_event_loop();
+        let w = AppWindow::new().expect("window");
+        setup(&w, Rc::new(RefCell::new(Repository::in_memory()?)));
+        w.set_onboarding_open(false);
+        w.set_asset_shortcuts_open(true);
+        w.set_server_editor_open(true);
+        w.set_site_editor_open(true);
+        w.set_inventory_editor_requested(true);
+        w.set_business_editor_open(true);
+        w.set_editing_name("Unsaved server".into());
+        w.set_editing_site_name("Unsaved bookmark".into());
+        w.set_business_name("Unsaved business".into());
+        let weak = w.as_weak();
+        w.on_tab_selected(move |tab| weak.upgrade().expect("window").set_active_tab(tab));
+        w.show().expect("show");
+        for owner_tab in [0, 1, 4, 5, 6] {
+            w.set_active_tab(owner_tab);
+            w.invoke_open_workspace_search();
+            assert!(
+                !w.get_workspace_search_open(),
+                "visible editor: {owner_tab}"
+            );
+            for destination in ["Overview", "Asset map", "Settings"] {
+                ElementHandle::find_by_accessible_label(&w, destination)
+                    .next()
+                    .expect("navigation")
+                    .invoke_accessible_default_action();
+                slint::platform::update_timers_and_animations();
+                assert_ne!(w.get_active_tab(), owner_tab);
+                w.invoke_open_workspace_search();
+                assert!(
+                    w.get_workspace_search_open(),
+                    "{owner_tab} to {destination}"
+                );
+                w.set_workspace_search_open(false);
+                assert_eq!(w.get_editing_name(), "Unsaved server");
+                assert_eq!(w.get_editing_site_name(), "Unsaved bookmark");
+                assert_eq!(w.get_business_name(), "Unsaved business");
+                assert!(w.get_server_editor_open());
+                assert!(w.get_site_editor_open());
+                assert!(w.get_inventory_editor_requested());
+                assert!(w.get_business_editor_open());
+                w.set_active_tab(owner_tab);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn search_never_opens_behind_modal_overlays() {
+        i_slint_backend_testing::init_no_event_loop();
+        let w = AppWindow::new().expect("window");
+        w.set_onboarding_open(false);
+        w.set_active_tab(8);
+        w.show().expect("show");
+        let overlays: [fn(&AppWindow, bool); 10] = [
+            AppWindow::set_update_dialog_open,
+            AppWindow::set_collector_open,
+            AppWindow::set_active_checks_open,
+            AppWindow::set_handover_preview_open,
+            AppWindow::set_restore_confirm_open,
+            AppWindow::set_onboarding_open,
+            |window, open| {
+                if open {
+                    window.invoke_open_appearance();
+                } else {
+                    window.invoke_cancel_appearance();
+                }
+            },
+            AppWindow::set_import_dialog_open,
+            AppWindow::set_endpoints_open,
+            AppWindow::set_host_details_open,
+        ];
+        for overlay in overlays {
+            overlay(&w, true);
+            w.invoke_open_workspace_search();
+            assert!(!w.get_workspace_search_open());
+            overlay(&w, false);
+        }
+        w.set_workspace_reminder_key("server:1".into());
+        w.invoke_open_workspace_search();
+        assert!(!w.get_workspace_search_open());
+        w.set_workspace_reminder_key("".into());
+        w.invoke_open_workspace_search();
+        assert!(w.get_workspace_search_open());
     }
     #[test]
     fn directory_layout_and_workspace_actions_survive_navigation() -> Result<(), StorageError> {
@@ -953,8 +1462,9 @@ mod tests {
         );
         w.set_active_tab(13);
         w.invoke_workspace_refresh();
+        w.set_asset_shortcuts_open(true);
         w.set_workspace_search_open(true);
-        ElementHandle::find_by_accessible_label(&w, "Sites")
+        ElementHandle::find_by_accessible_label(&w, "Bookmarks")
             .next()
             .unwrap()
             .invoke_accessible_default_action();

@@ -124,3 +124,15 @@ test('Downloads distinguishes scans, HEAD, checksums and partial transfers from 
  await expect(page.locator('#downloads-events')).toContainText('Invalid path / scan');
  await expect(page.getByText('They do not confirm that the entire file was received or installed.',{exact:false})).toBeVisible();
 });
+
+
+test('upgrade reports distinguish observed new-version startup from verified downloads',async({page})=>{
+ await page.route('**/admin/api/client-updates?*',route=>route.fulfill({json:{days:30,summary:[{event_name:'download_verified',events:9,installations:4},{event_name:'upgraded',events:3,installations:2}],versions:[{from_version:'0.6.4',target_version:'0.6.5',platform:'windows',arch:'x86_64',installations:2}],daily:[{day:'2026-11-25',event_name:'upgraded',events:3}]}}));
+ await page.goto('http://127.0.0.1:4174/admin');await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.getByRole('tab',{name:'Downloads',exact:true}).click();
+ await expect(page.locator('#client-update-metrics .metric').nth(3)).toContainText('4');
+ await expect(page.locator('#client-update-metrics .metric').nth(5)).toContainText('2');
+ await expect(page.locator('#client-update-versions')).toContainText('0.6.4');await expect(page.locator('#client-update-versions')).toContainText('0.6.5');
+ await expect(page.locator('#client-update-trend')).toContainText('2026-11-25');
+ await page.screenshot({path:'output/playwright/admin-client-updates-20261125.png',fullPage:true});
+});

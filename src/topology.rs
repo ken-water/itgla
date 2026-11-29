@@ -8,7 +8,7 @@ use rusqlite::params;
 use slint::{ComponentHandle, ModelRc, VecModel};
 use std::{
     cell::RefCell,
-    collections::{BTreeSet, HashMap},
+    collections::{BTreeSet, HashMap, VecDeque},
     rc::Rc,
 };
 
@@ -24,7 +24,7 @@ const RELATIONS: [&str; 10] = [
     "balances_to",
     "related_to",
 ];
-const NODE_ROW_STEP: f32 = 84.0;
+const NODE_ROW_STEP: f32 = 108.0;
 fn invalid(text: &str) -> StorageError {
     StorageError::InvalidImport(text.into())
 }
@@ -41,10 +41,95 @@ fn view_keys(value: &str) -> BTreeSet<String> {
         .collect()
 }
 
-/// Visibility never writes to the repository. Structural ancestors keep focused paths meaningful.
-fn view_subset(
+const MAP_PAGE_SIZE: usize = 80;
+const MAP_CONTEXT_SIZE: usize = 80;
+const MAP_EDGE_BUDGET: usize = 512;
+const MAP_OVERVIEW_THRESHOLD: usize = 120;
+const MAP_KINDS: [&str; 4] = ["business", "domain", "server", "service"];
+
+/// Cycle-safe graph queries share one index instead of rescanning every edge per depth.
+#[derive(Default)]
+struct GraphIndex {
+    neighbors: HashMap<String, Vec<String>>,
+    children: HashMap<String, Vec<String>>,
+    parents: HashMap<String, Vec<String>>,
+}
+impl GraphIndex {
+    fn new(links: &[crate::relationships::ResourceLink]) -> Self {
+        let mut index = Self::default();
+        for link in links {
+            let source = view_key(&link.source_type, link.source_id);
+            let target = view_key(&link.target_type, link.target_id);
+            index
+                .neighbors
+                .entry(source.clone())
+                .or_default()
+                .push(target.clone());
+            index
+                .neighbors
+                .entry(target.clone())
+                .or_default()
+                .push(source.clone());
+            let pair = if link.relation_type == "hosted_on" {
+                Some((target, source))
+            } else if matches!(
+                link.relation_type.as_str(),
+                "owns" | "contains" | "resolves_to" | "origin_on"
+            ) {
+                Some((source, target))
+            } else {
+                None
+            };
+            if let Some((parent, child)) = pair {
+                index
+                    .children
+                    .entry(parent.clone())
+                    .or_default()
+                    .push(child.clone());
+                index.parents.entry(child).or_default().push(parent);
+            }
+        }
+        for map in [
+            &mut index.children,
+            &mut index.parents,
+            &mut index.neighbors,
+        ] {
+            for values in map.values_mut() {
+                values.sort();
+                values.dedup();
+            }
+        }
+        index
+    }
+
+    fn walk(
+        &self,
+        seeds: &BTreeSet<String>,
+        active: &BTreeSet<String>,
+        upstream: bool,
+    ) -> BTreeSet<String> {
+        let map = if upstream {
+            &self.parents
+        } else {
+            &self.children
+        };
+        let mut seen = seeds.clone();
+        let mut queue: VecDeque<_> = seeds.iter().cloned().collect();
+        while let Some(key) = queue.pop_front() {
+            for next in map.get(&key).into_iter().flatten() {
+                if active.contains(next) && seen.insert(next.clone()) {
+                    queue.push_back(next.clone());
+                }
+            }
+        }
+        seen
+    }
+}
+
+/// Visibility never writes to the repository. Ancestors keep focused paths meaningful.
+fn indexed_subset(
+    index: &GraphIndex,
     active: &BTreeSet<String>,
-    links: &[crate::relationships::ResourceLink],
     focus: &str,
     hidden: &BTreeSet<String>,
     collapsed: &BTreeSet<String>,
@@ -52,88 +137,83 @@ fn view_subset(
     let mut included = active.clone();
     if !focus.is_empty() {
         included.clear();
-        for focus in focus.lines().filter(|key| active.contains(*key)) {
-            included.insert(focus.to_owned());
-            for l in links {
-                let source = view_key(&l.source_type, l.source_id);
-                let target = view_key(&l.target_type, l.target_id);
-                if source == focus {
-                    included.insert(target);
-                } else if target == focus {
-                    included.insert(source);
-                }
-            }
-            loop {
-                let old = included.len();
-                for l in links {
-                    let (parent, child) = if l.relation_type == "hosted_on" {
-                        (
-                            view_key(&l.target_type, l.target_id),
-                            view_key(&l.source_type, l.source_id),
-                        )
-                    } else if matches!(
-                        l.relation_type.as_str(),
-                        "owns" | "contains" | "resolves_to" | "origin_on"
-                    ) {
-                        (
-                            view_key(&l.source_type, l.source_id),
-                            view_key(&l.target_type, l.target_id),
-                        )
-                    } else {
-                        continue;
-                    };
-                    if included.contains(&child) && active.contains(&parent) {
-                        included.insert(parent);
-                    }
-                }
-                if old == included.len() {
-                    break;
-                }
-            }
+        for key in focus.lines().filter(|key| active.contains(*key)) {
+            included.insert(key.to_owned());
+            included.extend(
+                index
+                    .neighbors
+                    .get(key)
+                    .into_iter()
+                    .flatten()
+                    .filter(|key| active.contains(*key))
+                    .cloned(),
+            );
         }
+        included = index.walk(&included, active, true);
     }
-    let mut descendants = collapsed.clone();
-    loop {
-        let old = descendants.len();
-        for l in links {
-            let (parent, child) = if l.relation_type == "hosted_on" {
-                (
-                    view_key(&l.target_type, l.target_id),
-                    view_key(&l.source_type, l.source_id),
-                )
-            } else if matches!(l.relation_type.as_str(), "owns" | "contains") {
-                (
-                    view_key(&l.source_type, l.source_id),
-                    view_key(&l.target_type, l.target_id),
-                )
-            } else {
-                continue;
-            };
-            if descendants.contains(&parent) && active.contains(&child) {
-                descendants.insert(child);
-            }
-        }
-        if old == descendants.len() {
-            break;
-        }
-    }
-    // A shared service must remain visible beside any host whose branch is still expanded.
-    let shared = links
+    let descendants = index.walk(collapsed, active, false);
+    // A previously folded child must not float outside a newly folded ancestor.
+    let mut roots: BTreeSet<_> = collapsed
         .iter()
-        .filter(|l| {
-            l.relation_type == "hosted_on"
-                && active.contains(&view_key(&l.target_type, l.target_id))
-                && !descendants.contains(&view_key(&l.target_type, l.target_id))
+        .filter(|key| {
+            !index
+                .parents
+                .get(*key)
+                .into_iter()
+                .flatten()
+                .any(|parent| descendants.contains(parent))
         })
-        .map(|l| view_key(&l.source_type, l.source_id))
-        .collect::<BTreeSet<_>>();
-    included.retain(|k| {
-        active.contains(k)
-            && !hidden.contains(k)
-            && (!descendants.contains(k) || collapsed.contains(k) || shared.contains(k))
+        .cloned()
+        .collect();
+    if roots.is_empty()
+        && let Some(root) = collapsed.first()
+    {
+        roots.insert(root.clone());
+    }
+
+    // Shared branches remain available through another uncollapsed parent.
+    let shared: BTreeSet<_> = index
+        .parents
+        .iter()
+        .filter(|(child, parents)| {
+            descendants.contains(*child)
+                && parents
+                    .iter()
+                    .any(|parent| active.contains(parent) && !descendants.contains(parent))
+        })
+        .map(|(child, _)| child.clone())
+        .collect();
+    let mut restored = shared.clone();
+    let mut queue: VecDeque<_> = shared.into_iter().collect();
+    while let Some(key) = queue.pop_front() {
+        if collapsed.contains(&key) {
+            continue;
+        }
+        for child in index.children.get(&key).into_iter().flatten() {
+            if active.contains(child) && restored.insert(child.clone()) {
+                queue.push_back(child.clone());
+            }
+        }
+    }
+    included.retain(|key| {
+        active.contains(key)
+            && !hidden.contains(key)
+            && (!descendants.contains(key) || roots.contains(key) || restored.contains(key))
     });
     included
 }
+
+#[cfg(test)]
+fn view_subset(
+    active: &BTreeSet<String>,
+    links: &[crate::relationships::ResourceLink],
+    focus: &str,
+    hidden: &BTreeSet<String>,
+    collapsed: &BTreeSet<String>,
+) -> BTreeSet<String> {
+    indexed_subset(&GraphIndex::new(links), active, focus, hidden, collapsed)
+}
+
 #[derive(Clone)]
 struct Resource {
     id: i64,
@@ -223,7 +303,61 @@ fn relation_name(value: &str) -> String {
     value.replace('_', " ")
 }
 
+struct GraphSnapshot {
+    revision: u64,
+    data_version: i64,
+    demo: bool,
+    all: Vec<Resource>,
+    links: Vec<crate::relationships::ResourceLink>,
+    index: GraphIndex,
+}
+type GraphCache = RefCell<Option<Rc<GraphSnapshot>>>;
+fn snapshot(
+    w: &AppWindow,
+    repo: &Repository,
+    cache: &GraphCache,
+) -> Result<Rc<GraphSnapshot>, StorageError> {
+    let revision = repo.connection.total_changes();
+    let data_version = repo
+        .connection
+        .query_row("PRAGMA data_version", [], |row| row.get(0))?;
+    if let Some(saved) = cache.borrow().as_ref()
+        && saved.revision == revision
+        && saved.data_version == data_version
+        && saved.demo == w.get_demo_mode()
+    {
+        return Ok(saved.clone());
+    }
+    let all = resources(repo)?;
+    let links = repo.resource_links()?;
+    let saved = Rc::new(GraphSnapshot {
+        revision,
+        data_version,
+        demo: w.get_demo_mode(),
+        index: GraphIndex::new(&links),
+        all,
+        links,
+    });
+    *cache.borrow_mut() = Some(saved.clone());
+    Ok(saved)
+}
+
 pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
+    refresh_cached(w, repo, &GraphCache::default())
+}
+fn refresh_cached(
+    w: &AppWindow,
+    repo: &Repository,
+    cache: &GraphCache,
+) -> Result<(), StorageError> {
+    let data = snapshot(w, repo, cache)?;
+    refresh_graph(w, repo, &data)
+}
+fn refresh_graph(
+    w: &AppWindow,
+    repo: &Repository,
+    data: &GraphSnapshot,
+) -> Result<(), StorageError> {
     let mut stmt=repo.connection.prepare("SELECT id,name,tags,notes FROM businesses WHERE (archived_at IS NOT NULL)=?1 ORDER BY lower(name),id LIMIT 1000")?;
     let contexts = repo.asset_contexts()?;
     let mut businesses = stmt
@@ -272,7 +406,7 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
         w.get_business_grid_sort(),
     ));
     w.set_business_rows(ModelRc::new(VecModel::from(businesses)));
-    let all = resources(repo)?;
+    let all = &data.all;
     w.set_topology_choices(ModelRc::new(VecModel::from(
         all.iter()
             .map(|r| format!("{}: {}", r.kind, r.label).into())
@@ -285,7 +419,8 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
         w.set_topology_filter(0);
     }
     w.set_topology_business_choices(ModelRc::new(VecModel::from(labels)));
-    let links = repo.resource_links()?;
+    let links = &data.links;
+    let index = &data.index;
     let active = all
         .iter()
         .map(|r| key(&r.kind, r.id))
@@ -296,26 +431,20 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
         if let Some(b) = active_businesses.get(w.get_topology_filter() as usize - 1) {
             included.insert(key("business", b.id));
         }
-        // Traverse ownership and hosting downstream; cross-business dependencies stay explicit.
-        loop {
-            let old = included.len();
-            for l in &links {
-                if included.contains(&key(&l.source_type, l.source_id))
-                    && active.contains(&key(&l.target_type, l.target_id))
-                {
-                    included.insert(key(&l.target_type, l.target_id));
-                }
-                if l.relation_type == "hosted_on"
-                    && included.contains(&key(&l.target_type, l.target_id))
-                    && active.contains(&key(&l.source_type, l.source_id))
-                {
-                    included.insert(key(&l.source_type, l.source_id));
-                }
-            }
-            if included.len() == old {
-                break;
-            }
-        }
+        let seeds = included
+            .iter()
+            .map(|(kind, id)| view_key(kind, *id))
+            .collect();
+        let keys = active
+            .iter()
+            .map(|(kind, id)| view_key(kind, *id))
+            .collect();
+        let downstream = index.walk(&seeds, &keys, false);
+        included = active
+            .iter()
+            .filter(|(kind, id)| downstream.contains(&view_key(kind, *id)))
+            .cloned()
+            .collect();
     }
     let before_view = included.len();
     let hidden = view_keys(&w.get_topology_view_hidden());
@@ -324,9 +453,9 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
         .iter()
         .map(|(kind, id)| view_key(kind, *id))
         .collect();
-    let visible_view = view_subset(
+    let visible_view = indexed_subset(
+        index,
         &active_view,
-        &links,
         format!(
             "{}\n{}",
             w.get_topology_view_focus(),
@@ -340,7 +469,7 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
     w.set_topology_hidden_count((before_view - included.len()) as i32);
     let mut recovery_labels = Vec::new();
     let mut recovery_keys = Vec::new();
-    for r in &all {
+    for r in all {
         let k = view_key(&r.kind, r.id);
         if hidden.contains(&k) || collapsed.contains(&k) {
             recovery_labels.push(
@@ -361,20 +490,133 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
     }
     w.set_topology_recovery_choices(ModelRc::new(VecModel::from(recovery_labels)));
     w.set_topology_recovery_keys(ModelRc::new(VecModel::from(recovery_keys)));
-    let total = all
-        .iter()
-        .filter(|r| included.contains(&key(&r.kind, r.id)))
-        .count();
+    let total = included.len();
+    let focus = w.get_topology_view_focus();
+    let group = w.get_topology_group();
+    let overview = total > MAP_OVERVIEW_THRESHOLD && focus.is_empty() && group.is_empty();
+    w.set_topology_overview(overview);
+    if overview {
+        let nodes = MAP_KINDS
+            .iter()
+            .enumerate()
+            .filter_map(|(lane, kind)| {
+                let count = all
+                    .iter()
+                    .filter(|r| r.kind == *kind && included.contains(&key(&r.kind, r.id)))
+                    .count();
+                (count > 0).then(|| TopologyNode {
+                    id: 0,
+                    kind: (*kind).into(),
+                    label: format!(
+                        "{count} {}",
+                        match *kind {
+                            "business" => "businesses",
+                            "domain" => "domains",
+                            "server" => "servers",
+                            _ => "services",
+                        }
+                    )
+                    .into(),
+                    detail: "Open this group to browse assets".into(),
+                    px: 20.0 + lane as f32 * 300.0,
+                    py: 48.0,
+                    grouped: true,
+                    child_count: count as i32,
+                    collapsed: true,
+                })
+            })
+            .collect::<Vec<_>>();
+        w.set_topology_nodes(ModelRc::new(VecModel::from(nodes)));
+        w.set_topology_edges(ModelRc::new(VecModel::from(Vec::<TopologyEdge>::new())));
+        w.set_topology_height(180.0);
+        w.set_topology_page(0);
+        w.set_topology_page_count(1);
+        w.set_topology_page_label(
+            format!("{total} assets in this scope | Open a group or search any asset").into(),
+        );
+        refresh_search(w, all);
+        w.set_topology_status("Group counts are an overview, not connection links. Choose a business above to narrow the scope.".into());
+        return Ok(());
+    }
     let mut candidates = all
         .iter()
-        .filter(|r| included.contains(&key(&r.kind, r.id)))
+        .filter(|r| {
+            included.contains(&key(&r.kind, r.id))
+                && (group.is_empty() || group == "all" || r.kind == group.as_str())
+        })
         .collect::<Vec<_>>();
-    let focus = w.get_topology_view_focus();
     if !focus.is_empty() {
-        // Reserve a rendered slot for the requested asset even when it has hundreds of neighbors.
         candidates.sort_by_key(|r| view_key(&r.kind, r.id) != focus.as_str());
     }
-    let visible = candidates.into_iter().take(200).collect::<Vec<_>>();
+    let count = candidates.len();
+    let pages = count.div_ceil(MAP_PAGE_SIZE).max(1);
+    let page = (w.get_topology_page().max(0) as usize).min(pages - 1);
+    let start = page * MAP_PAGE_SIZE;
+    let primary: BTreeSet<_> = candidates
+        .iter()
+        .skip(start)
+        .take(MAP_PAGE_SIZE)
+        .map(|r| view_key(&r.kind, r.id))
+        .collect();
+    let ancestors = index.walk(&primary, &visible_view, true);
+    let mut context: Vec<_> = all
+        .iter()
+        .filter(|r| {
+            let k = view_key(&r.kind, r.id);
+            ancestors.contains(&k) && !primary.contains(&k)
+        })
+        .collect();
+    if !focus.is_empty() {
+        let focus_path = index.walk(&view_keys(focus.as_str()), &visible_view, true);
+        context
+            .sort_by_key(|resource| !focus_path.contains(&view_key(&resource.kind, resource.id)));
+    }
+    let omitted = context.len().saturating_sub(MAP_CONTEXT_SIZE);
+    let mut render_keys = primary.clone();
+    render_keys.extend(
+        context
+            .iter()
+            .take(MAP_CONTEXT_SIZE)
+            .map(|r| view_key(&r.kind, r.id)),
+    );
+    let mut visible: Vec<_> = all
+        .iter()
+        .filter(|r| render_keys.contains(&view_key(&r.kind, r.id)))
+        .collect();
+    w.set_topology_page(page as i32);
+    w.set_topology_page_count(pages as i32);
+    w.set_topology_page_label(
+        format!(
+            "{}-{} of {count} {} | {} context assets{}",
+            if count == 0 { 0 } else { start + 1 },
+            (start + MAP_PAGE_SIZE).min(count),
+            match group.as_str() {
+                "business" => "businesses",
+                "domain" => "domains",
+                "server" => "servers",
+                "service" => "services",
+                _ => "assets",
+            },
+            render_keys.len() - primary.len(),
+            if omitted > 0 {
+                format!(" | {omitted} ancestors outside this page; focus an asset to inspect")
+            } else {
+                String::new()
+            }
+        )
+        .into(),
+    );
+    // Keep assets from the same business together without changing page membership.
+    // Only the bounded render set is traversed; cycles remain guarded by GraphIndex.
+    let visible_keys = visible.iter().map(|r| view_key(&r.kind, r.id)).collect();
+    visible.sort_by_cached_key(|r| {
+        let ancestors = index.walk(&view_keys(&view_key(&r.kind, r.id)), &visible_keys, true);
+        let business = ancestors
+            .iter()
+            .find(|k| k.starts_with("business:"))
+            .cloned();
+        (business.is_none(), business, r.kind.clone())
+    });
     let mut counters = [0usize; 4];
     let visible_servers: BTreeSet<_> = visible
         .iter()
@@ -387,7 +629,7 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
         .map(|r| r.id)
         .collect();
     let mut primary_hosts = HashMap::new();
-    for link in &links {
+    for link in links {
         if link.relation_type == "hosted_on"
             && link.source_type == "service"
             && link.target_type == "server"
@@ -449,7 +691,60 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
             .into(),
             px: x,
             py: y,
+            grouped: false,
+            collapsed: collapsed.contains(&view_key(&r.kind, r.id)),
+            child_count: index
+                .children
+                .get(&view_key(&r.kind, r.id))
+                .map(|children| {
+                    children
+                        .iter()
+                        .filter(|child| active_view.contains(*child) && !hidden.contains(*child))
+                        .count()
+                })
+                .unwrap_or(0) as i32,
         });
+    }
+    // Align upstream lanes with their descendants instead of unrelated insertion order.
+    // Reserve distinct rows for shared and cyclic branches to avoid overlapping cards.
+    for kind in ["domain", "business"] {
+        let mut preferred = Vec::new();
+        for (position, node) in nodes.iter().enumerate().filter(|(_, n)| n.kind == kind) {
+            let descendants = index.walk(
+                &view_keys(&view_key(kind, i64::from(node.id))),
+                &visible_keys,
+                false,
+            );
+            let anchor = nodes
+                .iter()
+                .filter(|n| {
+                    if kind == "domain" {
+                        n.kind == "server"
+                    } else {
+                        n.kind == "domain" || n.kind == "server"
+                    }
+                })
+                .filter(|n| descendants.contains(&view_key(n.kind.as_str(), i64::from(n.id))))
+                .map(|n| ((n.py - 48.0) / NODE_ROW_STEP) as usize)
+                .min();
+            preferred.push((
+                anchor.unwrap_or(((node.py - 48.0) / NODE_ROW_STEP) as usize),
+                position,
+            ));
+        }
+        preferred.sort_unstable();
+        let mut occupied = BTreeSet::new();
+        for (mut row, position) in preferred {
+            while !occupied.insert(row) {
+                row += 1;
+            }
+            nodes[position].py = 48.0 + row as f32 * NODE_ROW_STEP;
+            locations.insert(
+                key(kind, i64::from(nodes[position].id)),
+                (nodes[position].px, nodes[position].py),
+            );
+        }
+        counters[if kind == "domain" { 1 } else { 0 }] = occupied.last().map_or(0, |row| row + 1);
     }
     let resource_labels: HashMap<_, _> = all
         .iter()
@@ -457,7 +752,21 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
         .collect();
     // Assign distinct ports on each node side and separate tracks in each gutter.
     // Long links cross intervening lanes only in the empty space between rows.
-    let routed = links
+    // Read the hosting lane left-to-right as "server hosts service" while preserving
+    // the stored "service hosted_on server" relation and its editable record ID.
+    let display_links: Vec<_> = links
+        .iter()
+        .cloned()
+        .map(|mut link| {
+            if link.relation_type == "hosted_on" {
+                std::mem::swap(&mut link.source_type, &mut link.target_type);
+                std::mem::swap(&mut link.source_id, &mut link.target_id);
+                link.relation_type = "hosts".into();
+            }
+            link
+        })
+        .collect();
+    let routed = display_links
         .iter()
         .filter_map(|l| {
             let &(sx, sy) = locations.get(&key(&l.source_type, l.source_id))?;
@@ -498,6 +807,11 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
     let mut used_ports = HashMap::new();
     let mut used_gutters = HashMap::new();
     let mut used_rails = HashMap::new();
+    let contained_domains: BTreeSet<_> = links
+        .iter()
+        .filter(|link| link.relation_type == "contains")
+        .map(|link| link.target_id)
+        .collect();
     let mut edges = Vec::new();
     for (l, sx, sy, tx, ty, sr, tr, sg, tg) in routed {
         let mut port = |kind: &str, id, side| {
@@ -521,8 +835,8 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
             let row = sy as i32;
             let i = used_rails.entry(row).or_insert(0usize);
             *i += 1;
-            // Keep cross-lane tracks inside the 18px gap between 66px nodes.
-            sy + 68.0 + *i as f32 * 14.0 / (rails[&row] + 1) as f32
+            // Keep cross-lane tracks inside the 18px gap between 90px nodes.
+            sy + 92.0 + *i as f32 * 14.0 / (rails[&row] + 1) as f32
         };
         edges.push(TopologyEdge {
             id: l.id as i32,
@@ -535,12 +849,10 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
             .into(),
             structural: matches!(
                 l.relation_type.as_str(),
-                "hosted_on" | "origin_on" | "contains"
+                "hosts" | "origin_on" | "resolves_to" | "contains"
             ) || (l.relation_type == "owns"
                 && l.target_type == "domain"
-                && !links
-                    .iter()
-                    .any(|p| p.relation_type == "contains" && p.target_id == l.target_id)),
+                && !contained_domains.contains(&l.target_id)),
             source_key: format!("{}:{}", l.source_type, l.source_id).into(),
             target_key: format!("{}:{}", l.target_type, l.target_id).into(),
             caption: relation_name(&l.relation_type).into(),
@@ -556,7 +868,27 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
         });
     }
     w.set_topology_height(80.0 + counters.into_iter().max().unwrap_or(0) as f32 * NODE_ROW_STEP);
-    // Search the full workspace, including assets outside the current diagram and render budget.
+    refresh_search(w, all);
+    let omitted_edges = edges.len().saturating_sub(MAP_EDGE_BUDGET);
+    if omitted_edges > 0 {
+        edges.sort_by_key(|edge| {
+            if !focus.is_empty() && (edge.source_key == focus || edge.target_key == focus) {
+                0
+            } else if edge.structural {
+                1
+            } else {
+                2
+            }
+        });
+        edges.truncate(MAP_EDGE_BUDGET);
+    }
+    w.set_topology_nodes(ModelRc::new(VecModel::from(nodes)));
+    w.set_topology_edges(ModelRc::new(VecModel::from(edges)));
+    w.set_topology_status(format!("{total} assets in scope. Select a node to trace links; + / - expands or collapses its branch.{}",if omitted_edges>0 {format!(" {omitted_edges} additional links omitted here; focus an asset to inspect its connections.")} else {String::new()}).into());
+    Ok(())
+}
+fn refresh_search(w: &AppWindow, all: &[Resource]) {
+    // Search all loaded assets, independent of group, page and hidden diagram nodes.
     let resource_query = w.get_topology_query().trim().to_lowercase();
     let searchable: Vec<_> = all
         .iter()
@@ -579,11 +911,8 @@ pub fn refresh(w: &AppWindow, repo: &Repository) -> Result<(), StorageError> {
             .map(|r| format!("{}:{}", r.kind, r.id).into())
             .collect::<Vec<_>>(),
     )));
-    w.set_topology_nodes(ModelRc::new(VecModel::from(nodes)));
-    w.set_topology_edges(ModelRc::new(VecModel::from(edges)));
-    w.set_topology_status(if total>200 {format!("Showing 200 of {total} resources. Search any name, IP or port to focus its connections, or filter by business.").into()}else{format!("{total} resources. Services sit beside their host. Select a resource to highlight its links; All links shows dependencies.").into()});
-    Ok(())
 }
+
 fn report(w: &AppWindow, result: Result<(), StorageError>) {
     if let Err(e) = result {
         w.set_topology_status(e.to_string().into());
@@ -599,6 +928,8 @@ pub fn clear_selection(w: &AppWindow) {
     w.set_workspace_error("".into());
     w.set_workspace_reminder_filter(0);
     w.set_business_editor_open(false);
+    w.set_topology_group("".into());
+    w.set_topology_page(0);
     w.set_topology_view_hidden("".into());
     w.set_topology_view_collapsed("".into());
     w.set_topology_view_focus("".into());
@@ -617,14 +948,20 @@ pub fn clear_selection(w: &AppWindow) {
     w.set_topology_relation(0);
 }
 pub fn setup(window: &AppWindow, repo: Rc<RefCell<Repository>>) {
+    let cache = Rc::new(GraphCache::default());
     let weak = window.as_weak();
     let r = repo.clone();
+    let view_cache = cache.clone();
     window.on_topology_view_action(move |action, selected| {
         let Some(w) = weak.upgrade() else { return };
         let mut hidden = view_keys(&w.get_topology_view_hidden());
         let mut collapsed = view_keys(&w.get_topology_view_collapsed());
+        if action != 9 && action != 10 {
+            w.set_topology_page(0);
+        }
         match action {
             0 => {
+                w.set_topology_group("".into());
                 hidden.clear();
                 collapsed.clear();
                 w.set_topology_view_focus("".into());
@@ -662,17 +999,45 @@ pub fn setup(window: &AppWindow, repo: Rc<RefCell<Repository>>) {
                 w.set_topology_view_focus(selected.clone());
                 w.set_topology_view_expanded("".into());
             }
+            7 => {
+                w.set_topology_group("all".into());
+            }
+            8 if MAP_KINDS.contains(&selected.as_str()) => {
+                w.set_topology_group(selected.clone());
+                w.set_topology_view_focus("".into());
+                w.set_topology_view_expanded("".into());
+            }
+            9 => {
+                w.set_topology_page(w.get_topology_page().saturating_sub(1).max(0));
+            }
+            10 => {
+                w.set_topology_page(w.get_topology_page().saturating_add(1));
+            }
             _ => return,
+        }
+        if action == 1 || action == 6 {
+            w.set_topology_group("all".into());
         }
         w.set_topology_view_hidden(hidden.into_iter().collect::<Vec<_>>().join("\n").into());
         w.set_topology_view_collapsed(collapsed.into_iter().collect::<Vec<_>>().join("\n").into());
-        report(&w, refresh(&w, &r.borrow()));
+        report(&w, refresh_cached(&w, &r.borrow(), &view_cache));
     });
     let weak = window.as_weak();
     let r = repo.clone();
+    let refresh_cache = cache.clone();
     window.on_topology_refresh(move || {
         if let Some(w) = weak.upgrade() {
-            report(&w, refresh(&w, &r.borrow()));
+            report(&w, refresh_cached(&w, &r.borrow(), &refresh_cache));
+        }
+    });
+    let weak = window.as_weak();
+    let r = repo.clone();
+    window.on_topology_search(move || {
+        if let Some(w) = weak.upgrade() {
+            match snapshot(&w, &r.borrow(), &cache) {
+                Ok(data) => refresh_search(&w, &data.all),
+                Err(error) => w.set_topology_status(error.to_string().into()),
+            }
         }
     });
     let weak = window.as_weak();
@@ -963,6 +1328,8 @@ pub fn reset_demo(repo: &mut Repository) -> Result<(), StorageError> {
         backup_contact: "Casey (demo)".into(),
         environment: "Production".into(),
         documentation_state: 1,
+        checked_now: true,
+        reviewer: "Alex (demo)".into(),
         source: "Fictional demo; replace with your own information".into(),
         ..Default::default()
     };
@@ -980,6 +1347,56 @@ pub fn reset_demo(repo: &mut Repository) -> Result<(), StorageError> {
     .chain(saved.iter().map(|id| ("service", *id)))
     {
         crate::asset_context::save_context(&tx, kind, id, Some(&context))?;
+    }
+    tx.execute("UPDATE asset_context SET verified_at=NULL,verified_by='' WHERE resource_type='server' AND resource_id=?1", [servers[0].id])?;
+    tx.commit()?;
+    Ok(())
+}
+
+/// Synthetic scale data for headless tests and explicitly requested in-memory debug demos.
+#[cfg(any(test, debug_assertions))]
+pub(crate) fn seed_scale_fixture(
+    repo: &mut Repository,
+    servers: usize,
+) -> Result<(), StorageError> {
+    let tx = repo.connection.transaction()?;
+    let mut businesses = Vec::new();
+    for i in 0..10 {
+        tx.execute("INSERT INTO businesses(name,tags,notes) VALUES(?1,'scale fixture','Fictional test data')", [format!("Scale business {i:02}")])?;
+        businesses.push(tx.last_insert_rowid());
+    }
+    for i in 0..servers.min(1000) {
+        tx.execute("INSERT INTO server_records(name,purpose,tags,ip_address,ports,environment,status,position) VALUES(?1,'Synthetic origin','scale',?2,'22','production','active',?3)", params![format!("scale-server-{i:04}"),format!("10.42.{}.{}",i/250,i%250+1),i as i64+100])?;
+        let host = tx.last_insert_rowid();
+        tx.execute(
+            "INSERT INTO operational_inventory(kind,data) VALUES(1,?1)",
+            [serde_json::to_string(&Details {
+                name: format!("scale-{i:04}.example.test"),
+                ..Default::default()
+            })?],
+        )?;
+        let domain = tx.last_insert_rowid();
+        tx.execute(
+            "INSERT INTO operational_inventory(kind,data) VALUES(0,?1)",
+            [serde_json::to_string(&Details {
+                name: format!("scale-api-{i:04}"),
+                ports: "443".into(),
+                protocol: "HTTPS".into(),
+                ..Default::default()
+            })?],
+        )?;
+        let service = tx.last_insert_rowid();
+        tx.execute(
+            "INSERT INTO operational_hosts(inventory_id,server_id) VALUES(?1,?2)",
+            params![service, host],
+        )?;
+        for (st, si, tt, ti, relation) in [
+            ("business", businesses[i % 10], "domain", domain, "owns"),
+            ("domain", domain, "server", host, "origin_on"),
+            ("service", service, "server", host, "hosted_on"),
+        ] {
+            tx.execute("INSERT OR IGNORE INTO resource_links(source_type,source_id,target_type,target_id,relation_type,notes) VALUES(?1,?2,?3,?4,?5,'Synthetic fixture')",params![st,si,tt,ti,relation])?;
+        }
     }
     tx.commit()?;
     Ok(())
@@ -1045,6 +1462,258 @@ mod tests {
     }
 
     #[test]
+    fn thousand_servers_are_browsable_searchable_and_foldable() -> Result<(), StorageError> {
+        use i_slint_backend_testing::ElementHandle;
+        use std::time::Instant;
+        i_slint_backend_testing::init_no_event_loop();
+        let w = AppWindow::new().expect("window");
+        let mut repository = Repository::in_memory()?;
+        reset_demo(&mut repository)?;
+        seed_scale_fixture(&mut repository, 1000)?;
+        let repo = Rc::new(RefCell::new(repository));
+        setup(&w, repo.clone());
+        let started = Instant::now();
+        w.invoke_topology_refresh();
+        let summary_ms = started.elapsed().as_millis();
+        assert!(w.get_topology_overview());
+        assert_eq!(
+            w.get_topology_nodes()
+                .iter()
+                .map(|node| node.child_count as usize)
+                .sum::<usize>(),
+            3026
+        );
+        w.set_active_tab(7);
+        w.window().set_size(slint::PhysicalSize::new(1440, 1000));
+        w.show().expect("show map");
+        ElementHandle::find_by_accessible_label(&w, "Open server group")
+            .next()
+            .expect("group button")
+            .invoke_accessible_default_action();
+        assert_eq!(w.get_topology_group(), "server");
+        assert_eq!(w.get_topology_page_count(), 13);
+        let mut visited = BTreeSet::new();
+        let started = Instant::now();
+        for page in 0..w.get_topology_page_count() {
+            assert_eq!(w.get_topology_page(), page);
+            assert!(w.get_topology_nodes().row_count() <= MAP_PAGE_SIZE + MAP_CONTEXT_SIZE);
+            for node in w
+                .get_topology_nodes()
+                .iter()
+                .filter(|node| node.kind == "server")
+            {
+                assert!(visited.insert(node.id), "duplicate primary server");
+            }
+            if page + 1 < w.get_topology_page_count() {
+                w.invoke_topology_view_action(10, "".into());
+            }
+        }
+        let paging_ms = started.elapsed().as_millis();
+        assert_eq!(visited.len(), 1008);
+        // Search does not rebuild or reset the map page/model.
+        let page = w.get_topology_page();
+        let before = w.get_topology_nodes().row_data(0).expect("first row");
+        let started = Instant::now();
+        w.set_topology_query("scale-api-0999".into());
+        w.invoke_topology_search();
+        let search_ms = started.elapsed().as_millis();
+        assert_eq!(w.get_topology_page(), page);
+        assert_eq!(
+            w.get_topology_nodes().row_data(0).expect("unchanged row"),
+            before
+        );
+        let target = w
+            .get_topology_node_choice_keys()
+            .row_data(0)
+            .expect("search target");
+        w.invoke_topology_view_action(6, target);
+        assert_eq!(
+            w.get_topology_nodes().row_count(),
+            4,
+            "business/domain/server/service path"
+        );
+        let links_before = repo.borrow().resource_links()?;
+        let started = Instant::now();
+        ElementHandle::find_by_accessible_label(&w, "Collapse branch scale-server-0999")
+            .next()
+            .expect("inline fold button")
+            .invoke_accessible_default_action();
+        assert!(
+            !w.get_topology_nodes()
+                .iter()
+                .any(|node| node.label == "scale-api-0999")
+        );
+        ElementHandle::find_by_accessible_label(&w, "Expand branch scale-server-0999")
+            .next()
+            .expect("inline expand button")
+            .invoke_accessible_default_action();
+        assert!(
+            w.get_topology_nodes()
+                .iter()
+                .any(|node| node.label == "scale-api-0999")
+        );
+        let fold_ms = started.elapsed().as_millis();
+        assert_eq!(repo.borrow().resource_links()?, links_before);
+        println!(
+            "GRAPH_SCALE servers=1008 total=3026 summary_ms={summary_ms} pages=13 paging_total_ms={paging_ms} search_ms={search_ms} collapse_expand_ms={fold_ms} render_budget=160"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn dense_dependencies_keep_rendering_bounded_and_report_omissions() -> Result<(), StorageError>
+    {
+        i_slint_backend_testing::init_no_event_loop();
+        let w = AppWindow::new().expect("window");
+        let mut repo = Repository::in_memory()?;
+        reset_demo(&mut repo)?;
+        seed_scale_fixture(&mut repo, 70)?;
+        let services: Vec<_> = repo
+            .inventory_entries()?
+            .into_iter()
+            .filter(|entry| entry.kind == 0)
+            .map(|entry| entry.id)
+            .collect();
+        let tx = repo.connection.transaction()?;
+        for source in &services {
+            for target in &services {
+                if source != target {
+                    tx.execute("INSERT OR IGNORE INTO resource_links(source_type,source_id,target_type,target_id,relation_type,notes) VALUES('service',?1,'service',?2,'depends_on','Synthetic dense fixture')",params![source,target])?;
+                }
+            }
+        }
+        tx.commit()?;
+        w.set_topology_group("service".into());
+        refresh(&w, &repo)?;
+        assert!(w.get_topology_nodes().row_count() <= MAP_PAGE_SIZE + MAP_CONTEXT_SIZE);
+        assert_eq!(w.get_topology_edges().row_count(), MAP_EDGE_BUDGET);
+        assert!(w.get_topology_status().contains("additional links omitted"));
+        let focus = view_key("service", *services.last().expect("service"));
+        w.set_topology_view_focus(focus.clone().into());
+        refresh(&w, &repo)?;
+        assert_eq!(
+            w.get_topology_edges()
+                .iter()
+                .filter(
+                    |edge| edge.source_key == focus.as_str() || edge.target_key == focus.as_str()
+                )
+                .count(),
+            repo.resource_links()?
+                .iter()
+                .filter(|link| view_key(&link.source_type, link.source_id) == focus
+                    || view_key(&link.target_type, link.target_id) == focus)
+                .count(),
+            "focused links take priority over peer-to-peer links"
+        );
+
+        let nodes: BTreeSet<_> = w
+            .get_topology_nodes()
+            .iter()
+            .map(|node| view_key(node.kind.as_str(), i64::from(node.id)))
+            .collect();
+        for edge in w.get_topology_edges().iter() {
+            assert!(
+                nodes.contains(edge.source_key.as_str())
+                    && nodes.contains(edge.target_key.as_str())
+            );
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn cached_map_invalidates_after_edits_and_workspace_switch() -> Result<(), StorageError> {
+        i_slint_backend_testing::init_no_event_loop();
+        let w = AppWindow::new().expect("window");
+        let mut repo = Repository::in_memory()?;
+        reset_demo(&mut repo)?;
+        let cache = GraphCache::default();
+        let first = snapshot(&w, &repo, &cache)?;
+        assert!(Rc::ptr_eq(&first, &snapshot(&w, &repo, &cache)?));
+        let business = repo.businesses()?.remove(0);
+        repo.save_business(business.id, "Changed business", "", "")?;
+        let changed = snapshot(&w, &repo, &cache)?;
+        assert!(!Rc::ptr_eq(&first, &changed));
+        assert!(
+            changed
+                .all
+                .iter()
+                .any(|asset| asset.label == "Changed business")
+        );
+        w.set_demo_mode(true);
+        assert!(!Rc::ptr_eq(&changed, &snapshot(&w, &repo, &cache)?));
+        Ok(())
+    }
+
+    #[test]
+    fn indexed_graph_walk_handles_deep_cycles_and_shared_origins() {
+        use crate::relationships::ResourceLink;
+        let mut links = Vec::new();
+        for i in 0..1000 {
+            links.push(ResourceLink {
+                id: i,
+                source_type: "domain".into(),
+                source_id: i,
+                target_type: "domain".into(),
+                target_id: (i + 1) % 1000,
+                relation_type: "contains".into(),
+                notes: String::new(),
+            });
+        }
+        let active = (0..1000).map(|i| view_key("domain", i)).collect();
+        let index = GraphIndex::new(&links);
+        assert_eq!(
+            index.walk(&view_keys("domain:0"), &active, true).len(),
+            1000
+        );
+        let shown = indexed_subset(
+            &index,
+            &active,
+            "",
+            &BTreeSet::new(),
+            &view_keys("domain:0"),
+        );
+        assert_eq!(shown, view_keys("domain:0"));
+        links.clear();
+        for i in 1..=2 {
+            links.push(ResourceLink {
+                id: i,
+                source_type: "domain".into(),
+                source_id: i,
+                target_type: "server".into(),
+                target_id: 1,
+                relation_type: "origin_on".into(),
+                notes: String::new(),
+            });
+        }
+        links.push(ResourceLink {
+            id: 3,
+            source_type: "service".into(),
+            source_id: 1,
+            target_type: "server".into(),
+            target_id: 1,
+            relation_type: "hosted_on".into(),
+            notes: String::new(),
+        });
+        let active = view_keys("domain:1\ndomain:2\nserver:1\nservice:1");
+        let shown = indexed_subset(
+            &GraphIndex::new(&links),
+            &active,
+            "",
+            &BTreeSet::new(),
+            &view_keys("domain:1"),
+        );
+        assert!(shown.contains("server:1") && shown.contains("service:1"));
+        let folded = indexed_subset(
+            &GraphIndex::new(&links),
+            &active,
+            "",
+            &BTreeSet::new(),
+            &view_keys("domain:1\ndomain:2\nserver:1"),
+        );
+        assert!(!folded.contains("server:1") && !folded.contains("service:1"));
+    }
+
+    #[test]
     fn full_workspace_search_can_focus_a_resource_beyond_render_limit() -> Result<(), StorageError>
     {
         i_slint_backend_testing::init_no_event_loop();
@@ -1066,7 +1735,9 @@ mod tests {
         let repo = Rc::new(RefCell::new(repository));
         setup(&w, repo.clone());
         w.invoke_topology_refresh();
-        assert_eq!(w.get_topology_nodes().row_count(), 200);
+        assert!(w.get_topology_overview());
+        assert_eq!(w.get_topology_nodes().row_count(), 4);
+        assert!(w.get_topology_nodes().iter().all(|node| node.grouped));
         w.set_topology_query("scale-1023".into());
         w.invoke_topology_refresh();
         assert_eq!(w.get_topology_node_choices().row_count(), 1);
@@ -1309,6 +1980,59 @@ mod tests {
         Ok(())
     }
     #[test]
+    fn domains_align_to_their_hosts_without_overlapping_rows() -> Result<(), StorageError> {
+        i_slint_backend_testing::init_no_event_loop();
+        let w = AppWindow::new().expect("window");
+        let mut repo = Repository::in_memory()?;
+        reset_demo(&mut repo)?;
+        for link in repo.resource_links()? {
+            repo.delete_resource_link(link.id)?;
+        }
+        let domains: Vec<_> = resources(&repo)?
+            .into_iter()
+            .filter(|r| r.kind == "domain")
+            .collect();
+        let servers: Vec<_> = resources(&repo)?
+            .into_iter()
+            .filter(|r| r.kind == "server")
+            .collect();
+        let pairs: Vec<_> = domains.iter().zip(servers.iter().rev()).collect();
+        for (domain, server) in &pairs {
+            repo.save_resource_link(
+                0,
+                "domain",
+                domain.id,
+                "server",
+                server.id,
+                "resolves_to",
+                "",
+            )?;
+        }
+        refresh(&w, &repo)?;
+        let nodes: Vec<_> = w.get_topology_nodes().iter().collect();
+        for (domain, server) in pairs {
+            let domain = nodes
+                .iter()
+                .find(|n| n.kind == "domain" && i64::from(n.id) == domain.id)
+                .expect("domain");
+            let server = nodes
+                .iter()
+                .find(|n| n.kind == "server" && i64::from(n.id) == server.id)
+                .expect("server");
+            assert_eq!(domain.py, server.py, "DNS peers should share a row");
+        }
+        for kind in MAP_KINDS {
+            let mut rows: Vec<_> = nodes
+                .iter()
+                .filter(|n| n.kind == kind)
+                .map(|n| n.py as i32)
+                .collect();
+            rows.sort_unstable();
+            assert!(rows.windows(2).all(|r| r[1] - r[0] >= NODE_ROW_STEP as i32));
+        }
+        Ok(())
+    }
+    #[test]
     fn hosting_groups_reserve_rows_without_pushing_services_past_other_servers()
     -> Result<(), StorageError> {
         i_slint_backend_testing::init_no_event_loop();
@@ -1374,6 +2098,16 @@ mod tests {
         let nodes = w.get_topology_nodes();
         let mut endpoints = BTreeSet::new();
         for edge in w.get_topology_edges().iter() {
+            if edge.caption == "hosts" {
+                assert!(
+                    edge.source_key.starts_with("server:")
+                        && edge.target_key.starts_with("service:")
+                );
+                assert!(
+                    edge.sx < edge.tx,
+                    "hosting is read left-to-right without reversing saved semantics"
+                );
+            }
             for point in [(edge.sx, edge.sy), (edge.tx, edge.ty)] {
                 assert!(
                     endpoints.insert((point.0.to_bits(), point.1.to_bits())),
@@ -1394,13 +2128,13 @@ mod tests {
                 for node in nodes.iter() {
                     let crosses = if y1 == y2 {
                         y1 > node.py
-                            && y1 < node.py + 66.0
+                            && y1 < node.py + if node.child_count > 0 { 90.0 } else { 66.0 }
                             && x1.min(x2) < node.px + 220.0
                             && x1.max(x2) > node.px
                     } else {
                         x1 > node.px
                             && x1 < node.px + 220.0
-                            && y1.min(y2) < node.py + 66.0
+                            && y1.min(y2) < node.py + if node.child_count > 0 { 90.0 } else { 66.0 }
                             && y1.max(y2) > node.py
                     };
                     assert!(!crosses, "{} crosses node {}", edge.label, node.label);
@@ -1432,7 +2166,7 @@ mod tests {
             .invoke_accessible_default_action();
         assert_eq!(w.get_active_tab(), 7, "selection must stay on map");
         assert!(!w.get_inventory_editor_requested());
-        ElementHandle::find_by_accessible_label(&w, "Graph tools")
+        ElementHandle::find_by_accessible_label(&w, "More options")
             .next()
             .expect("graph tools disclosure")
             .invoke_accessible_default_action();

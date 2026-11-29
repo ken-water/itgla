@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="440" viewBox="0 0 360 440" role="img" aria-labelledby="title desc">
+<title id="title">One complete asset chain</title><desc id="desc">Illustrative example: Customer platform contains api.example.test, whose origin is api-prod-01, which hosts Orders API on port 8080.</desc>
+<rect width="360" height="440" fill="#edf2ed"/>
+<g fill="none" stroke="#60756b" stroke-width="2"><path d="M180 88v30m0 76v30m0 76v30"/><path d="m175 112 5 6 5-6m-10 106 5 6 5-6m-10 106 5 6 5-6"/></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#183d32">
+<rect x="20" y="16" width="320" height="72" rx="6" fill="#fff" stroke="#315fb2"/><text x="36" y="42" fill="#315fb2">Business</text><text x="36" y="68" font-weight="600">Customer platform</text>
+<rect x="20" y="122" width="320" height="72" rx="6" fill="#fff" stroke="#137b68"/><text x="36" y="148" fill="#137b68">Domain</text><text x="36" y="174" font-weight="600">api.example.test</text>
+<rect x="20" y="228" width="320" height="72" rx="6" fill="#fff" stroke="#9a5915"/><text x="36" y="254" fill="#9a5915">Origin server</text><text x="36" y="280" font-weight="600">api-prod-01 · 203.0.113.20</text>
+<rect x="20" y="334" width="320" height="72" rx="6" fill="#fff" stroke="#7950a0"/><text x="36" y="360" fill="#7950a0">Service</text><text x="36" y="386" font-weight="600">Orders API · HTTP / 8080</text>
+<text x="180" y="431" text-anchor="middle" font-size="12" fill="#50665b">Illustration · fictional data</text></g></svg>

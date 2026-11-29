@@ -92,6 +92,8 @@
   .homepage .site-nav { gap: 6px; }
 }
 
+/* The current-capabilities page uses two columns rather than a future-plan matrix. */
+
 @media (max-width: 360px) {
   .homepage .site-nav a[href="/"] { display: none; }
 }
@@ -186,8 +188,8 @@
 .website-account-note { margin: 0; padding: 24px max(24px, calc((100% - 1200px) / 2)); background: var(--canvas); color: var(--home-muted); font-size: 14px; }
 .website-account-note a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 560px) {
-  .connection-example figure { overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-  .connection-example img { width: 760px; max-width: none; border: 0; }
+  .connection-example figure { border: 1px solid var(--line); border-radius: var(--radius); }
+  .connection-example img { width: 100%; max-width: 100%; height: auto; border: 0; }
   .connection-example figcaption { padding: 0 12px; }
   .hero-product picture { display: block; }
 }

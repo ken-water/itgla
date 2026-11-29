@@ -160,3 +160,19 @@ create table if not exists user_servers (
 
 create index if not exists idx_itgla_user_servers_email
     on user_servers (email, updated_at desc);
+
+-- Optional client update reports contain no asset data or network identifiers.
+create table if not exists client_update_events (
+ event_id text primary key check (event_id ~ '^[a-f0-9]{32}$'),
+ installation_key text not null,
+ event_name text not null check(event_name in ('check','offered','download_page_opened','download_started','download_verified','download_cancelled','download_failed','install_started','upgraded')),
+ version text not null, from_version text, target_version text,
+ platform text not null, arch text not null,
+ received_at timestamptz not null default now()
+);
+create index if not exists idx_client_updates_received on client_update_events(received_at desc);
+create index if not exists idx_client_updates_outcome on client_update_events(event_name,received_at desc);
+
+-- Expand the optional update-event vocabulary for an existing candidate table.
+alter table client_update_events drop constraint if exists client_update_events_event_name_check;
+alter table client_update_events add constraint client_update_events_event_name_check check(event_name in ('check','offered','download_page_opened','download_started','download_verified','download_cancelled','download_failed','install_started','upgraded'));

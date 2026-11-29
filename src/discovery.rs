@@ -15,8 +15,7 @@ use serde::{Deserialize, Serialize};
 mod authorized;
 mod enrichment;
 pub use authorized::{
-    AuthorizedCheckOptions, AuthorizedCheckReport, AuthorizedTarget, CheckProfile, CheckTransport,
-    PortCheckObservation, PortCheckStatus, TcpTransport, run_authorized_checks,
+    AuthorizedCheckOptions, AuthorizedTarget, CheckProfile, TcpTransport, run_authorized_checks,
 };
 pub use enrichment::DiscoveryOptions;
 
@@ -194,6 +193,10 @@ fn extract_hosts(text: &str, root: &str) -> BTreeSet<String> {
 }
 
 fn resolve(host: &str) -> Vec<IpAddr> {
+    resolve_bounded(host, std::time::Duration::from_secs(3))
+}
+
+pub(super) fn resolve_bounded(host: &str, timeout: std::time::Duration) -> Vec<IpAddr> {
     if DNS_WORKERS
         .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |count| {
             (count < 4).then_some(count + 1)
@@ -218,9 +221,7 @@ fn resolve(host: &str) -> Vec<IpAddr> {
         let _ = send.send(addresses);
         DNS_WORKERS.fetch_sub(1, Ordering::SeqCst);
     });
-    receive
-        .recv_timeout(std::time::Duration::from_secs(3))
-        .unwrap_or_default()
+    receive.recv_timeout(timeout).unwrap_or_default()
 }
 
 fn is_public_ip(ip: IpAddr) -> bool {

@@ -1,5 +1,5 @@
-﻿import { DataTable, GridRow } from "data-table.slint";
-import { WorkspacePanel, WorkspaceDetail, WorkspaceItem, DiscoveryRow, StartChoice } from "workspace.slint";
+﻿import { DataTable, GridRow, ColumnCopyButton } from "data-table.slint";
+import { WorkspacePanel, WorkspaceDetail, WorkspaceItem, DiscoveryRow, StartChoice, AssetDetailField, AssetDetailAction } from "workspace.slint";
 import { AssetContextForm, AssetContextEditor } from "asset-context.slint";
 import { TopologyPanel, TopologyNode, TopologyEdge, BusinessItem } from "topology.slint";
 import { InventoryPanel, InventoryForm, InventoryRow, InventoryChoice } from "inventory.slint";
@@ -183,14 +183,14 @@ component HeaderCell inherits Rectangle {
     accessible-enabled: root.ascending-mode >= 0;
     accessible-action-default => { if root.ascending-mode >= 0 { root.sort(root.current-mode == root.ascending-mode ? root.descending-mode : root.ascending-mode); } }
     Rectangle { x: parent.width - 1px; width: 1px; height: parent.height; background: UiColors.border; }
-    Text { x: 10px; width: parent.width - (root.copy-enabled ? 90px : root.ascending-mode >= 0 ? 38px : 16px); height: parent.height; text: root.title; color: root.sorted ? UiColors.success : UiColors.muted; font-size: root.header-font-size; font-weight: 700; vertical-alignment: center; overflow: elide; }
-    if root.copy-enabled: Button { x: parent.width - 58px; width: 44px; height: parent.height; compact: true; quiet: true; text: "Copy"; accessible-label: "Copy column " + root.title; clicked => { root.copy(); } }
-    if root.ascending-mode >= 0: Text { x: parent.width - (root.copy-enabled ? 80px : 34px); width: 20px; height: parent.height; text: root.current-mode == root.ascending-mode ? "↑" : root.current-mode == root.descending-mode ? "↓" : "↕"; color: root.sorted ? UiColors.success : UiColors.muted; font-size: UiColors.body-size + 3px; font-weight: 700; vertical-alignment: center; horizontal-alignment: center; }
+    Text { x: 10px; width: parent.width - (root.copy-enabled ? 82px : root.ascending-mode >= 0 ? 38px : 16px); height: parent.height; text: root.title; color: root.sorted ? UiColors.success : UiColors.muted; font-size: root.header-font-size; font-weight: 700; vertical-alignment: center; overflow: elide; }
+    if root.ascending-mode >= 0: Text { x: parent.width - (root.copy-enabled ? 78px : 34px); width: 20px; height: parent.height; text: root.current-mode == root.ascending-mode ? "↑" : root.current-mode == root.descending-mode ? "↓" : "↕"; color: root.sorted ? UiColors.success : UiColors.muted; font-size: UiColors.body-size + 3px; font-weight: 700; vertical-alignment: center; horizontal-alignment: center; }
     sort-touch := TouchArea {
-        width: parent.width - (root.copy-enabled ? 58px : 14px); enabled: root.ascending-mode >= 0; mouse-cursor: pointer;
+        width: parent.width - (root.copy-enabled ? 50px : 14px); enabled: root.ascending-mode >= 0; mouse-cursor: pointer;
         clicked => { root.sort(root.current-mode == root.ascending-mode ? root.descending-mode : root.ascending-mode); }
         Tooltip { text: root.current-mode == root.ascending-mode ? @markdown("Ascending · Click for descending") : root.current-mode == root.descending-mode ? @markdown("Descending · Click for ascending") : @markdown("Click to sort ascending · Numbers sort by value"); }
     }
+    if root.copy-enabled: ColumnCopyButton { x: parent.width - 46px; y: (parent.height - self.height) / 2; title: root.title; copy => { root.copy(); } }
     header-focus := FocusScope {
         width: 0px; enabled: root.ascending-mode >= 0;
         key-pressed(event) => {
@@ -398,7 +398,7 @@ export component AppWindow inherits Window {
     callback endpoint-delete(int);
     callback endpoint-new;
     endpoint-new => { root.endpoint-id = 0; root.endpoint-port = ""; root.endpoint-transport = 0; root.endpoint-protocol = ""; root.endpoint-purpose = ""; }
-    changed endpoints-open => { if root.endpoints-open { ports-popup.show(); } else { ports-popup.close(); servers-tab.focus(); } }
+    changed endpoints-open => { if root.endpoints-open { ports-popup.show(); } else { ports-popup.close(); overview-tab.focus(); } }
     title: "ITGLA - IT Resource Workspace";
     icon: @image-url("../assets/itgla.png");
     preferred-width: 1240px; preferred-height: 800px; min-width: 1000px; min-height: 640px; background: UiColors.canvas;
@@ -459,6 +459,12 @@ export component AppWindow inherits Window {
     in-out property <string> status-message;
     in-out property <bool> status-is-error: false;
     in-out property <string> copy-notice;
+    in-out property <string> topology-group;
+    in-out property <int> topology-page;
+    in property <int> topology-page-count;
+    in property <string> topology-page-label;
+    in property <bool> topology-overview;
+    callback topology-search();
     in property <[TopologyNode]> topology-nodes;
     in property <[TopologyEdge]> topology-edges;
     in property <[BusinessItem]> business-rows;
@@ -562,8 +568,19 @@ export component AppWindow inherits Window {
     in property <bool> workspace-can-back;
     callback workspace-back();
     in property <string> workspace-detail-text;
+    in property <string> workspace-detail-title;
+    in property <string> workspace-detail-kind;
+    in property <string> workspace-detail-notes;
+    in property <string> workspace-detail-documentation;
+    in property <[AssetDetailField]> workspace-detail-fields;
+    in property <[AssetDetailAction]> workspace-detail-actions;
+    callback workspace-connect(int);
+    callback workspace-open-documentation();
     in property <[WorkspaceItem]> workspace-related;
     in property <[WorkspaceItem]> workspace-reminders;
+    in property <[WorkspaceItem]> workspace-handover-gaps;
+    in property <int> workspace-handover-gap-count;
+    in-out property <bool> workspace-handover-only: false;
     in property <int> workspace-attention-count;
     in-out property <int> workspace-reminder-filter;
     in-out property <bool> workspace-search-open;
@@ -585,7 +602,22 @@ export component AppWindow inherits Window {
     callback workspace-reminder-action(string,int);
     callback workspace-review(string);
     changed workspace-search-open => { if root.workspace-search-open { workspace-search-popup.show(); } else { workspace-search-popup.close(); workspace-search-trigger.focus(); } }
-    public function open-workspace-search() { if !root.restore-confirm-open && !root.onboarding-open && !root.appearance-open && !root.server-editor-open && !root.inventory-editor-requested && !root.import-dialog-open && !root.endpoints-open && !root.site-editor-open && !root.business-editor-open { root.workspace-search-index = 0; root.workspace-search-open = true; root.workspace-refresh(); } }
+    // Navigation retains drafts; only the editor on the current page blocks search.
+    private property <bool> visible-editor-open:
+        (root.active-tab == 0 && root.server-editor-open)
+        || (root.active-tab == 1 && root.site-editor-open)
+        || ((root.active-tab == 4 || root.active-tab == 5) && root.inventory-editor-requested)
+        || (root.active-tab == 6 && root.business-editor-open);
+    public function open-workspace-search() {
+        if !root.update-dialog-open && !root.collector-open && !root.active-checks-open
+            && !root.handover-preview-open && !root.restore-confirm-open && !root.onboarding-open
+            && !root.appearance-open && !root.visible-editor-open && !root.import-dialog-open
+            && !root.endpoints-open && !root.host-details-open && root.workspace-reminder-key == "" {
+            root.workspace-search-index = 0;
+            root.workspace-search-open = true;
+            root.workspace-refresh();
+        }
+    }
     in-out property <int> selected-work-id: 0;
     in-out property <string> work-title;
     in-out property <string> work-kind: "change";
@@ -787,7 +819,7 @@ export component AppWindow inherits Window {
     callback tab-selected(int);
     callback discover-url(string);
     callback discovery-review(string,string);
-    function request-tab(tab: int) { if !root.restore-confirm-open && !root.onboarding-open && !root.endpoints-open && !root.appearance-open && !root.workspace-search-open && root.workspace-reminder-key == "" { root.workspace-detail-open = false; root.tab-selected(tab); } }
+    function request-tab(tab: int) { if !root.update-dialog-open && !root.collector-open && !root.active-checks-open && !root.handover-preview-open && !root.restore-confirm-open && !root.onboarding-open && !root.endpoints-open && !root.appearance-open && !root.workspace-search-open && root.workspace-reminder-key == "" { root.workspace-detail-open = false; if tab == 0 || tab == 1 || tab == 4 || tab == 5 || tab == 6 { root.asset-shortcuts-open = true; } root.tab-selected(tab); } }
     callback work-selected(int);
     callback save-work(int, string, string, string, string, string, string, string, string);
     callback new-work;
@@ -817,7 +849,7 @@ export component AppWindow inherits Window {
         root.importing-sites = sites;
         root.import-default-tags = sites ? "production" : "imported";
         root.import-default-ip-address = sites ? "Active" : "";
-        root.import-default-ports = sites ? "" : "443";
+        root.import-default-ports = "";
         root.import-default-name = "";
         root.import-default-environment = "Production";
         root.import-default-status = "Active";
@@ -839,6 +871,14 @@ export component AppWindow inherits Window {
     callback choose-restore;
     callback confirm-restore;
     callback export-handover;
+    in-out property <bool> handover-preview-open: false;
+    in property <[string]> handover-business-keys;
+    in property <[string]> handover-business-labels;
+    in-out property <int> handover-business-index;
+    in-out property <bool> handover-include-notes: false;
+    in property <string> handover-preview-text;
+    callback refresh-handover-preview();
+    callback save-handover();
     in-out property <bool> restore-confirm-open: false;
     in-out property <string> restore-source;
     in-out property <length> settings-scroll-y: 0px;
@@ -855,15 +895,62 @@ export component AppWindow inherits Window {
     callback remove-priority(int);
     callback add-media(string);
     callback remove-media(int);
+    in-out property <bool> asset-shortcuts-open: false;
+    in property <string> installed-version;
+    in property <string> available-version;
+    in property <string> update-status: "Check for a new version when you choose. No automatic installation.";
+    in property <bool> update-busy;
+    in-out property <bool> auto-update-check;
+    in-out property <bool> update-reports;
+    callback check-update();
+    callback update-preferences();
+    callback open-update-download();
+    in-out property <bool> update-dialog-open;
+    in-out property <bool> update-restart-supported;
+    in property <bool> update-transfer-busy;
+    in property <bool> update-ready;
+    in property <float> update-transfer-progress;
+    in property <string> update-transfer-status: "Download the verified package here, then install and restart ITGLA.";
+    callback begin-update();
+    callback cancel-update();
+    callback install-update();
+    changed update-dialog-open => { if root.update-dialog-open { update-dialog.show(); } else { update-dialog.close(); } }
+    in-out property <bool> collector-open;
+    in property <[string]> collector-items;
+    in-out property <int> collector-index;
+    in-out property <bool> collector-use-name;
+    in-out property <bool> collector-use-version;
+    in property <string> collector-summary;
+    callback choose-collector();
+    callback collector-select();
+    callback collector-flags();
+    callback apply-collector();
+    changed collector-open => { if root.collector-open { collector-popup.show(); } else { collector-popup.close(); } }
+    in-out property <bool> active-checks-open;
+    in-out property <bool> active-checks-authorized;
+    in-out property <string> active-check-targets;
+    in-out property <int> active-check-profile;
+    changed active-check-profile => { root.active-checks-authorized = false; }
+    in-out property <string> active-check-ports: "22,80,443";
+    in property <bool> active-checks-busy;
+    in property <string> active-checks-status: "Only check machines you own or have permission to inspect.";
+    in property <string> active-checks-output;
+    in property <float> active-checks-progress;
+    changed active-check-targets => { root.active-checks-authorized = false; }
+    changed active-check-ports => { root.active-checks-authorized = false; }
+    callback start-active-checks();
+    callback stop-active-checks();
+    changed active-checks-open => { if root.active-checks-open { active-checks-popup.show(); } else { active-checks-popup.close(); } }
     callback focus-navigation;
-    focus-navigation => { servers-tab.focus(); }
+    focus-navigation => { overview-tab.focus(); }
     callback reset-work-view;
-    reset-work-view => { root.work-page-scroll-y = 0px; root.work-view-reset-counter += 1; root.work-view-reset-pending = true; servers-tab.focus(); }
+    reset-work-view => { root.work-page-scroll-y = 0px; root.work-view-reset-counter += 1; root.work-view-reset-pending = true; overview-tab.focus(); }
 
     workspace-shortcuts := FocusScope {
         width: parent.width; height: parent.height;
         key-pressed(event) => {
             if event.modifiers.control && (event.text == "k" || event.text == "K") { root.open-workspace-search(); return accept; }
+            if event.text == Key.Escape && root.handover-preview-open { root.handover-preview-open = false; return accept; }
             if event.text == Key.Escape && root.workspace-detail-open { root.workspace-detail-open = false; workspace-search-trigger.focus(); return accept; }
             return reject;
         }
@@ -881,29 +968,37 @@ export component AppWindow inherits Window {
     Rectangle {
         x: 12px; y: 72px; width: 152px; height: parent.height - 88px;
         background: UiColors.surface; border-radius: 8px;
-        NavigationTab { x: 6px; y: 12px; width: parent.width - 12px; height: 40px; label: "Overview"; selected: root.active-tab == 8; activated => { root.request-tab(8); } }
-        NavigationTab { x: 6px; y: 56px; width: parent.width - 12px; height: 40px; label: "Assets"; selected: root.active-tab == 9; activated => { root.request-tab(9); } }
-        servers-tab := NavigationTab { x: 16px; y: 104px; width: parent.width - 22px; height: 34px; label: "Servers"; selected: root.active-tab == 0; activated => { root.request-tab(0); } }
-        NavigationTab { x: 16px; y: 142px; width: parent.width - 22px; height: 34px; label: "Services"; selected: root.active-tab == 4; activated => { root.request-tab(4); } }
-        NavigationTab { x: 16px; y: 180px; width: parent.width - 22px; height: 34px; label: "Domains"; selected: root.active-tab == 5; activated => { root.request-tab(5); } }
-        NavigationTab { x: 16px; y: 218px; width: parent.width - 22px; height: 34px; label: "Businesses"; selected: root.active-tab == 6; activated => { root.request-tab(6); } }
-        sites-tab := NavigationTab { x: 16px; y: 256px; width: parent.width - 22px; height: 34px; label: "Sites"; selected: root.active-tab == 1; activated => { root.request-tab(1); } }
-        NavigationTab { x: 6px; y: 308px; width: parent.width - 12px; height: 40px; label: "Asset map"; selected: root.active-tab == 7; activated => { root.request-tab(7); } }
-        NavigationTab { x: 6px; y: 352px; width: parent.width - 12px; height: 40px; label: "Reminders"; selected: root.active-tab == 13; activated => { root.request-tab(13); } }
+        overview-tab := NavigationTab { x: 6px; y: 12px; width: parent.width - 12px; height: 40px; label: "Overview"; selected: root.active-tab == 8; activated => { root.request-tab(8); } }
+        NavigationTab { x: 6px; y: 56px; width: parent.width - 12px; height: 40px; label: "Assets"; selected: root.active-tab == 9 || root.active-tab == 0 || root.active-tab == 4 || root.active-tab == 5 || root.active-tab == 6 || root.active-tab == 1; activated => { if !root.update-dialog-open && !root.collector-open && !root.active-checks-open && !root.handover-preview-open && !root.restore-confirm-open && !root.onboarding-open && !root.endpoints-open && !root.appearance-open && !root.workspace-search-open && root.workspace-reminder-key == "" { root.asset-shortcuts-open = !root.asset-shortcuts-open; root.request-tab(9); } } }
+        if root.asset-shortcuts-open: Rectangle { x: 0; y: 100px; width: parent.width; height: 196px; background: transparent;
+            servers-tab := NavigationTab { x: 16px; y: 0px; width: parent.width - 22px; height: 34px; label: "Servers"; selected: root.active-tab == 0; activated => { root.request-tab(0); } }
+            NavigationTab { x: 16px; y: 38px; width: parent.width - 22px; height: 34px; label: "Services"; selected: root.active-tab == 4; activated => { root.request-tab(4); } }
+            NavigationTab { x: 16px; y: 76px; width: parent.width - 22px; height: 34px; label: "Domains"; selected: root.active-tab == 5; activated => { root.request-tab(5); } }
+            NavigationTab { x: 16px; y: 114px; width: parent.width - 22px; height: 34px; label: "Businesses"; selected: root.active-tab == 6; activated => { root.request-tab(6); } }
+            sites-tab := NavigationTab { x: 16px; y: 152px; width: parent.width - 22px; height: 34px; label: "Bookmarks"; selected: root.active-tab == 1; activated => { root.request-tab(1); } }
+        }
+        NavigationTab { x: 6px; y: root.asset-shortcuts-open ? 308px : 100px; width: parent.width - 12px; height: 40px; label: "Asset map"; selected: root.active-tab == 7; activated => { root.request-tab(7); } }
+        NavigationTab { x: 6px; y: root.asset-shortcuts-open ? 352px : 144px; width: parent.width - 12px; height: 40px; label: "Reminders"; selected: root.active-tab == 13; activated => { root.request-tab(13); } }
+        if root.available-version != "": Button { x: 6px; y: parent.height - 100px; width: parent.width - 12px; height: 36px; text: "Update " + root.available-version; primary: true; clicked => { root.open-update-download(); } }
         settings-tab := NavigationTab { x: 6px; y: parent.height - 54px; width: parent.width - 12px; height: 42px; label: "Settings"; selected: root.active-tab == 2; activated => { root.request-tab(2); } }
     }
 
     if root.active-tab == 8 || root.active-tab == 9 || root.active-tab == 13: WorkspacePanel {
+        copy-grid(kind,row-id,column) => { root.copy-grid(kind,row-id,column); }
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - 24px; height: parent.height - 104px;
         column-widths <=> root.workspace-column-widths; fitted <=> root.workspace-fitted; sort-mode <=> root.workspace-sort;
         businesses: root.workspace-businesses; recent: root.workspace-recent;
+        handover-only <=> root.workspace-handover-only;
+        review-handover => { root.workspace-query = ""; root.workspace-type = 0; root.workspace-handover-only = true; root.request-tab(9); root.workspace-refresh(); }
         page: root.active-tab; rows: root.workspace-rows; keys: root.workspace-keys;
         query <=> root.workspace-query; type-index <=> root.workspace-type; reminder-filter <=> root.workspace-reminder-filter;
-        count: root.workspace-count; result-status: root.workspace-result-status; reminders: root.workspace-reminders; attention-count: root.workspace-attention-count; error: root.workspace-error; demo: root.demo-mode; has-assets: root.workspace-has-assets;
+        count: root.workspace-count; result-status: root.workspace-result-status; reminders: root.workspace-reminders; handover-gaps: root.workspace-handover-gaps; handover-gap-count: root.workspace-handover-gap-count; attention-count: root.workspace-attention-count; error: root.workspace-error; demo: root.demo-mode; has-assets: root.workspace-has-assets;
         sample => { if root.demo-mode { root.exit-demo(); } else { root.enter-demo(); } }
         search => { root.open-workspace-search(); }
         handover => { root.export-handover(); }
         status: root.status-message; status-error: root.status-is-error;
+        port-checks => { root.active-checks-open = true; }
+        import-collector => { root.choose-collector(); }
         discovery-url <=> root.discovery-url; discovery-status: root.discovery-status; discovery-results: root.discovery-results;
         discovery-busy: root.discovery-busy; discovery-progress: root.discovery-progress; discovery-warnings: root.discovery-warnings;
         discovery-ct <=> root.discovery-ct; discovery-ct-proxy <=> root.discovery-ct-proxy;
@@ -923,7 +1018,10 @@ export component AppWindow inherits Window {
     }
 
     if root.active-tab == 6 || root.active-tab == 7: TopologyPanel {
+        copy-grid(kind,row-id,column) => { root.copy-grid(kind,row-id,column); }
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - 24px; height: parent.height - 104px;
+        overview: root.topology-overview; group: root.topology-group; page: root.topology-page; page-count: root.topology-page-count; page-label: root.topology-page-label;
+        search => { root.topology-search(); }
         view-hidden-count: root.topology-hidden-count; recovery-choices: root.topology-recovery-choices; recovery-keys: root.topology-recovery-keys;
         focus-key: root.topology-view-focus; view-action(action,key) => { root.topology-view-action(action,key); }
         grid-rows: root.business-grid; grid-sort-mode: root.business-grid-sort; grid-sort(mode) => { root.grid-sort(0,mode); }
@@ -943,6 +1041,7 @@ export component AppWindow inherits Window {
     }
 
     if root.active-tab == 4 || root.active-tab == 5: InventoryPanel {
+        copy-grid(kind,row-id,column) => { root.copy-grid(kind,row-id,column); }
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - 24px; height: parent.height - 104px;
         editor-open <=> root.inventory-editor-requested;
         show-map => { root.request-tab(7); }
@@ -974,6 +1073,7 @@ export component AppWindow inherits Window {
         remove-relation(id) => { root.inventory-relation-remove(id); }
         verify => { root.inventory-verify(); }
         export => { root.inventory-export(); }
+        view-record(id) => { root.workspace-open((root.active-tab == 4 ? "service:" : "domain:") + id); }
         connect => { root.inventory-connect(); }
         open-host(id) => { root.open-server-inventory(id); }
     }
@@ -1069,7 +1169,7 @@ export component AppWindow inherits Window {
 
     if root.active-tab == 1: Rectangle {
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - (root.site-editor-open ? 384px : 24px); height: parent.height - 104px; background: transparent;
-        PageHeader { x: 0; y: 0; text: root.show-hidden-sites ? "Hidden sites" : "Sites"; token-size: root.page-title-font-size; }
+        PageHeader { x: 0; y: 0; text: root.show-hidden-sites ? "Hidden bookmarks" : "Web bookmarks"; token-size: root.page-title-font-size; }
         Button { x: parent.width - 254px; y: -4px; width: 112px; height: 32px; primary: true; text: "New site"; clicked => { root.editing-site-id = 0; root.editing-site-name = ""; root.editing-site-url = ""; root.editing-site-environment = root.environment-options[0]; root.editing-site-status = root.status-options[0]; root.editing-site-purpose = ""; root.editing-site-tags = ""; root.status-message = ""; root.site-editor-open = true; } }
         Button { x: parent.width - 132px; y: -4px; width: 132px; height: 32px; text: root.show-hidden-sites ? "Back to active" : "Hidden (" + root.hidden-site-count + ")"; clicked => { root.show-hidden-sites-changed(!root.show-hidden-sites); } }
         HorizontalLayout {
@@ -1140,9 +1240,9 @@ export component AppWindow inherits Window {
         ScrollView {
             content-y <=> root.settings-scroll-y;
             x: 0; y: 74px; width: parent.width; height: parent.height - 144px;
-            content-width: self.width; content-height: 1080px + (UiColors.body-size - 11px) * 10;
+            content-width: self.width; content-height: 1440px + (UiColors.body-size - 11px) * 10;
             Rectangle {
-                x: 0; y: 0; width: parent.width; height: 1080px + (UiColors.body-size - 11px) * 10; background: transparent;
+                x: 0; y: 0; width: parent.width; height: 1440px + (UiColors.body-size - 11px) * 10; background: transparent;
                 Rectangle { x: 0; y: 0; width: parent.width; height: 396px + (UiColors.body-size - 11px) * 10; background: UiColors.surface;
                     VerticalLayout {
                         padding: 20px; spacing: 12px;
@@ -1195,7 +1295,23 @@ export component AppWindow inherits Window {
                         Button { compact: true; text: "Export handover"; clicked => { root.export-handover(); } }
                         Rectangle { horizontal-stretch: 1; background: transparent; }
                     }
-                    Text { x: 20px; y: 256px; width: parent.width - 40px; height: 84px; text: "Full backups include sensitive data; store them securely. Windows credentials remain tied to your Windows profile. Handover exports omit credential fields and notes; review names, addresses and contacts before sharing."; color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
+                    Text { x: 20px; y: 256px; width: parent.width - 40px; height: 84px; text: "Full backups include sensitive data; store them securely. Windows credentials remain tied to your Windows profile. Preview handover documents before saving. Notes and document links are optional; saved credential fields are excluded."; color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
+                }
+                Rectangle { x: 0; y: 1030px + (UiColors.body-size - 11px) * 10; width: parent.width; height: 340px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
+                    VerticalLayout { padding: 20px; spacing: 12px;
+                        PanelTitle { text: "Updates and privacy"; token-size: root.panel-title-font-size; }
+                        Text { text: "Installed: ITGLA " + root.installed-version; color: UiColors.text; font-size: root.body-font-size; }
+                        CheckBox { text: "Check itgla.com for updates once a day"; enabled: !root.demo-mode; checked <=> root.auto-update-check; toggled => { root.update-preferences(); } }
+                        CheckBox { text: "Share anonymous update and upgrade reports"; enabled: !root.demo-mode; checked <=> root.update-reports; toggled => { root.update-preferences(); } }
+                        Text { text: "Reporting is optional. Sends a random ID, versions, platform and update actions; never assets or credentials. Disabling clears unsent reports. Verified download, installer launch and new-version startup are counted separately."; color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
+                        Text { text: root.update-status; color: UiColors.text; font-size: root.body-font-size; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+                        HorizontalLayout { spacing: 12px;
+                            Button { compact: true; text: root.update-busy ? "Checking..." : "Check for updates"; enabled: !root.update-busy && !root.demo-mode; clicked => { root.check-update(); } }
+                            if root.available-version != "": Button { compact: true; primary: true; text: "Update to " + root.available-version; clicked => { root.open-update-download(); } }
+
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                        }
+                    }
                 }
             }
         }
@@ -1263,7 +1379,7 @@ export component AppWindow inherits Window {
         Timer {
             interval: 50ms;
             running: root.work-view-reset-pending;
-            triggered => { servers-tab.focus(); work-page-scroll.content-y = 0px; root.work-page-scroll-y = 0px; root.work-view-reset-pending = false; }
+            triggered => { overview-tab.focus(); work-page-scroll.content-y = 0px; root.work-page-scroll-y = 0px; root.work-view-reset-pending = false; }
         }
         Rectangle { x: 0; y: 0; width: parent.width * 0.46; height: parent.height; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; }
         ScrollView { x: 1px; y: 52px; width: parent.width * 0.46 - 2px; height: parent.height - 53px; accessible-role: list; accessible-label: "Work items"; VerticalLayout { width: parent.width; spacing: 0px; for item in root.work-items: WorkListRow { item: item; title-font-size: root.body-font-size; metadata-font-size: root.caption-font-size; selected(id) => { root.work-selected(id); } quick-status(id, status) => { root.work-quick-status(id, status); } } } }
@@ -1390,7 +1506,16 @@ export component AppWindow inherits Window {
                         Text { text: root.workspace-search-status; color: UiColors.muted; font-size: UiColors.body-size; }
                         if root.workspace-error != "": Text { text: root.workspace-error; color: UiColors.error; wrap: word-wrap; }
                         ScrollView { VerticalLayout { spacing: 8px;
-                            for item[index] in root.workspace-search-results: Button { height: 64px; checked: root.workspace-search-index == index; accessible-checkable: true; text: item.title + "\n" + item.subtitle; clicked => { root.workspace-search-open = false; root.workspace-open(item.key); } }
+                            for item[index] in root.workspace-search-results: Rectangle {
+                                height: max(58px, UiColors.body-size * 4); background: root.workspace-search-index == index ? UiColors.selected : UiColors.surface; border-radius: 4px;
+                                accessible-role: button; accessible-label: item.title + " " + item.subtitle;
+                                accessible-action-default => { root.workspace-search-open = false; root.workspace-open(item.key); }
+                                VerticalLayout { padding: 10px; spacing: 4px;
+                                    Text { text: item.title; color: UiColors.text; font-size: UiColors.body-size; font-weight: 650; overflow: elide; }
+                                    Text { text: item.subtitle; color: UiColors.muted; font-size: UiColors.body-size - 1px; overflow: elide; }
+                                }
+                                TouchArea { clicked => { root.workspace-search-open = false; root.workspace-open(item.key); } }
+                            }
                             Rectangle { vertical-stretch: 1; background: transparent; }
                         } }
                     }
@@ -1401,6 +1526,11 @@ export component AppWindow inherits Window {
     if root.workspace-detail-open: WorkspaceDetail {
         x: max(root.workspace-left, parent.width - 530px); y: 64px; width: min(530px, parent.width - root.workspace-left); height: parent.height - 72px;
         text: root.workspace-detail-text; history: root.workspace-detail-history; related: root.workspace-related;
+        title: root.workspace-detail-title; kind: root.workspace-detail-kind; notes: root.workspace-detail-notes;
+        fields: root.workspace-detail-fields; actions: root.workspace-detail-actions; documentation: root.workspace-detail-documentation;
+        copy(value,label) => { root.copy-value(value,label); }
+        connect(index) => { root.workspace-connect(index); }
+        open-documentation => { root.workspace-open-documentation(); }
         can-back: root.workspace-can-back; back => { root.workspace-back(); }
         close => { root.workspace-detail-open = false; workspace-search-trigger.focus(); }
         open(key) => { root.workspace-open(key); }
@@ -1453,6 +1583,86 @@ export component AppWindow inherits Window {
             Button { x: parent.width - 128px; y: parent.height - 52px; width: 108px; height: 36px; primary: true; text: "Apply"; clicked => { root.save-settings(); if !root.appearance-error { root.appearance-open = false; appearance-popup.close(); appearance-trigger.focus(); } } }
         }
         }
+        }
+    }
+
+    update-dialog := PopupWindow {
+        x: 0; y: 0; width: root.width; height: root.height;
+        close-policy: no-auto-close;
+        FocusScope { key-pressed(event) => { if event.text == Key.Escape && !root.update-transfer-busy { root.update-dialog-open = false; return accept; } return reject; }
+            Rectangle { width: parent.width; height: parent.height; background: #00000066;
+                TouchArea { }
+                Rectangle { x: max(20px,(parent.width - self.width)/2); y: max(24px,(parent.height - self.height)/2); width: min(720px,parent.width - 40px); height: min(440px,parent.height - 48px); background: UiColors.surface; border-radius: 8px; border-width: 1px; border-color: UiColors.border;
+                    VerticalLayout { padding: 24px; spacing: 16px;
+                        Text { text: "Update ITGLA"; color: UiColors.text; font-size: root.panel-title-font-size; font-weight: 650; }
+                        Text { text: root.installed-version + "  to  " + root.available-version; color: UiColors.text; font-size: root.body-font-size; }
+                        ScrollView { vertical-stretch: 1; Text { width: parent.width; text: root.update-transfer-status; wrap: word-wrap; horizontal-alignment: left; vertical-alignment: top; color: UiColors.text; font-size: root.body-font-size; accessible-role: text; accessible-label: self.text; } }
+                        Rectangle { height: 8px; background: UiColors.raised; border-radius: 4px; accessible-role: progress-indicator; accessible-label: "Update download progress"; accessible-value: round(root.update-transfer-progress*100) + "%";
+                            Rectangle { x: 0px; width: parent.width*root.update-transfer-progress; height: parent.height; background: UiColors.primary; border-radius: 4px; }
+                        }
+                        Text { text: "Your workspace is kept. A backup is created before installation. ITGLA closes for installation; Windows restarts automatically when installation succeeds. Other systems may ask for installation confirmation."; wrap: word-wrap; color: UiColors.muted; font-size: root.body-font-size; }
+                        HorizontalLayout { spacing: 12px;
+                            if !root.update-ready: Button { compact: true; primary: true; text: root.update-transfer-busy ? "Downloading..." : "Download update"; enabled: !root.update-transfer-busy && !root.demo-mode; clicked => { root.begin-update(); } }
+                            if root.update-ready: Button { compact: true; primary: true; text: root.update-restart-supported ? "Install and restart" : "Open installer"; enabled: !root.update-transfer-busy && !root.demo-mode; clicked => { root.install-update(); } }
+                            if root.update-transfer-busy: Button { compact: true; text: "Cancel"; clicked => { root.cancel-update(); } }
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                            Button { compact: true; text: "Later"; enabled: !root.update-transfer-busy; clicked => { root.update-dialog-open = false; } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    collector-popup := PopupWindow {
+        x: 0; y: 0; width: root.width; height: root.height;
+        close-policy: no-auto-close;
+        FocusScope { key-pressed(event) => { if event.text == Key.Escape { root.collector-open = false; return accept; } return reject; }
+            Rectangle { width: parent.width; height: parent.height; background: #00000066;
+                TouchArea { }
+                Rectangle { x: max(20px, (parent.width - self.width) / 2); y: 24px; width: min(820px, parent.width - 40px); height: parent.height - 48px; background: UiColors.surface; border-radius: 8px; border-width: 1px; border-color: UiColors.border;
+                    VerticalLayout { padding: 24px; spacing: 14px;
+                        Text { text: "Review server collection"; color: UiColors.text; font-size: root.panel-title-font-size; font-weight: 650; }
+                        ComboBox { model: root.collector-items; current-index <=> root.collector-index; accessible-label: "Collected host or listener"; selected => { root.collector-select(); } }
+                        ScrollView { vertical-stretch: 1; Text { text: root.collector-summary; wrap: word-wrap; color: UiColors.text; font-size: root.body-font-size; } }
+                        CheckBox { text: "Replace this existing name with the observed name"; checked <=> root.collector-use-name; toggled => { root.collector-flags(); } }
+                        CheckBox { text: "Replace this existing version when a version was observed"; enabled: root.collector-index > 0; checked <=> root.collector-use-version; toggled => { root.collector-flags(); } }
+                        Text { text: "Import adds all new listeners as proposals. Existing values change only for selected fields. Cancel changes nothing. Repeated imports retain existing services."; wrap: word-wrap; color: UiColors.muted; font-size: root.body-font-size; }
+                        HorizontalLayout { spacing: 12px;
+                            Button { compact: true; primary: true; text: "Confirm import"; clicked => { root.apply-collector(); } }
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                            Button { compact: true; text: "Cancel"; clicked => { root.collector-open = false; } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    active-checks-popup := PopupWindow {
+        x: 0; y: 0; width: root.width; height: root.height; close-policy: no-auto-close;
+        FocusScope { key-pressed(event) => { if event.text == Key.Escape && !root.active-checks-busy { root.active-checks-open = false; return accept; } return reject; }
+            Rectangle { width: parent.width; height: parent.height; background: #00000066; TouchArea {}
+                Rectangle { x: (parent.width - self.width) / 2; y: 30px; width: min(800px,parent.width - 40px); height: parent.height - 60px; background: UiColors.surface; border-radius: 8px;
+                    VerticalLayout { padding: 20px; spacing: 12px;
+                        PanelTitle { text: "Check server ports"; token-size: root.panel-title-font-size; }
+                        HelperText { text: "Public or private network. Select exact IPs, names or a small CIDR. Maximum 64 targets, 16 ports and 256 checks. Read-only TCP connections; no login or software identification."; }
+                        FieldLabel { text: "TARGETS (comma-separated)"; }
+                        LineEdit { text <=> root.active-check-targets; enabled: !root.active-checks-busy; placeholder-text: "192.168.1.7, server.example.com"; accessible-label: "Authorized targets"; }
+                        FieldLabel { text: "PORTS"; }
+                        LineEdit { text <=> root.active-check-ports; enabled: !root.active-checks-busy; accessible-label: "Authorized ports"; }
+                        ComboBox { model: ["TCP connection", "HTTP headers", "HTTPS headers and certificate validation"]; current-index <=> root.active-check-profile; enabled: !root.active-checks-busy; accessible-label: "Authorized check profile"; }
+                        CheckBox { text: "I have permission to check these targets and ports"; enabled: !root.active-checks-busy; checked <=> root.active-checks-authorized; }
+                        Text { text: root.active-checks-status; color: UiColors.text; font-size: root.body-font-size; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+                        Rectangle { height: 6px; background: UiColors.raised; border-radius: 3px; Rectangle { width: parent.width * root.active-checks-progress; height: parent.height; background: UiColors.primary; border-radius: 3px; } }
+                        ScrollView { vertical-stretch: 1; Text { text: root.active-checks-output; color: UiColors.text; font-size: root.body-font-size; wrap: word-wrap; } }
+                        HorizontalLayout { spacing: 12px;
+                            Button { compact: true; primary: true; text: "Start checks"; enabled: root.active-checks-authorized && !root.active-checks-busy; clicked => { root.start-active-checks(); } }
+                            Button { compact: true; text: "Stop"; enabled: root.active-checks-busy; clicked => { root.stop-active-checks(); } }
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                            Button { compact: true; text: "Close"; enabled: !root.active-checks-busy; clicked => { root.active-checks-open = false; } }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -1577,6 +1787,36 @@ export component AppWindow inherits Window {
         }
     }
 
+    if root.handover-preview-open: Rectangle {
+        width: parent.width; height: parent.height; background: #00000066;
+        TouchArea {}
+        Rectangle {
+            x: 32px; y: 32px; width: parent.width - 64px; height: parent.height - 64px;
+            background: UiColors.surface; border-radius: 8px;
+            VerticalLayout { padding: 20px; spacing: 12px;
+                Text { text: "Review your handover"; color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; }
+                Text { text: "Choose all assets or one business and its saved downstream dependencies. Shared dependencies may be included. Hidden records and saved credentials are excluded. Review before sharing."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+                ComboBox { model: root.handover-business-labels; current-index <=> root.handover-business-index; selected(value) => { root.refresh-handover-preview(); } }
+                CheckBox { text: "Include purpose, notes, document links and sources"; checked <=> root.handover-include-notes; toggled => { root.refresh-handover-preview(); } }
+                if root.handover-include-notes: Text { text: "Notes and links may contain sensitive information entered manually."; color: UiColors.warning; font-size: UiColors.body-size; wrap: word-wrap; }
+                ScrollView {
+                    vertical-stretch: 1;
+                    viewport-width: self.visible-width;
+                    VerticalLayout {
+                        alignment: start;
+                        Text { text: root.handover-preview-text; color: UiColors.text; font-size: UiColors.body-size; wrap: word-wrap; vertical-alignment: top; }
+                    }
+                }
+                if root.status-is-error: Text { text: root.status-message; color: UiColors.error; wrap: word-wrap; }
+                HorizontalLayout { spacing: 12px;
+                    Rectangle { horizontal-stretch: 1; background: transparent; }
+                    Button { compact: true; text: "Cancel"; clicked => { root.handover-preview-open = false; } }
+                    Button { compact: true; primary: true; text: "Save reviewed document"; enabled: root.handover-preview-text != ""; clicked => { root.save-handover(); } }
+                }
+            }
+        }
+    }
+
     if root.copy-notice != "": Rectangle {
         x: (parent.width - 112px) / 2; y: parent.height - 54px; width: 112px; height: 34px; background: UiColors.header; border-radius: 4px;
         Text { width: parent.width; height: parent.height; text: root.copy-notice; color: #ffffff; font-size: UiColors.body-size - 2px; font-weight: 600; vertical-alignment: center; horizontal-alignment: center; }
@@ -1588,7 +1828,7 @@ export component AppWindow inherits Window {
         Rectangle {
             x: (parent.width - 760px) / 2; y: (parent.height - 590px) / 2; width: 760px; height: 590px; background: UiColors.surface; border-radius: 6px;
             Text { x: 24px; y: 20px; text: root.importing-sites ? "Import sites" : "Import servers"; color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; }
-            HelperText { x: 24px; y: 49px; width: 540px; height: 28px; text: root.importing-sites ? "Name and URL are required. Map source columns automatically or choose each destination." : "IP Address and Ports are required. Optional data can become tags or custom columns."; token-size: root.caption-font-size; }
+            HelperText { x: 24px; y: 49px; width: 540px; height: 28px; text: root.importing-sites ? "Name and URL are required. Map source columns automatically or choose each destination." : "IP Address is required. Ports are optional; imported ports become linked services for review."; token-size: root.caption-font-size; }
             Button { x: 578px; y: 18px; width: 158px; height: 32px; text: "Save CSV template"; clicked => { root.save-import-template(); } }
             LineEdit { x: 24px; y: 78px; width: 474px; height: 36px; placeholder-text: "Choose a table or enter its full path"; text <=> root.import-file-path; }
             Button { x: 510px; y: 78px; width: 102px; height: 36px; text: "Browse"; clicked => { root.choose-import-file(); } }

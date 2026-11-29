@@ -14,6 +14,20 @@ The official website is a dependency-free static site under `website/`. Product 
 - Admin analytics: `https://itgla.com/admin`, backed by `itgla-analytics.service` on loopback only.
 - Release owner: `ken-water`
 
+## Desktop update manifest and optional reports
+
+On 2026-11-29 the missing public `release.json` was restored for the existing
+0.6.4 release only. All six installer sizes and SHA-256 values were verified
+against the actual production files and `sha256sums` before publication.
+The endpoint now returns JSON with HTTP 200; package links and site health
+passed post-deployment checks. This repair does not publish the pending desktop
+changes or enable anonymous update reporting. The deployment receipt and
+rollback location are recorded in `output/fix-20261129/manifest-deployment.json`.
+
+Run `python scripts/sync-release-manifest.py --prepare --packages-dir dist --summary "Release summary"`, then `python scripts/sync-release-manifest.py --require-packages`. The preparation reads exact bytes and SHA-256 from all six artifacts. Publish `website/release.json` only after all platform packages and checksums are available at the official download page. A future or partially uploaded release must never be advertised by this manifest. The local candidate still describes 0.6.4; creating the file does not publish a newer release.
+
+Before enabling optional update reports, apply the additive `client_update_events` table/indexes from `server/analytics/schema.sql`, deploy the validated backend/admin assets and validate the exact `/api/client-events` proxy route. Keep deduplication, payload limits and 180-day retention. Rollback may leave the additive table; do not drop event data to roll back code. No deployment is included in the 2026-11-25 local implementation.
+
 ## Deploy contract
 
 1. Verify HTML, internal links, downloads, checksums, accessibility basics, and 390x844, 768x1024, and 1440x900 layouts locally.

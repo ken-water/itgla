@@ -41,3 +41,10 @@ the next bounded profiles and must use the same explicit scope and audit path.
   visible in the report.
 - A fake transport proves status and progress without network access.
 
+
+
+## 2026-11-25 local candidate
+
+The operator UI is under Overview / Discover from URL / Check server ports. Targets, ports and profile changes reset permission confirmation. The batch has a progress bar and Stop preserves completed results. DNS uses the shared bounded four-worker resolver, consuming the same deadline as the TCP connection. Late OS DNS results are discarded; the OS resolver itself cannot be forcibly interrupted. Only the first resolved address is checked, not every address of a multi-address hostname.
+
+Profiles now include TCP, HTTP HEAD and HTTPS HEAD. HTTP uses the selected address, bypasses proxies for authorized LAN scopes, does not follow redirects, does not collect page bodies and does not disable certificate validation. Certificate rejection is distinct from timeout. HTTP status codes do not prove health. The UI timeout is three seconds per pair; Stop waits for that in-flight pair. Results never silently mutate inventory. Paid-tier limits are not enforced; batch limits protect predictable work.

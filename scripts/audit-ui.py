@@ -56,7 +56,8 @@ def main() -> int:
         "accessible custom action": "accessible-action-default =>",
         "explicit save result": 'text: root.status-message; color: root.status-is-error ? UiColors.error : UiColors.success',
         "guarded column drag": "if self.pressed { root.resize",
-        "non-overlapping sort target": "width: parent.width - (root.copy-enabled ? 58px : 14px); enabled: root.ascending-mode",
+        "non-overlapping sort target": "width: parent.width - (root.copy-enabled ? 50px : 14px); enabled: root.ascending-mode",
+        "separate direct column copy": "ColumnCopyButton { x: parent.width - 46px;",
         "truncated-only tooltip": "measurement.preferred-width > root.width - 38px: Tooltip",
     }
     for label, fragment in required_contracts.items():

@@ -7,6 +7,7 @@ import { adminCredentialRedirect } from "../../server/analytics/lib.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../server/analytics/web");
 const sessionCookie = "itgla_admin_session=test-session";
 const fixtures = {
+  "/admin/api/client-updates": {days:30,summary:[],versions:[],daily:[]},
   "/admin/api/overview": { days: 30, page_views: 1284, unique_visitors: 462, downloads: 87, download_page_views: 381, download_failures: 3, errors: 3, latest_event_at: "2026-09-23T14:25:00Z" },
   "/admin/api/daily": [
     { day: "2026-09-20", page_views: 318, unique_visitors: 126, downloads: 18, download_page_views: 40, download_page_visitors: 25, successful_visitors: 10, download_failures: 2, errors: 1 },

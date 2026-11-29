@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.6.5 - 2026-11-29
+
+- Simplify navigation to Overview, Assets, Asset map, Reminders and Settings, with asset types grouped under Assets.
+- Improve asset-map grouping, collapse, focus and bounded large-inventory browsing, keeping hosting servers in selected business context.
+- Separate direct column copying from sorting and fix global search after leaving editors without discarding drafts.
+- Add explicitly scoped TCP/HTTP/HTTPS checks with progress, cancellation and read-only results.
+- Add read-only Windows/Linux TCP-listener collection and reviewed, idempotent offline import with per-field replacement choices.
+- Scope handover exports by business and keep credentials excluded, with explicit optional notes and links.
+- Download updates inside the client with byte/percentage progress, cancellation, size/SHA-256 checks, pre-install backup and Windows install/restart.
+- Add opt-in anonymous update-stage reporting and admin aggregates; reporting remains off until the user chooses it.
+- Refresh the official website, free capabilities, help and release metadata. The desktop remains free without an asset-count paywall.
+
 ## 0.6.4 - 2026-11-14
 
 - Add URL-based asset discovery with progress, cancellation, bounded DNS/HTTPS evidence and explicit review before importing candidates.

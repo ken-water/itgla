@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "id": "in-app-update-20261125-ui",
+  "task_class": "onboarding_upgrade",
+  "objective": "Download, verify and install updates in the desktop client with visible progress and truthful upgrade statistics",
+  "scope": {
+    "include": [
+      "src/**",
+      "ui/**",
+      "packaging/**",
+      "server/analytics/**",
+      "scripts/**",
+      "docs/**",
+      "website/**"
+    ],
+    "exclude": [
+      "Cargo.toml",
+      "Cargo.lock",
+      ".github/**"
+    ]
+  },
+  "current_stage": "IMPLEMENT",
+  "stop_stage": "VERIFY",
+  "target_environment": "local",
+  "risk_flags": [],
+  "requested_actions": [
+    "local_read",
+    "local_edit",
+    "local_test",
+    "local_build",
+    "local_evidence"
+  ],
+  "authority": {
+    "allowed_actions": [
+      "local_read",
+      "local_edit",
+      "local_test",
+      "local_build",
+      "local_evidence"
+    ]
+  }
+}

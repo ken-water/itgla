@@ -211,3 +211,10 @@
 @media (max-width: 360px) {
   .marketing-site .site-nav a[href="/"] { display: none; }
 }
+.plans-page .plan-table { min-width: 0; table-layout: fixed; }
+.plans-page .plan-table thead th:first-child { width: 42%; }
+.plans-page .plan-table thead th:not(:first-child) { width: 58%; }
+.plans-page .plan-table td { text-align: left; }
+@media (max-width: 650px) {
+  .plans-page .plan-table th, .plans-page .plan-table td { padding: 10px 8px; font-size: 13px; }
+}

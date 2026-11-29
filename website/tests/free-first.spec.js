@@ -14,7 +14,7 @@ for (const width of [390, 768, 1440]) {
       const hrefs = await page.locator("main a[href^='/']").evaluateAll(nodes => nodes.map(n => n.getAttribute("href")).filter(href => !href.includes("#")));
       for (const href of new Set(hrefs)) expect((await request.get(href)).ok(), href).toBeTruthy();
     }
-    await expect(page.getByRole("heading", { name: "Pro" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "What is included today" })).toBeVisible();
     await expect(page.locator("main")).toContainText("no paid plan or price is available today");
     const ratio = await page.locator("main .button-primary").evaluate(button => {
       const css = getComputedStyle(button);
@@ -30,7 +30,7 @@ for (const width of [390, 768, 1440]) {
     });
     expect(ratio).toBeGreaterThanOrEqual(4.5);
     await page.goto("/getting-started.html#local-preview");
-    await expect(page.locator("#local-preview")).toContainText("current 0.6.4 desktop release includes");
+    await expect(page.locator("#local-preview")).toContainText("current 0.6.5 desktop release includes");
     await expect(page.locator("#local-preview")).toContainText("no closed-app notifications");
     expect(errors).toEqual([]);
   });
@@ -50,22 +50,15 @@ test("new public pages agree with sitemap, llms and entry links", async ({ page,
   }
 });
 
-test("plan matrix distinguishes current and planned features", async ({ page }) => {
+test("free capabilities are clear without future plan comparisons", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/plans.html");
-  await expect(page.locator(".plan-table-hint")).toBeVisible();
-  const table = page.getByRole("table", { name: /Capabilities by plan/ });
-  await expect(table.getByRole("columnheader").first()).toHaveText("Capability");
-  await expect(table.locator(".plan-name")).toHaveText(["Free", "Pro", "Team"]);
+  const table = page.getByRole("table", { name: /Included in the free desktop/ });
   await expect(table.getByRole("rowheader", { name: "Full local database backup" })).toBeVisible();
-  await expect(table).toContainText("Available in 0.6.4");
-  await expect(table).not.toContainText("Local preview; pending release");
-  await expect(table).toContainText("Planned; not available");
-  await expect(table).toContainText("API and automation");
+  await expect(table).toContainText("No current limit");
   await expect(page.locator("main")).toContainText("has no asset-count limit");
   await expect(page.locator("main")).toContainText("no paid plan or price is available today");
   await expect(page.locator("main")).not.toContainText("$19/month");
+  await expect(page.locator(".plan-value-grid")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  const region = page.getByRole("region", { name: "Plan comparison table" });
-  expect(await region.evaluate(el => el.scrollWidth > el.clientWidth)).toBeTruthy();
 });

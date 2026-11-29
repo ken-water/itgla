@@ -1,12 +1,15 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
+mod active_checks;
 mod asset_context;
 mod discovery;
 #[allow(dead_code)]
 mod domain;
 mod endpoints;
 mod free_workspace;
+mod host_collection;
 mod import_data;
+mod in_app_update;
 mod operational;
 mod relationships;
 mod reminders;
@@ -15,6 +18,7 @@ mod secrets;
 mod storage;
 mod tables;
 mod topology;
+mod updates;
 mod workspace;
 
 use std::{cell::RefCell, cmp::Ordering, fs, net::IpAddr, path::PathBuf, rc::Rc};
@@ -1276,6 +1280,29 @@ fn apply_desktop_audit_fixture(window: &AppWindow) {
             );
             window.set_onboarding_open(false);
             window.invoke_topology_refresh();
+            match std::env::var("ITGLA_AUDIT_MAP_STATE").as_deref() {
+                Ok("servers") => window.invoke_topology_view_action(8, "server".into()),
+                Ok("focus") | Ok("collapsed") => {
+                    window.set_topology_query("scale-api-0999".into());
+                    window.invoke_topology_search();
+                    if let Some(target) = window.get_topology_node_choice_keys().row_data(0) {
+                        window.invoke_topology_view_action(6, target);
+                    }
+                    if std::env::var("ITGLA_AUDIT_MAP_STATE").as_deref() == Ok("collapsed") {
+                        let host = window
+                            .get_topology_nodes()
+                            .iter()
+                            .find(|node| node.label == "scale-server-0999");
+                        if let Some(host) = host {
+                            window.invoke_topology_view_action(
+                                2,
+                                format!("server:{}", host.id).into(),
+                            );
+                        }
+                    }
+                }
+                _ => {}
+            }
         }
         Ok(view @ ("overview" | "assets" | "reminders")) => {
             window.set_active_tab(if view == "overview" {
@@ -1307,6 +1334,38 @@ fn apply_desktop_audit_fixture(window: &AppWindow) {
             window.set_active_tab(1);
             window.set_onboarding_open(false);
         }
+        Ok("port-checks") => {
+            window.set_onboarding_open(false);
+            window.set_active_tab(8);
+            window.set_active_check_targets("192.0.2.10, app.example.test".into());
+            window.set_active_check_ports("22,443".into());
+            window.set_active_checks_open(true);
+        }
+        Ok("collection") => {
+            window.set_onboarding_open(false);
+            window.set_active_tab(8);
+            window.set_collector_items(ModelRc::new(VecModel::from(vec![
+                "Server".into(),
+                "TCP 5432 | 127.0.0.1".into(),
+            ])));
+            window.set_collector_index(1);
+            window.set_collector_summary("TCP 5432 | bind 127.0.0.1\nName: Production database -> postgres\nVersion: 16 -> 17\nDefault: retain existing fields. Choose each replacement explicitly.\nCollection is evidence of a local listener, not proof of external reachability or health.".into());
+            window.set_collector_open(true);
+        }
+        Ok("update-download") => {
+            window.set_active_tab(2);
+            window.set_onboarding_open(false);
+            window.set_available_version("0.6.5 (fictional preview)".into());
+            window.set_update_transfer_progress(0.42);
+            window.set_update_transfer_busy(true);
+            window.set_update_transfer_status("Preview only: Downloading 12.6 / 30.0 MB (42%). No network request or installation is performed.".into());
+            window.set_update_dialog_open(true);
+        }
+        Ok("updates") => {
+            window.set_active_tab(2);
+            window.set_onboarding_open(false);
+            window.set_settings_scroll_y(-1000.0);
+        }
         Ok("settings") | Ok("backup") | Ok("recovery") => {
             window.set_active_tab(2);
             window.set_onboarding_open(false);
@@ -1332,6 +1391,10 @@ fn apply_desktop_audit_fixture(window: &AppWindow) {
             }
         }
         Ok("guide") => window.set_onboarding_open(true),
+        Ok("handover") if std::env::var_os("ITGLA_AUDIT_DEMO").is_some() => {
+            window.set_onboarding_open(false);
+            window.invoke_export_handover();
+        }
         Ok("discovery") if std::env::var_os("ITGLA_AUDIT_DEMO").is_some() => {
             // Fictional view-only fixture; no collector or database writes are invoked.
             window.set_active_tab(8);
@@ -1394,6 +1457,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     tables::setup(&window);
     workspace::setup(&window, repository.clone());
     free_workspace::setup(&window, repository.clone());
+    active_checks::setup(&window, repository.clone());
+    host_collection::setup(&window, repository.clone());
     window.set_active_tab(workspace::startup_page(&repository.borrow()));
     endpoints::bind(&window, repository.clone(), table_state.clone());
     let preferences = repository.borrow().workspace_preferences();
@@ -1516,7 +1581,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .and_then(|_| workspace::refresh(&window, &discovery_repository.borrow()))
                     .and_then(|_| operational::refresh(&window, &discovery_repository.borrow()));
                 if let Err(error) = result { show_error(&window, &error); }
-                window.set_discovery_status("Review saved. Confirmed domains appear in Domains; confirmed web pages appear in Sites. Existing assets are preserved.".into());
+                window.set_discovery_status("Review saved. Confirmed domains appear in Domains; confirmed web pages appear in Bookmarks. Existing assets are preserved.".into());
             }
             Err(error) => show_error(&window, &error),
         }
@@ -2318,6 +2383,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         let demo = Repository::in_memory().and_then(|mut repository| {
             topology::reset_demo(&mut repository)?;
+            #[cfg(debug_assertions)]
+            if std::env::var_os("ITGLA_AUDIT_DEMO").is_some()
+                && std::env::var_os("ITGLA_AUDIT_SCALE").is_some()
+            {
+                topology::seed_scale_fixture(&mut repository, 1000)?;
+            }
             Ok(repository)
         });
         match demo {
@@ -3164,7 +3235,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     if sites {
                         "Saved CSV template. Required columns: Name and URL."
                     } else {
-                        "Saved CSV template. Required columns: IP Address and Ports."
+                        "Saved CSV template. Required: IP Address. Optional ports become service records for review."
                     },
                 ),
                 Err(error) => show_error(&window, &error),
@@ -3367,6 +3438,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     window.invoke_tab_selected(window.get_active_tab());
     apply_desktop_audit_fixture(&window);
+    let _update_timer = updates::setup(&window, repository.clone());
+    let _installer_timer = in_app_update::setup(&window, repository.clone());
     window.run()?;
     Ok(())
 }
@@ -3398,6 +3471,7 @@ mod tests {
                     detail: "fixture".into(),
                     px: 20.0 + i as f32 * 300.0,
                     py: 48.0,
+                    ..Default::default()
                 })
                 .collect::<Vec<_>>(),
         )));
@@ -3474,13 +3548,14 @@ mod tests {
     fn guide_blocks_background_navigation_and_escape_restores_it() {
         i_slint_backend_testing::init_no_event_loop();
         let window = AppWindow::new().expect("test window");
+        window.set_asset_shortcuts_open(true);
         window.set_active_tab(0);
         window.window().set_size(PhysicalSize::new(1240, 800));
         let weak = window.as_weak();
         window.on_tab_selected(move |tab| weak.upgrade().expect("live window").set_active_tab(tab));
         window.show().expect("show window");
         window.set_onboarding_open(true);
-        let sites = ElementHandle::find_by_accessible_label(&window, "Sites")
+        let sites = ElementHandle::find_by_accessible_label(&window, "Bookmarks")
             .next()
             .expect("sites");
         sites.invoke_accessible_default_action();
@@ -3506,6 +3581,42 @@ mod tests {
             text: Key::Escape.into(),
         });
         assert!(!window.get_onboarding_open());
+        sites.invoke_accessible_default_action();
+        assert_eq!(window.get_active_tab(), 1);
+    }
+
+    #[test]
+    fn update_dialog_blocks_navigation_and_escape_during_transfer() {
+        i_slint_backend_testing::init_no_event_loop();
+        let window = AppWindow::new().expect("test window");
+        window.set_asset_shortcuts_open(true);
+        window.set_active_tab(0);
+        let weak = window.as_weak();
+        window.on_tab_selected(move |tab| weak.upgrade().expect("window").set_active_tab(tab));
+        window.show().expect("show window");
+        let sites = ElementHandle::find_by_accessible_label(&window, "Bookmarks")
+            .next()
+            .expect("Bookmarks");
+        window.set_update_dialog_open(true);
+        window.set_update_transfer_busy(true);
+        slint::platform::update_timers_and_animations();
+        sites.invoke_accessible_default_action();
+        assert_eq!(window.get_active_tab(), 0);
+        for pressed in [true, false] {
+            window.window().dispatch_event(if pressed {
+                WindowEvent::KeyPressed {
+                    text: Key::Escape.into(),
+                }
+            } else {
+                WindowEvent::KeyReleased {
+                    text: Key::Escape.into(),
+                }
+            });
+        }
+        assert!(window.get_update_dialog_open());
+        window.set_update_transfer_busy(false);
+        window.set_update_dialog_open(false);
+        slint::platform::update_timers_and_animations();
         sites.invoke_accessible_default_action();
         assert_eq!(window.get_active_tab(), 1);
     }
@@ -3694,7 +3805,7 @@ mod tests {
         window.show().expect("show test window");
 
         window.invoke_focus_navigation();
-        for expected_tab in [0, 4] {
+        for expected_tab in [8, 9] {
             window.window().dispatch_event(WindowEvent::KeyPressed {
                 text: Key::Return.into(),
             });
@@ -3702,7 +3813,7 @@ mod tests {
                 text: Key::Return.into(),
             });
             assert_eq!(window.get_active_tab(), expected_tab);
-            if expected_tab == 0 {
+            if expected_tab == 8 {
                 window.window().dispatch_event(WindowEvent::KeyPressed {
                     text: Key::Tab.into(),
                 });
@@ -3724,7 +3835,7 @@ mod tests {
         window.window().dispatch_event(WindowEvent::KeyReleased {
             text: Key::Return.into(),
         });
-        assert_eq!(window.get_active_tab(), 0);
+        assert_eq!(window.get_active_tab(), 8);
     }
 
     #[test]
@@ -3754,21 +3865,22 @@ mod tests {
             .collect::<Vec<_>>();
         assert_eq!(
             labels,
-            [
-                "Overview",
-                "Assets",
-                "Servers",
-                "Services",
-                "Domains",
-                "Businesses",
-                "Sites",
-                "Asset map",
-                "Reminders",
-                "Settings"
-            ]
+            ["Overview", "Assets", "Asset map", "Reminders", "Settings"]
         );
 
-        let sites_tab = ElementHandle::find_by_accessible_label(&window, "Sites")
+        ElementHandle::find_by_accessible_label(&window, "Assets")
+            .next()
+            .expect("Assets")
+            .invoke_accessible_default_action();
+        assert!(window.get_asset_shortcuts_open());
+        for label in ["Servers", "Services", "Domains", "Businesses", "Bookmarks"] {
+            assert!(
+                ElementHandle::find_by_accessible_label(&window, label)
+                    .next()
+                    .is_some()
+            );
+        }
+        let sites_tab = ElementHandle::find_by_accessible_label(&window, "Bookmarks")
             .next()
             .expect("Sites tab in accessibility tree");
         sites_tab.invoke_accessible_default_action();
@@ -3879,6 +3991,7 @@ mod tests {
     fn appearance_popup_cancel_restores_draft_and_blocks_navigation() {
         i_slint_backend_testing::init_no_event_loop();
         let window = AppWindow::new().expect("test window");
+        window.set_asset_shortcuts_open(true);
         window.set_onboarding_open(false);
         window.set_theme_index(2);
         window.set_font_size_step(1);
@@ -4760,6 +4873,67 @@ mod tests {
         assert_eq!(window.get_inventory_form().version, "16.4");
     }
 
+    #[test]
+    fn novice_asset_table_keeps_actions_visible_at_all_text_sizes() {
+        i_slint_backend_testing::init_no_event_loop();
+        let window = AppWindow::new().expect("window");
+        window.set_onboarding_open(false);
+        window.set_active_tab(9);
+        window.set_workspace_rows(ModelRc::new(VecModel::from(vec![crate::tables::row(
+            0,
+            vec![
+                "Orders API".into(),
+                "10.0.0.1:443".into(),
+                "service".into(),
+                "Orders".into(),
+                "Production".into(),
+                "Alex".into(),
+                "2026-11-22".into(),
+            ],
+        )])));
+        window.window().set_size(PhysicalSize::new(1200, 900));
+        window.show().expect("show");
+        for size in 1..=3 {
+            window.set_font_size_step(size);
+            slint::platform::update_timers_and_animations();
+            for label in ["Open Orders API", "Copy row Orders API"] {
+                let button = ElementHandle::find_by_accessible_label(&window, label)
+                    .next()
+                    .expect(label);
+                assert!(
+                    button.absolute_position().x + button.size().width <= 1200.0,
+                    "{label} must fit at text size {size}"
+                );
+            }
+        }
+    }
+    #[test]
+    fn column_copy_button_is_separate_from_sorting() {
+        i_slint_backend_testing::init_no_event_loop();
+        let window = AppWindow::new().expect("test window");
+        window.set_onboarding_open(false);
+        window.set_active_tab(4);
+        window.window().set_size(PhysicalSize::new(1440, 900));
+        let copied = std::rc::Rc::new(std::cell::Cell::new((-1, -2, -2)));
+        let sorted = std::rc::Rc::new(std::cell::Cell::new((-1, -1)));
+        let result = copied.clone();
+        window.on_copy_grid(move |kind, row, column| result.set((kind, row, column)));
+        let result = sorted.clone();
+        window.on_grid_sort(move |kind, mode| result.set((kind, mode)));
+        window.show().expect("show window");
+        ElementHandle::find_by_accessible_label(&window, "Sort by Port")
+            .next()
+            .expect("sort heading")
+            .invoke_accessible_default_action();
+        assert_eq!(sorted.get(), (1, 4));
+        assert_eq!(copied.get(), (-1, -2, -2));
+        ElementHandle::find_by_accessible_label(&window, "Copy column Port")
+            .next()
+            .expect("separate copy action")
+            .invoke_accessible_default_action();
+        assert_eq!(copied.get(), (1, -1, 2));
+        assert_eq!(sorted.get(), (1, 4), "Copying must not change sorting");
+    }
     #[test]
     fn inventory_core_columns_fit_and_optional_sort_keeps_original_index() {
         i_slint_backend_testing::init_no_event_loop();

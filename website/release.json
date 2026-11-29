@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "version": "0.6.4",
+  "download_url": "https://itgla.com/downloads.html",
+  "summary": "ITGLA 0.6.4 is the latest published stable release.",
+  "packages": [
+    {
+      "platform": "windows",
+      "arch": "x86_64",
+      "format": "exe",
+      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-windows-x86_64-setup.exe",
+      "size": 14124242,
+      "sha256": "eff345ca3f54330a631ba0df2a3287a709942d932252784f14e1f0b928e663cf"
+    },
+    {
+      "platform": "linux",
+      "arch": "x86_64",
+      "format": "deb",
+      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-linux-x86_64.deb",
+      "size": 12671292,
+      "sha256": "817d0672c2bc81790a7f1ed36dcf444d9845bcd552b1d4154630e771ab4cdded"
+    },
+    {
+      "platform": "linux",
+      "arch": "x86_64",
+      "format": "rpm",
+      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-linux-x86_64.rpm",
+      "size": 16702477,
+      "sha256": "ff3f74de73083167b3cdd6263328f0c3d0a8a7725632b5d64e6159107fcedd0a"
+    },
+    {
+      "platform": "linux",
+      "arch": "x86_64",
+      "format": "appimage",
+      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-linux-x86_64.AppImage",
+      "size": 15968760,
+      "sha256": "b1efb8764efca4a57fbb5c2fbb903766fcc7bd3766f3b0ec62db443774fd8234"
+    },
+    {
+      "platform": "macos",
+      "arch": "aarch64",
+      "format": "dmg",
+      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-macos-arm64.dmg",
+      "size": 12671526,
+      "sha256": "1ffe39645588d7a3a4ac49fdcb6d84f4fae60db7014cedfc5caf3df240bf8b09"
+    },
+    {
+      "platform": "macos",
+      "arch": "x86_64",
+      "format": "dmg",
+      "url": "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-macos-x86_64.dmg",
+      "size": 13527590,
+      "sha256": "9012c1b9522cd726945edadae9ce7e40995e2e45e0d1e56952b111697ea4f1f2"
+    }
+  ]
+}

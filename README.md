@@ -2,7 +2,7 @@
 
 ITGLA is a local-first desktop inventory for keeping server details easy to find and copy.
 
-Current version: `0.6.4`
+Current version: `0.6.5`
 
 ## Run
 
@@ -44,6 +44,8 @@ The script writes the versioned archive and SHA-256 checksum to `dist/`. See [do
 - Businesses, domains, services, and a filterable relationship map
 - Overview, global search, recorded-date reminders, backup recovery, and metadata handover
 - URL-based discovery with progress, cancellation, evidence review, and confirmation before import
+- Explicitly scoped TCP/HTTP/HTTPS checks and reviewed read-only Windows/Linux TCP-listener collection
+- In-client update download and verification, Windows install/restart, and optional anonymous upgrade reports (off by default)
 
 The current desktop is free and has no asset-count limit. Paid options may be considered in the future; no paid plan is available today.
 

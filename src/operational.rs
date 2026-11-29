@@ -76,7 +76,7 @@ fn invalid(message: &str) -> StorageError {
     StorageError::InvalidImport(message.into())
 }
 
-fn connection_target(details: &Details) -> Result<(bool, String), StorageError> {
+pub(crate) fn connection_target(details: &Details) -> Result<(bool, String), StorageError> {
     if details.pending_confirmation {
         return Err(invalid("Review and confirm this service before connecting"));
     }
@@ -143,6 +143,13 @@ pub(crate) fn seed_server_services(
         endpoints.push((22, "TCP".into(), "SSH".into(), "ssh".into()));
     }
     for (port, transport, protocol, notes) in endpoints {
+        // Normalize before identity matching as well as insertion. Otherwise a
+        // legacy Unspecified SSH endpoint creates another TCP service on every scan.
+        let transport = if transport == "Unspecified" && port == 22 {
+            "TCP".to_owned()
+        } else {
+            transport
+        };
         let protocol = if protocol.trim().is_empty() && port == 22 {
             "SSH".to_owned()
         } else {
@@ -183,11 +190,7 @@ pub(crate) fn seed_server_services(
                 notes
             },
             protocol,
-            transport: if transport == "Unspecified" && port == 22 {
-                "TCP".into()
-            } else {
-                transport
-            },
+            transport,
             pending_confirmation: true,
             ..Default::default()
         };

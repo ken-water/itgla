@@ -24,7 +24,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(fixtures, output):
+def run(fixtures, output, client_update_smoke=False):
     manifest = json.loads((fixtures / 'fixture-manifest.json').read_text())
     assert manifest['arp'] == KEY
     assert manifest['default_directory'] == 'ITGLAInstallerAcceptance20261101'
@@ -44,15 +44,15 @@ def run(fixtures, output):
     env = dict(os.environ, ITGLA_DATA_DIR=str(workspace))
     print('Isolated lifecycle directory:', work, flush=True)
     results = []
-    def setup(version, expected=0, directory=False):
+    def setup(version, expected=0, directory=False, client_update=False):
         executable = fixtures / f'fixture-{version}.exe'
         # Fail closed if a normal product installer was accidentally supplied.
         if executable.name not in ['fixture-1.0.0.exe', 'fixture-1.0.1.exe']:
             raise RuntimeError('Only isolated lifecycle fixture installers are allowed')
         args = [str(executable), '/S']
-        if directory:
-            args.append('/D=' + str(install))
-        command = subprocess.list2cmdline(args[:2])
+        if client_update:
+            args.append('/ITGLAUPDATE')
+        command = subprocess.list2cmdline(args)
         if directory:
             # NSIS requires /D= followed by the unquoted remainder of the command line.
             command += ' /D=' + str(install)
@@ -72,7 +72,22 @@ def run(fixtures, output):
     (install / 'unknown-user-file.db').write_bytes(b'keep-me')
     record('desktop shortcut opt-in default')
     assert not (Path(os.environ['USERPROFILE']) / 'Desktop' / 'ITGLA Installer Acceptance 20261101.lnk').exists()
-    setup('1.0.1')
+    if client_update_smoke:
+        marker = work / 'restart-marker.txt'
+        # The fixture stub writes this marker on restart, then exits by itself.
+        running = subprocess.Popen([str(install / 'itgla.exe')], env=dict(env, ITGLA_TEST_LIFETIME_MS='1800'))
+        env.update(ITGLA_TEST_RESTART_MARKER=str(marker), ITGLA_TEST_LIFETIME_MS='1000')
+        setup('1.0.1', client_update=True)
+        running.wait(timeout=10)
+        deadline=time.monotonic()+10
+        while not marker.exists() and time.monotonic()<deadline:
+            time.sleep(0.1)
+        assert marker.exists(), 'Client update must restart the installed executable'
+        time.sleep(1.5)
+        env.pop('ITGLA_TEST_RESTART_MARKER');env.pop('ITGLA_TEST_LIFETIME_MS')
+        record('client update waits for clean exit and restarts the installed executable')
+    else:
+        setup('1.0.1')
     assert (install / 'README.md').read_text() == 'Installer fixture version 1.0.1'
     assert not (install / '.itgla-setup-backup').exists()
     record('upgrade reuses registered directory; successful backup cleanup')
@@ -139,5 +154,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('fixtures', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--client-update-smoke', action='store_true', help='Requires a self-terminating marker-writing fixture stub; never use a real application')
     args = parser.parse_args()
-    run(args.fixtures.resolve(), args.output.resolve())
+    run(args.fixtures.resolve(), args.output.resolve(), args.client_update_smoke)

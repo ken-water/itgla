@@ -1,0 +1,55 @@
+{
+  "version": "2.0",
+  "id": "free-first-followthrough-20261125",
+  "objective": "Complete the ordered free-first improvements and explicit manual updates with privacy-preserving upgrade reports",
+  "level": "L4",
+  "profile": "migration",
+  "scope": {
+    "include": [
+      "src/**",
+      "ui/**",
+      "server/analytics/**",
+      "website/**",
+      "scripts/**",
+      "docs/**",
+      "config/**",
+      "deploy/**",
+      "packaging/**"
+    ],
+    "exclude": [
+      "Cargo.toml",
+      "Cargo.lock",
+      ".github/**"
+    ]
+  },
+  "target": "local",
+  "risk_flags": [
+    "contract",
+    "persistent_data",
+    "performance_sensitive"
+  ],
+  "requested_actions": [
+    "local_read",
+    "local_edit",
+    "local_test",
+    "local_build",
+    "local_evidence",
+    "prepare_migration",
+    "prepare_release"
+  ],
+  "authority": {
+    "allowed_actions": [
+      "local_read",
+      "local_edit",
+      "local_test",
+      "local_build",
+      "local_evidence",
+      "prepare_migration",
+      "prepare_release"
+    ]
+  },
+  "planning": {
+    "plan_ref": "docs/implementation-20261125.md",
+    "approved": true
+  }
+}

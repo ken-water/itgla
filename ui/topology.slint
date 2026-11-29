@@ -2,7 +2,7 @@ import { DataTable, GridRow } from "data-table.slint";
 import { AssetContextForm, AssetContextEditor } from "asset-context.slint";
 import { Button, UiColors } from "controls.slint";
 import { ScrollView, LineEdit, ComboBox, CheckBox } from "std-widgets.slint";
-export struct TopologyNode { id: int, kind: string, label: string, detail: string, px: float, py: float }
+export struct TopologyNode { id: int, kind: string, label: string, detail: string, px: float, py: float, grouped: bool, child-count: int, collapsed: bool }
 export struct TopologyEdge { id: int, label: string, sx: float, sy: float, tx: float, ty: float, structural: bool, source-key: string, target-key: string, caption: string, mx: float, mx2: float, route-y: float, reverse: bool, editable: bool }
 export struct BusinessItem { id: int, name: string, tags: string, notes: string }
 // Axis-aligned segments avoid tessellating a full-canvas Path for each edge.
@@ -14,7 +14,7 @@ component ConnectionLine inherits Rectangle {
     private property <length> top: min(edge.route-y, min(edge.sy, edge.ty)) * 1px;
     private property <color> relation-ink: edge.caption == "owns" || edge.caption == "contains" ? (UiColors.dark ? #9ebaff : #315fb2)
         : edge.caption == "resolves to" || edge.caption == "origin on" ? (UiColors.dark ? #78d5c0 : #137b68)
-        : edge.caption == "hosted on" ? (UiColors.dark ? #d1a8f1 : #7950a0)
+        : edge.caption == "hosts" || edge.caption == "hosted on" ? (UiColors.dark ? #d1a8f1 : #7950a0)
         : edge.caption == "depends on" || edge.caption == "replicates to" || edge.caption == "fails over to" || edge.caption == "balances to" ? (UiColors.dark ? #ffb27f : #b6531d)
         : (UiColors.dark ? #8b9baa : #718079);
     private property <color> ink: emphasized ? (UiColors.dark ? #ffd166 : #b45309) : relation-ink;
@@ -39,6 +39,12 @@ export component TopologyPanel inherits Rectangle {
     callback grid-sort(int);
     callback copy-grid(int,int,int);
     in property <int> view-hidden-count;
+    in property <bool> overview;
+    in property <string> group;
+    in property <int> page;
+    in property <int> page-count;
+    in property <string> page-label;
+    callback search();
     in property <[string]> recovery-choices;
     in property <[string]> recovery-keys;
     in property <string> focus-key;
@@ -81,14 +87,21 @@ export component TopologyPanel inherits Rectangle {
     private property <string> selected-kind;
     private property <int> selected-id;
     private property <bool> link-editing: false;
-    private property <int> find-index: -1;
+    private property <int> find-index: 0;
     private property <length> scroll-y: 0px;
     private property <length> scroll-x: 0px;
     private property <length> view-height;
     private property <length> view-width;
     private property <length> map-height: max(root.view-height, root.canvas-height * 1px);
-    changed nodes => { root.selected-key = ""; root.find-index = -1; root.scroll-y = 0px; }
+    changed nodes => { root.selected-key = ""; root.find-index = 0; }
+    changed page => { root.scroll-y = 0px; }
+    changed group => { root.scroll-y = 0px; }
+    changed overview => { root.scroll-y = 0px; }
+    changed filter-index => { root.scroll-y = 0px; }
+    changed focus-key => { root.scroll-y = 0px; }
+    changed canvas-height => { root.scroll-y = max(min(0px, root.view-height - root.map-height), root.scroll-y); }
     public function select-node(node: TopologyNode) {
+        if node.grouped { root.view-action(8, node.kind); return; }
         root.selected-key = node.kind + ":" + node.id;
         root.selected-label = node.label; root.selected-detail = node.detail;
         root.selected-kind = node.kind; root.selected-id = node.id;
@@ -99,7 +112,7 @@ export component TopologyPanel inherits Rectangle {
     background: transparent;
     VerticalLayout { spacing: 10px;
         HorizontalLayout { height: 40px; spacing: 8px;
-            Text { text: root.business-mode ? "Businesses" : "Connections"; font-size: UiColors.body-size + 10px; color: UiColors.text; font-weight: 750; }
+            Text { text: root.business-mode ? "Businesses" : "Asset map"; font-size: UiColors.body-size + 10px; color: UiColors.text; font-weight: 750; }
             if root.business-mode: Button { compact: true; primary: true; text: "New business"; clicked => { root.hidden = false; root.refresh(); root.select-business(0); root.editing = true; } }
             if !root.business-mode: ComboBox { accessible-label: "Business filter"; horizontal-stretch: 1; min-width: 120px; model: root.business-choices; current-index <=> root.filter-index; selected => { root.refresh(); } }
             Button { compact: true; quiet: true; text: "Refresh"; clicked => { root.refresh(); } }
@@ -125,11 +138,12 @@ export component TopologyPanel inherits Rectangle {
             }
         }
         if !root.business-mode: HorizontalLayout { height: 36px; spacing: 8px;
-            LineEdit { accessible-label: "Find a resource across the workspace"; placeholder-text: "Find a name, IP or port"; horizontal-stretch: 1; text <=> root.resource-query; edited => { root.refresh(); } }
-            locate-box := ComboBox { accessible-label: "Locate resource and focus its connections"; horizontal-stretch: 1; model: root.node-choices; current-index <=> root.find-index;
+            LineEdit { accessible-label: "Find a resource across the workspace"; placeholder-text: "Name, IP or port; Enter opens the first match"; horizontal-stretch: 1; text <=> root.resource-query; edited => { root.find-index = 0; root.search(); } accepted => { if root.node-choice-keys.length > 0 { root.view-action(6, root.node-choice-keys[0]); } } }
+            Text { text: root.resource-query == "" ? "Search assets" : root.node-choices.length == 0 ? "No matches" : "Results: " + root.node-choices.length; color: UiColors.muted; vertical-alignment: center; }
+            if root.resource-query != "" && root.node-choices.length > 0: locate-box := ComboBox { accessible-label: "Locate resource and focus its connections"; horizontal-stretch: 1; model: root.node-choices; current-index <=> root.find-index;
                 selected => { if locate-box.current-index >= 0 && locate-box.current-index < root.node-choice-keys.length { root.view-action(6, root.node-choice-keys[locate-box.current-index]); } }
             }
-            Button { compact: true; text: "Graph tools"; checkable: true; checked <=> root.tools-open; }
+            Button { compact: true; text: "More options"; checkable: true; checked <=> root.tools-open; }
         }
         if !root.business-mode && root.tools-open: HorizontalLayout { height: 36px; spacing: 8px;
             CheckBox { text: "All links"; checked <=> root.all-links; }
@@ -138,11 +152,19 @@ export component TopologyPanel inherits Rectangle {
             Button { visible: root.width > 1040px; compact: true; text: "Page down"; clicked => { root.page-map(-1); } }
             Button { width: 96px; horizontal-stretch: 0; compact: true; text: "Add link"; clicked => { root.link-id = 0; root.link-notes = ""; root.link-editing = true; } }
         }
-        if !root.business-mode && (root.selected-key != "" || root.view-hidden-count > 0 || root.focus-key != "" || root.recovery-choices.length > 0): HorizontalLayout { height: 36px; spacing: 8px;
-            ComboBox { accessible-label: "Selected resource view actions"; horizontal-stretch: 1; enabled: root.selected-key != ""; model: ["Choose view action", "Only this and related", "Collapse branch", "Expand one level", "Hide from this diagram"]; selected => { if self.current-index > 0 { root.view-action(self.current-index, root.selected-key); self.current-index = 0; } } }
-            if root.recovery-choices.length > 0: ComboBox { accessible-label: "Restore hidden resource or expand branch"; horizontal-stretch: 1; model: root.recovery-choices; current-index: -1; selected => { root.view-action(5, root.recovery-keys[self.current-index]); self.current-index = -1; } }
+        if !root.business-mode && root.tools-open && (root.selected-key != "" || root.view-hidden-count > 0 || root.focus-key != "" || root.recovery-choices.length > 0): HorizontalLayout { height: 36px; spacing: 8px;
+            if root.selected-key != "": ComboBox { accessible-label: "Selected resource view actions"; horizontal-stretch: 1; enabled: root.selected-key != ""; model: ["Choose view action", "Only this and related", "Collapse branch", "Expand branch / neighbors", "Hide from this diagram"]; selected => { if self.current-index > 0 { root.view-action(self.current-index, root.selected-key); self.current-index = 0; } } }
+            if root.recovery-choices.length > 0: HorizontalLayout { spacing: 8px; Text { text: "Restore branch"; color: UiColors.muted; vertical-alignment: center; } ComboBox { accessible-label: "Restore hidden resource or expand branch"; horizontal-stretch: 1; model: root.recovery-choices; current-index: -1; selected => { root.view-action(5, root.recovery-keys[self.current-index]); self.current-index = -1; } } }
             Button { compact: true; text: "Show all resources"; enabled: root.view-hidden-count > 0 || root.focus-key != "" || root.recovery-choices.length > 0; clicked => { root.view-action(0, ""); } }
             Text { text: root.view-hidden-count + " hidden in this view"; color: UiColors.muted; vertical-alignment: center; }
+        }
+        if !root.business-mode: HorizontalLayout { height: 36px; spacing: 8px;
+            Button { compact: true; text: root.focus-key != "" ? "Back to overview" : "Overview"; clicked => { root.view-action(0, ""); } }
+            if root.overview: Button { compact: true; text: "Browse all"; clicked => { root.view-action(7, ""); } }
+            Text { text: root.page-label; horizontal-stretch: 1; color: UiColors.muted; vertical-alignment: center; overflow: elide; }
+            if root.page-count > 1: Button { compact: true; text: "Previous"; enabled: root.page > 0; clicked => { root.view-action(9, ""); } }
+            if root.page-count > 1: Text { text: (root.page + 1) + " / " + root.page-count; color: UiColors.text; vertical-alignment: center; }
+            if root.page-count > 1: Button { compact: true; text: "Next"; enabled: root.page + 1 < root.page-count; clicked => { root.view-action(10, ""); } }
         }
         if !root.business-mode: Rectangle { vertical-stretch: 1;
           VerticalLayout { padding: 0px; spacing: 8px;
@@ -150,8 +172,8 @@ export component TopologyPanel inherits Rectangle {
             for lane[index] in ["Business", "Domain / Subdomain", "Server", "Service"]: Text { x: (20 + index * 300) * (graph.content-width / 1220px) * 1px + root.scroll-x; y: 4px; width: 220 * (graph.content-width / 1220px) * 1px; text: lane; accessible-role: text; accessible-label: "Connection column " + lane; color: index == 0 ? (UiColors.dark ? #9ebaff : #315fb2) : index == 1 ? (UiColors.dark ? #78d5c0 : #137b68) : index == 2 ? (UiColors.dark ? #ffd082 : #a95b08) : (UiColors.dark ? #d1a8f1 : #7950a0); font-weight: 700; }
         }
           HorizontalLayout { height: 22px; spacing: 12px;
-            Text { text: "Links"; color: UiColors.muted; font-size: UiColors.body-size - 1px; vertical-alignment: center; }
-            for item[index] in ["Ownership", "DNS / origin", "Hosting", "Dependencies", "Selected path"]: HorizontalLayout { width: 112px; spacing: 5px;
+            Text { text: root.overview ? "Choose a group to explore" : "Links"; color: UiColors.muted; font-size: UiColors.body-size - 1px; vertical-alignment: center; }
+            for item[index] in (root.overview ? [] : ["Ownership", "DNS / origin", "Hosting", "Dependencies", "Selected path"]): HorizontalLayout { width: 112px; spacing: 5px;
                 Rectangle { y: 9px; width: 12px; height: 3px; background: index == 0 ? (UiColors.dark ? #9ebaff : #315fb2) : index == 1 ? (UiColors.dark ? #78d5c0 : #137b68) : index == 2 ? (UiColors.dark ? #d1a8f1 : #7950a0) : index == 3 ? (UiColors.dark ? #ffb27f : #b6531d) : (UiColors.dark ? #ffd166 : #b45309); }
                 Text { text: item; color: UiColors.muted; font-size: UiColors.body-size - 1px; vertical-alignment: center; }
             }
@@ -170,8 +192,8 @@ export component TopologyPanel inherits Rectangle {
                     emphasized: root.link-id == edge.id || (root.selected-key != "" && (root.selected-key == edge.source-key || root.selected-key == edge.target-key));
                 }
                 for node in root.nodes: Rectangle {
-                    visible: node.py * 1px + root.scroll-y + 66px >= 0px && node.py * 1px + root.scroll-y <= root.view-height;
-                    x: node.px * canvas.zoom * 1px; y: node.py * 1px; width: 220 * canvas.zoom * 1px; height: 66px;
+                    visible: node.py * 1px + root.scroll-y + 90px >= 0px && node.py * 1px + root.scroll-y <= root.view-height;
+                    x: node.px * canvas.zoom * 1px; y: node.py * 1px; width: 220 * canvas.zoom * 1px; height: node.child-count > 0 ? 90px : 66px;
                     private property <bool> selected: root.selected-key == node.kind + ":" + node.id;
                     private property <color> type-ink: node.kind == "business" ? (UiColors.dark ? #9ebaff : #315fb2)
                         : node.kind == "domain" ? (UiColors.dark ? #78d5c0 : #137b68)
@@ -179,13 +201,20 @@ export component TopologyPanel inherits Rectangle {
                         : (UiColors.dark ? #d1a8f1 : #7950a0);
                     background: self.selected ? UiColors.selected : UiColors.surface; border-width: self.selected ? 2px : 1px; border-color: self.selected ? UiColors.primary : self.type-ink; border-radius: 5px;
                     Rectangle { x: 0px; y: 0px; width: 5px; height: parent.height; background: parent.type-ink; border-radius: 3px; }
-                    VerticalLayout { padding-left: 14px; padding-right: 8px; padding-top: 9px; padding-bottom: 8px; spacing: 3px;
+                    VerticalLayout { padding-left: 14px; padding-right: 8px; padding-top: 9px; padding-bottom: node.child-count > 0 ? 32px : 8px; spacing: 3px;
                         Text { text: node.label; color: UiColors.text; font-size: UiColors.body-size; font-weight: 700; overflow: elide; }
                         Text { text: node.detail; color: UiColors.muted; font-size: UiColors.body-size - 1px; overflow: elide; }
                     }
                     forward-focus: node-focus;
                     accessible-role: button; accessible-label: "Select " + node.kind + ": " + node.label; accessible-action-default => { root.select-node(node); }
                     TouchArea { mouse-cursor: pointer; clicked => { root.select-node(node); } }
+                    if node.child-count > 0: Button {
+                        x: 12px; y: parent.height - 30px; height: 26px; width: parent.width - 24px;
+                        compact: true; quiet: true;
+                        text: node.grouped ? "Open group" : (node.collapsed ? "+ Expand " : "- Collapse ") + node.child-count;
+                        accessible-label: node.grouped ? "Open " + node.kind + " group" : (node.collapsed ? "Expand branch " : "Collapse branch ") + node.label;
+                        clicked => { root.view-action(node.grouped ? 8 : node.collapsed ? 3 : 2, node.grouped ? node.kind : node.kind + ":" + node.id); }
+                    }
                     node-focus := FocusScope { width: 0px; key-pressed(event) => { if event.text == Key.Return || event.text == Key.Space { root.select-node(node); return accept; } return reject; } }
                     if node-focus.has-focus: Rectangle { border-width: 2px; border-color: UiColors.focus; background: transparent; }
                 }

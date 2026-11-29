@@ -5,7 +5,7 @@
 //! results to inventory records.
 
 use std::{
-    net::{IpAddr, SocketAddr, TcpStream, ToSocketAddrs},
+    net::{IpAddr, SocketAddr, TcpStream},
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
@@ -37,6 +37,8 @@ impl AuthorizedTarget {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CheckProfile {
     Tcp,
+    Http,
+    Https,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -64,6 +66,8 @@ pub enum PortCheckStatus {
     Closed,
     TimedOut,
     Failed,
+    HttpStatus(u16),
+    CertificateRejected,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -91,25 +95,113 @@ pub struct AuthorizedCheckReport {
 /// Transport seam for deterministic tests and future TLS/HTTP transports.
 pub trait CheckTransport: Send + Sync {
     fn tcp_check(&self, target: &str, port: u16, timeout: Duration) -> PortCheckStatus;
+    fn web_check(
+        &self,
+        _target: &str,
+        _port: u16,
+        _timeout: Duration,
+        _tls: bool,
+    ) -> PortCheckStatus {
+        PortCheckStatus::Failed
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct TcpTransport;
 
 impl CheckTransport for TcpTransport {
-    fn tcp_check(&self, target: &str, port: u16, timeout: Duration) -> PortCheckStatus {
-        let address = match target.parse::<IpAddr>() {
-            Ok(ip) => SocketAddr::new(ip, port),
-            Err(_) => match (target, port)
-                .to_socket_addrs()
-                .ok()
-                .and_then(|mut a| a.next())
-            {
-                Some(address) => address,
+    fn web_check(&self, target: &str, port: u16, timeout: Duration, tls: bool) -> PortCheckStatus {
+        use std::process::{Command, Stdio};
+        let started = Instant::now();
+        let ip = match target.parse::<IpAddr>() {
+            Ok(ip) => ip,
+            Err(_) => match super::resolve_bounded(target, timeout).first() {
+                Some(ip) => *ip,
                 None => return PortCheckStatus::Failed,
             },
         };
-        match TcpStream::connect_timeout(&address, timeout) {
+        let Some(remaining) = timeout
+            .checked_sub(started.elapsed())
+            .filter(|d| !d.is_zero())
+        else {
+            return PortCheckStatus::TimedOut;
+        };
+        let address = if ip.is_ipv6() {
+            format!("[{ip}]")
+        } else {
+            ip.to_string()
+        };
+        let host = if target.parse::<std::net::Ipv6Addr>().is_ok() {
+            format!("[{target}]")
+        } else {
+            target.into()
+        };
+        let url = format!("{}://{host}:{port}/", if tls { "https" } else { "http" });
+        let mut cmd = Command::new("curl");
+        // No redirect following, proxies, credentials, body collection or disabled certificate checks.
+        cmd.args([
+            "--disable",
+            "--silent",
+            "--head",
+            "--noproxy",
+            "*",
+            "--proto",
+            "=http,https",
+            "--max-redirs",
+            "0",
+            "--max-time",
+            &format!("{:.3}", remaining.as_secs_f64()),
+            "--connect-timeout",
+            &format!("{:.3}", remaining.as_secs_f64()),
+            "--resolve",
+            &format!("{host}:{port}:{address}"),
+            "--output",
+            if cfg!(windows) { "NUL" } else { "/dev/null" },
+            "--write-out",
+            "%{http_code}",
+            "--url",
+            &url,
+        ]);
+        cmd.stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null());
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            cmd.creation_flags(0x08000000);
+        }
+        match cmd.output() {
+            Ok(output) => match output.status.code() {
+                Some(0) => String::from_utf8_lossy(&output.stdout)
+                    .parse::<u16>()
+                    .ok()
+                    .filter(|v| *v >= 100 && *v <= 599)
+                    .map(PortCheckStatus::HttpStatus)
+                    .unwrap_or(PortCheckStatus::Failed),
+                Some(28) => PortCheckStatus::TimedOut,
+                Some(60) => PortCheckStatus::CertificateRejected,
+                _ => PortCheckStatus::Failed,
+            },
+            Err(_) => PortCheckStatus::Failed,
+        }
+    }
+    fn tcp_check(&self, target: &str, port: u16, timeout: Duration) -> PortCheckStatus {
+        let started = Instant::now();
+        let address = match target.parse::<IpAddr>() {
+            Ok(ip) => SocketAddr::new(ip, port),
+            Err(_) => match super::resolve_bounded(target, timeout).first() {
+                Some(ip) => SocketAddr::new(*ip, port),
+                None if started.elapsed() >= timeout => return PortCheckStatus::TimedOut,
+                None => return PortCheckStatus::Failed,
+            },
+        };
+        let Some(remaining) = timeout
+            .checked_sub(started.elapsed())
+            .filter(|d| !d.is_zero())
+        else {
+            return PortCheckStatus::TimedOut;
+        };
+        match TcpStream::connect_timeout(&address, remaining) {
             Ok(stream) => {
                 drop(stream);
                 PortCheckStatus::Open
@@ -126,7 +218,7 @@ fn valid_hostname(value: &str) -> bool {
         return false;
     }
     let labels = value.split('.').collect::<Vec<_>>();
-    labels.len() >= 2
+    !labels.is_empty()
         && labels.iter().all(|label| {
             !label.is_empty()
                 && label.len() <= 63
@@ -269,6 +361,12 @@ pub fn run_authorized_checks<T: CheckTransport>(
             let start = Instant::now();
             let status = match options.profile {
                 CheckProfile::Tcp => transport.tcp_check(&target.value, *port, options.timeout),
+                CheckProfile::Http => {
+                    transport.web_check(&target.value, *port, options.timeout, false)
+                }
+                CheckProfile::Https => {
+                    transport.web_check(&target.value, *port, options.timeout, true)
+                }
             };
             observations.push(PortCheckObservation {
                 target: target.value.clone(),
@@ -279,6 +377,8 @@ pub fn run_authorized_checks<T: CheckTransport>(
                     "Authorized {} check",
                     match options.profile {
                         CheckProfile::Tcp => "TCP",
+                        CheckProfile::Http => "HTTP HEAD (no redirects)",
+                        CheckProfile::Https => "HTTPS HEAD (certificate validation required)",
                     }
                 ),
                 status,
@@ -379,5 +479,47 @@ mod tests {
     fn cidr_is_explicit_and_bounded() {
         assert_eq!(expand_cidr("192.168.1.0/30").unwrap().len(), 4);
         assert!(expand_cidr("192.168.0.0/16").is_err());
+    }
+
+    #[test]
+    fn web_profiles_never_fall_back_to_tcp_and_cancellation_keeps_partial_results() {
+        struct Web;
+        impl CheckTransport for Web {
+            fn tcp_check(&self, _: &str, _: u16, _: Duration) -> PortCheckStatus {
+                panic!("wrong profile");
+            }
+            fn web_check(&self, _: &str, _: u16, _: Duration, tls: bool) -> PortCheckStatus {
+                if tls {
+                    PortCheckStatus::CertificateRejected
+                } else {
+                    PortCheckStatus::HttpStatus(302)
+                }
+            }
+        }
+        let stop = Arc::new(AtomicBool::new(false));
+        let mut o = options();
+        o.profile = CheckProfile::Http;
+        let report = run_authorized_checks(o, &Web, stop.clone(), |done, _, _| {
+            if done == 1 {
+                stop.store(true, Ordering::Release);
+            }
+        })
+        .expect("report");
+        assert!(report.stopped);
+        assert_eq!(report.observations.len(), 1);
+        assert_eq!(
+            report.observations[0].status,
+            PortCheckStatus::HttpStatus(302)
+        );
+        let mut o = options();
+        o.profile = CheckProfile::Https;
+        let report = run_authorized_checks(o, &Web, Arc::new(AtomicBool::new(false)), |_, _, _| {})
+            .expect("report");
+        assert!(
+            report
+                .observations
+                .iter()
+                .all(|o| o.status == PortCheckStatus::CertificateRejected)
+        );
     }
 }

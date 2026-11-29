@@ -424,6 +424,14 @@ async function loadDashboard() {
   } else if (selected === "traffic") {
     tasks.push(section("/countries", "Countries", ["country-summary", "country-trend"], (data) => renderCountrySummary("country-summary", data.summary), (data) => renderCountryTrend("country-trend", data.daily)));
   } else if (selected === "downloads") {
+    tasks.push(section("/client-updates", "Client upgrades", ["client-update-metrics","client-update-versions","client-update-trend"], (data) => {
+      const labels={check:"Checked",offered:"Update offered",download_started:"Started download",download_verified:"Verified download",install_started:"Started installer",upgraded:"New-version startup",download_cancelled:"Cancelled download",download_failed:"Failed download"};
+      const values=new Map(data.summary.map(row=>[row.event_name,row]));
+      renderMetrics("client-update-metrics",Object.entries(labels).map(([key,label])=>[label+" (clients)",values.get(key)?.installations||0]));
+      element("client-update-versions").innerHTML=table(data.versions,[["From","from_version"],["To","target_version"],["Platform","platform"],["Architecture","arch"],["Clients","installations",formatNumber,"numeric"]]);
+      element("client-update-trend").innerHTML=table(data.daily,[["Date (UTC)","day"],["Action","event_name",v=>labels[v]||v],["Reports","events",formatNumber,"numeric"]]);
+    }));
+
     downloadPage = { days, rows: downloadPage.days === days ? downloadPage.rows : [], cursor: null, generation, busy: false, loaded: false };
     element("download-more").hidden = true;
     element("download-more").disabled = false;

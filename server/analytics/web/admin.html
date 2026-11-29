@@ -104,6 +104,13 @@
           <h2 class="download-section-title">Download requests — counts</h2>
           <p class="muted">Successful download requests count package GET responses with HTTP 200, including repeats and retries. They do not confirm that the entire file was received or installed. Partial / resume responses (206), client cancellations (499), HEAD checks, checksum requests and invalid paths are listed separately; they do not inflate successful or failed package downloads.</p>
           <section id="download-request-metrics" class="metrics" aria-label="Download request counts"></section>
+          <section class="panel" aria-label="Client upgrades">
+            <div class="panel-heading"><div><p class="eyebrow">Client updates</p><h2>From update check to new-version startup</h2></div></div>
+            <p class="muted">Optional anonymous client reports. A download or installer launch is not a completed upgrade. New-version startup is client-reported, not verified installation. Older clients cannot report upgrades until they support this feature. Counts cover consenting clients only; dates use UTC receipt time.</p>
+            <div id="client-update-metrics" class="metrics"></div>
+            <div id="client-update-versions" class="table-wrap"></div>
+            <div id="client-update-trend" class="table-wrap"></div>
+          </section>
           <h2 class="download-section-title">Download visitors — unique visitors</h2>
           <p class="muted">Each anonymous visitor is counted once per metric in the selected period. One visitor can make several download requests.</p>
           <section id="downloads-metrics" class="metrics" aria-label="Unique download visitors"></section>

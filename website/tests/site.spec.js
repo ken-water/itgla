@@ -21,10 +21,10 @@ for (const viewport of viewports) {
     await expect(page.getByRole("link", { name: "Download current release", exact: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /All platforms & checksums/ }).first()).toBeVisible();
     await expect(page.locator(".hero-product img")).toHaveJSProperty("naturalWidth", 1100);
-    await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/assets/itgla-free-first-preview-20261106.webp");
-    await expect(page.locator(".hero-product img")).toHaveAttribute("alt", /Native ITGLA overview/);
+    await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/assets/itgla-overview-preview-20261122.webp");
+    await expect(page.locator(".hero-product img")).toHaveAttribute("alt", /ITGLA desktop/);
     await expect(page.locator(".release-line")).toContainText("Free local desktop");
-    await expect(page.locator(".hero-note")).toContainText("Downloads are version 0.6.4");
+    await expect(page.locator(".hero-note")).toContainText("ITGLA 0.6.5");
     await expect(page.locator(".nav-login")).toHaveText("Log in");
     await expect(page.locator(".nav-signup")).toHaveText("Sign up");
     await expect(page.getByRole("heading", { name: "Import your table" })).toBeHidden();
@@ -37,8 +37,14 @@ for (const viewport of viewports) {
     await expect(page.locator(".coverage-list")).toBeHidden();
     await page.getByText("Explore services, domains and relationships", { exact: true }).click();
     await expect(page.locator(".coverage-list")).toBeVisible();
-    await expect(page.locator(".connection-example img")).toHaveJSProperty("naturalWidth", 1400);
-    await expect(page.locator(".connection-example img")).toHaveAttribute("src", "/assets/itgla-connections-20261106.webp");
+    await page.locator(".connection-example img").scrollIntoViewIfNeeded();
+    await expect(page.locator(".connection-example img")).toHaveJSProperty("complete", true);
+    if (viewport.width <= 560) {
+      expect(await page.locator(".connection-example img").evaluate(image => new URL(image.currentSrc).pathname)).toBe("/assets/itgla-connection-chain.svg");
+    } else {
+      await expect(page.locator(".connection-example img")).toHaveJSProperty("naturalWidth", 1400);
+    }
+    await expect(page.locator(".connection-example img")).toHaveAttribute("src", "/assets/itgla-connections-preview-20261122.webp");
     await expect(page.locator(".connection-example img")).toHaveAttribute("alt", /color-coded.*relationship types/s);
     await expect(page.locator(".tour-steps")).toContainText("Choose View");
 
@@ -52,7 +58,7 @@ test("download page exposes current verified artifacts", async ({ page, request 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/downloads.html");
 
-  await expect(page.getByRole("heading", { name: "Download ITGLA v0.6.4" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Download ITGLA v0.6.5" })).toBeVisible();
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
   await expect(page.locator('link[href^="/marketing.css?v="]')).toHaveAttribute(
     "href",
@@ -61,11 +67,11 @@ test("download page exposes current verified artifacts", async ({ page, request 
   await expect(page.locator(".platform-card")).toHaveCount(3);
   await expect(page.locator("#macos")).toContainText("Apple silicon");
   await expect(page.locator("#macos")).toContainText("Intel");
-  await expect(page.locator("#windows")).toContainText("EXE · 14.1 MB");
+  await expect(page.locator("#windows")).toContainText(/EXE · \d+(?:\.\d+)? MB/);
   await expect(page.locator(".verify-guides details[open]")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Download EXE" })).toHaveAttribute(
     "href",
-    "https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-windows-x86_64-setup.exe",
+    "https://itgla.com/downloads/v0.6.5/itgla-v0.6.5-windows-x86_64-setup.exe",
   );
 
   for (const name of ["Download ZIP", "Download DEB", "Download RPM", "Download AppImage", "Download Apple silicon DMG", "Download Intel DMG", "Download sha256sums"]) {
@@ -77,23 +83,23 @@ test("download page exposes current verified artifacts", async ({ page, request 
   );
   await page.goto("/release-notes.html");
   await expect(page.getByRole("heading", { name: "Release notes" })).toBeVisible();
-  await expect(page.getByText("v0.6.4 · November 14, 2026").first()).toBeVisible();
+  await expect(page.getByText("v0.6.5 · November 29, 2026").first()).toBeVisible();
   await expect(page.getByText("v0.3.29 · October 18, 2026")).toBeVisible();
   await expect(page.getByText("v0.3.28 · October 18, 2026")).toBeVisible();
   await expect(page.getByText("v0.0.1 · September 19, 2026")).toBeVisible();
 
   const artifacts = [
-    "itgla-v0.6.4-windows-x86_64-setup.exe",
-    "itgla-v0.6.4-windows-x86_64.zip",
-    "itgla-v0.6.4-linux-x86_64.deb",
-    "itgla-v0.6.4-linux-x86_64.rpm",
-    "itgla-v0.6.4-linux-x86_64.AppImage",
-    "itgla-v0.6.4-macos-arm64.dmg",
-    "itgla-v0.6.4-macos-x86_64.dmg",
+    "itgla-v0.6.5-windows-x86_64-setup.exe",
+    "itgla-v0.6.5-windows-x86_64.zip",
+    "itgla-v0.6.5-linux-x86_64.deb",
+    "itgla-v0.6.5-linux-x86_64.rpm",
+    "itgla-v0.6.5-linux-x86_64.AppImage",
+    "itgla-v0.6.5-macos-arm64.dmg",
+    "itgla-v0.6.5-macos-x86_64.dmg",
     "sha256sums",
   ];
   for (const artifact of artifacts) {
-    const response = await request.head(`${process.env.ITGLA_RELEASE_ORIGIN || ""}/downloads/v0.6.4/${artifact}`);
+    const response = await request.head(`${process.env.ITGLA_RELEASE_ORIGIN || ""}/downloads/v0.6.5/${artifact}`);
     expect(response.ok(), `${artifact} should be downloadable`).toBeTruthy();
     expect(Number(response.headers()["content-length"] ?? 0), `${artifact} should not be empty`).toBeGreaterThan(0);
   }
@@ -155,13 +161,15 @@ test("shared footer geometry stays consistent across the site", async ({ page })
   }
 });
 
-test("plan comparison cards share one aligned grid", async ({ page }) => {
+test("free capability table fits both mobile and desktop", async ({ page }) => {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport);
     await page.goto("/plans.html");
-    const widths = await page.locator(".plan-value").evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().width));
-    expect(widths).toHaveLength(3);
-    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+    const table = page.getByRole("table");
+    const bounds = await table.boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width + 1);
+    await expect(page.getByRole("columnheader", { name: "Included", exact: true })).toBeVisible();
   }
 });
 
@@ -261,7 +269,7 @@ test("login and signup remain optional along the desktop download journey", asyn
   await page.getByRole("link", { name: "Sign up" }).click();
   await expect(page.locator(".account-boundary")).toContainText("does not sync your desktop inventory");
   await page.getByRole("link", { name: "Download the desktop app" }).click();
-  await expect(page.getByRole("heading", { name: "Download ITGLA v0.6.4" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Download ITGLA v0.6.5" })).toBeVisible();
 });
 
 test("download platform anchors and verification instructions are usable", async ({ page }) => {
@@ -319,7 +327,7 @@ for (const viewport of viewports) {
     await page.goto("/downloads.html");
     for (const [label, arch] of [["Apple silicon", "arm64"], ["Intel", "x86_64"]]) {
       await expect(page.getByRole("heading", { name: `macOS 14+ \u00b7 ${label}`, exact: true })).toBeVisible();
-      await expect(page.getByRole("link", { name: `Download ${label} DMG`, exact: true })).toHaveAttribute("href", `https://itgla.com/downloads/v0.6.4/itgla-v0.6.4-macos-${arch}.dmg`);
+      await expect(page.getByRole("link", { name: `Download ${label} DMG`, exact: true })).toHaveAttribute("href", `https://itgla.com/downloads/v0.6.5/itgla-v0.6.5-macos-${arch}.dmg`);
     }
     const downloads = page.locator(".package-row a");
     await expect(downloads).toHaveCount(7);

@@ -385,9 +385,6 @@ pub fn validate_server(draft: &ServerDraft) -> Result<ServerDraft, ServerValidat
         }
         tags.push(tag.to_owned());
     }
-    if tags.is_empty() {
-        return Err(ServerValidationError::EmptyTags);
-    }
     if tags.len() > 20 {
         return Err(ServerValidationError::TooManyTags);
     }
@@ -395,7 +392,12 @@ pub fn validate_server(draft: &ServerDraft) -> Result<ServerDraft, ServerValidat
     if ip_address.parse::<IpAddr>().is_err() {
         return Err(ServerValidationError::InvalidIpAddress);
     }
-    let ports = normalize_ports(&draft.ports)?;
+    let ports = if draft.ports.trim().is_empty() {
+        // The legacy host column is nonempty; actual access points live in Services.
+        "22".into()
+    } else {
+        normalize_ports(&draft.ports)?
+    };
     let environment = draft.environment.trim();
     if environment.is_empty() || environment.chars().count() > 64 {
         return Err(ServerValidationError::InvalidEnvironment);

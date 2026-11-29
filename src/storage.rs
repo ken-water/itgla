@@ -954,7 +954,7 @@ impl Repository {
         self.set_setting("font_size_step", &step.clamp(1, 3).to_string())
     }
 
-    fn setting(&self, key: &str) -> Option<String> {
+    pub(crate) fn setting(&self, key: &str) -> Option<String> {
         self.connection
             .query_row(
                 "SELECT value FROM app_settings WHERE key=?1",
@@ -964,7 +964,7 @@ impl Repository {
             .ok()
     }
 
-    fn set_setting(&self, key: &str, value: &str) -> Result<(), StorageError> {
+    pub(crate) fn set_setting(&self, key: &str, value: &str) -> Result<(), StorageError> {
         self.connection.execute(
             "INSERT INTO app_settings (key,value,updated_at) VALUES (?1,?2,CURRENT_TIMESTAMP)
              ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP",
@@ -3727,7 +3727,6 @@ fn validate_server_mappings(
     let count =
         |needle: ServerImportTarget| mappings.iter().filter(|target| **target == needle).count();
     let ip_count = count(ServerImportTarget::IpAddress);
-    let port_count = count(ServerImportTarget::Ports);
     if [
         ServerImportTarget::Name,
         ServerImportTarget::Tags,
@@ -3747,11 +3746,6 @@ fn validate_server_mappings(
     if ip_count == 0 && defaults.ip_address.trim().is_empty() {
         return Err(StorageError::InvalidImport(
             "Map an IP Address column or set a default IP address".into(),
-        ));
-    }
-    if port_count == 0 && defaults.ports.trim().is_empty() {
-        return Err(StorageError::InvalidImport(
-            "Map a Ports column or set default ports".into(),
         ));
     }
 
@@ -3787,7 +3781,7 @@ fn validate_option_kind(kind: &str) -> Result<(), StorageError> {
     }
 }
 
-trait SqlExecutor {
+pub(crate) trait SqlExecutor {
     fn execute_sql<P: rusqlite::Params>(&self, sql: &str, params: P) -> rusqlite::Result<usize>;
 }
 
@@ -3803,7 +3797,7 @@ impl SqlExecutor for Transaction<'_> {
     }
 }
 
-fn insert_server_column_defaults(
+pub(crate) fn insert_server_column_defaults(
     executor: &impl SqlExecutor,
     server_id: i64,
 ) -> Result<(), StorageError> {
@@ -5546,6 +5540,36 @@ mod tests {
         ));
         assert_eq!(repository.server_records()?.len(), 2);
         assert_eq!(repository.server_columns()?.len(), 1);
+        Ok(())
+    }
+
+    #[test]
+    fn imports_ip_only_table_and_proposes_ssh_without_mandatory_tags_or_ports()
+    -> Result<(), StorageError> {
+        let mut repo = Repository::in_memory()?;
+        let table = TabularData {
+            headers: vec!["IP Address".into()],
+            rows: vec![vec!["203.0.113.77".into()]],
+        };
+        assert_eq!(
+            repo.import_servers(&table, &[ServerImportTarget::IpAddress])?,
+            1
+        );
+        let server = repo.server_records()?.remove(0);
+        let services = repo.inventory_entries()?;
+        assert!(services.iter().any(|entry| entry.hosts.contains(&server.id)
+            && entry.details.ports == "22"
+            && entry.details.pending_confirmation));
+        let draft = crate::domain::ServerDraft {
+            name: "Minimal host".into(),
+            ip_address: "203.0.113.78".into(),
+            tags: vec![],
+            ports: String::new(),
+            environment: "Production".into(),
+            status: "Active".into(),
+            purpose: String::new(),
+        };
+        assert!(repo.save_server(None, &draft).is_ok());
         Ok(())
     }
 

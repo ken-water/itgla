@@ -106,6 +106,7 @@ export component InventoryPanel inherits Rectangle {
     callback remove-relation(int);
     callback verify();
     callback export();
+    callback view-record(int);
     callback connect();
     callback open-host(int);
 
@@ -141,7 +142,7 @@ export component InventoryPanel inherits Rectangle {
                 action-label: root.show-hidden ? "Restore" : "View";
                 sort(mode) => { root.grid-sort(mode); }
                 cell-link(id,index) => { root.host-details(id); }
-                open(id) => { if root.show-hidden { root.hide(id,false); } else { root.select-record(id); root.editing = false; root.account-open = false; root.relations-open = false; root.editor-open = true; } }
+                open(id) => { if root.show-hidden { root.hide(id,false); } else { root.editor-open = false; root.view-record(id); } }
             }
         }
         if root.editor-open: Rectangle {

@@ -3,6 +3,8 @@ import { Button, UiColors } from "controls.slint";
 import { DataTable, GridRow } from "data-table.slint";
 
 export struct WorkspaceItem { key: string, title: string, subtitle: string }
+export struct AssetDetailField { label: string, value: string, copyable: bool }
+export struct AssetDetailAction { label: string, value: string, browser: bool }
 export struct DiscoveryRow { key: string, title: string, evidence: string, status: string, can-add: bool, destination: string, target-labels: [string], target-keys: [string], target-previews: [string], linked-key: string }
 
 export component StartChoice inherits Rectangle {
@@ -46,6 +48,10 @@ export component WorkspacePanel inherits Rectangle {
     in-out property <int> type-index;
     in-out property <int> reminder-filter;
     in property <[WorkspaceItem]> reminders;
+    in property <[WorkspaceItem]> handover-gaps;
+    in property <int> handover-gap-count;
+    in-out property <bool> handover-only;
+    callback review-handover();
     in property <string> count;
     in property <string> result-status;
     in property <int> attention-count;
@@ -74,14 +80,18 @@ export component WorkspacePanel inherits Rectangle {
     callback discovery-filter(); callback discovery-page(int); callback discovery-run(int); callback discovery-retry();
     callback discovery-link(string,string);
     callback begin-discovery();
+    callback port-checks();
+    callback import-collector();
     private property <string> discovery-expanded;
     private property <int> discovery-target-index;
     callback discovery-review(string,string);
     private property <bool> show-first-steps: false;
+    private property <bool> show-handover-gaps: false;
     callback refresh(); callback open(string); callback add(int); callback navigate(int); callback sample(); callback search(); callback handover(); callback discover(string);
     callback reminder-action(string,int); callback review(string);
     callback copy-grid(int,int,int);
     private property <int> add-type;
+    private property <bool> asset-more-columns: false;
     VerticalLayout { spacing: 16px; padding: 0px;
         HorizontalLayout { spacing: 16px;
             VerticalLayout { spacing: 6px;
@@ -96,10 +106,13 @@ export component WorkspacePanel inherits Rectangle {
         if root.page == 9: HorizontalLayout { spacing: 12px;
             LineEdit { accessible-label: "Filter all assets"; placeholder-text: "Name, IP, domain, purpose or contact"; text <=> root.query; edited => { root.refresh(); } }
             ComboBox { accessible-label: "Asset type filter"; model: ["All types", "Servers", "Services", "Domains", "Businesses"]; current-index <=> root.type-index; selected => { root.refresh(); } }
-            Button { compact: true; text: "Saved sites"; clicked => { root.add(4); } }
+            Button { compact: true; text: "Web bookmarks"; clicked => { root.add(4); } }
         }
+        if root.page == 9: Text { text: "Servers run your services. Domains point to them. Businesses group related assets. Web bookmarks only save links."; color: UiColors.muted; wrap: word-wrap; }
         if root.page == 9: Text { text: root.result-status; color: UiColors.muted; font-size: UiColors.body-size; }
-        if root.page == 9: DataTable { copy-kind: 4; copy-grid(kind,row-id,column) => { root.copy-grid(kind,row-id,column); } widths <=> root.column-widths; fitted <=> root.fitted; selected-id: -1; sort-mode: root.sort-mode; sort(mode) => { root.sort-mode = mode; root.refresh(); } rows: root.rows; headers: ["Name", "Address / host", "Type", "Purpose", "Environment", "Contact", "Last checked"]; column-weights: [2, 2.5, 1, 2, 1.2, 1.2, 1.4, 1, 1]; empty-label: "No matching assets. Add one, or change your search."; open(id) => { if id >= 0 && id < root.keys.length { root.open(root.keys[id]); } } }
+        if root.page == 9: CheckBox { text: "Only assets needing handover review"; checked <=> root.handover-only; toggled => { root.refresh(); } }
+        if root.page == 9: CheckBox { text: "More columns"; checked <=> root.asset-more-columns; }
+        if root.page == 9: DataTable { copy-kind: 4; copy-grid(kind,row-id,column) => { root.copy-grid(kind,row-id,column); } widths <=> root.column-widths; fitted <=> root.fitted; selected-id: -1; sort-mode: root.sort-mode; sort(mode) => { root.sort-mode = mode; root.refresh(); } rows: root.rows; headers: ["Name", "Address / host", "Type", "Purpose", "Environment", "Contact", "Last checked"]; shown-columns: [true, true, true, root.asset-more-columns, root.asset-more-columns, true, root.asset-more-columns]; column-weights: [2, 2.5, 1, 2, 1.2, 1.2, 1.4, 1, 1]; empty-label: "No matching assets. Add one, or change your search."; open(id) => { if id >= 0 && id < root.keys.length { root.open(root.keys[id]); } } }
         if root.page == 13: HorizontalLayout { spacing: 12px;
             ComboBox { accessible-label: "Reminder status filter"; model: ["Needs attention", "Reviewed", "Postponed"]; current-index <=> root.reminder-filter; selected => { root.refresh(); } }
             Button { compact: true; text: "Work inbox"; clicked => { root.add(5); } }
@@ -112,17 +125,24 @@ export component WorkspacePanel inherits Rectangle {
         if root.page == 8: Rectangle { height: 84px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
             HorizontalLayout { padding: 18px; spacing: 24px;
                 Text { text: root.count; color: UiColors.text; font-size: UiColors.body-size + 3px; font-weight: 650; wrap: word-wrap; }
-                Text { text: "Needs attention: " + root.attention-count; color: root.attention-count > 0 ? UiColors.warning : UiColors.text; font-size: UiColors.body-size + 3px; font-weight: 650; }
+                Text { text: "Date reminders: " + root.attention-count; color: root.attention-count > 0 ? UiColors.warning : UiColors.text; font-size: UiColors.body-size + 3px; font-weight: 650; }
             }
         }
+        if root.page == 8 && !root.demo && root.discovery-open: HorizontalLayout { spacing: 12px;
+            Button { compact: true; text: "Check server ports"; clicked => { root.port-checks(); } }
+            Button { compact: true; text: "Import server collection"; clicked => { root.import-collector(); } }
+            Rectangle { horizontal-stretch: 1; background: transparent; }
+        }
+        if root.page == 8 && root.demo: Text { text: "You are exploring sample data. Use Search all assets to find PostgreSQL, then open its details or View on map."; color: UiColors.muted; wrap: word-wrap; }
         if root.page == 8: HorizontalLayout { spacing: 12px;
-            Button { primary: true; width: 184px; height: 40px; text: root.demo ? "Exit sample" : "Try sample data"; clicked => { root.sample(); } }
+            Button { primary: !root.demo; quiet: root.demo; width: 184px; height: 40px; text: root.demo ? "Exit sample" : "Try sample data"; clicked => { root.sample(); } }
             Button { primary: true; width: 196px; height: 40px; text: root.discovery-open && !root.demo ? "Hide discovery" : "Discover from URL"; clicked => { if root.demo { root.begin-discovery(); } else { root.discovery-open = !root.discovery-open; } } }
             Rectangle { horizontal-stretch: 1; background: transparent; }
         }
         if root.page == 8: HorizontalLayout { spacing: 12px;
             Button { compact: true; text: "Import servers"; clicked => { root.add(8); } }
             Button { compact: true; text: "Find an asset"; clicked => { root.search(); } }
+            if root.has-assets: Button { compact: true; text: "Export handover"; clicked => { root.handover(); } }
             if root.has-assets: Button { compact: true; text: root.show-first-steps ? "Hide guide" : "Getting started"; clicked => { root.show-first-steps = !root.show-first-steps; } }
             Rectangle { horizontal-stretch: 1; background: transparent; }
         }
@@ -204,14 +224,13 @@ export component WorkspacePanel inherits Rectangle {
                         Text { text: "1. Add or import a server. Confirm its proposed SSH service in Services.\n2. Add a domain and select its real hosting server. Explore the asset map.\n3. Search for the resource, then follow its connected assets."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
                         HorizontalLayout { spacing: 12px;
                             Button { compact: true; text: "Backup and recovery"; clicked => { root.navigate(2); } }
-                            Button { compact: true; text: "Export handover"; clicked => { root.handover(); } }
                             Rectangle { horizontal-stretch: 1; background: transparent; }
                         }
                     }
                 }
                 if root.reminders.length == 0: Rectangle { height: 130px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
                     VerticalLayout { padding: 20px; spacing: 8px;
-                        Text { text: "Nothing here right now"; color: UiColors.text; font-size: UiColors.body-size + 3px; font-weight: 650; }
+                        Text { text: "No date reminders due"; color: UiColors.text; font-size: UiColors.body-size + 3px; font-weight: 650; }
                         Text { text: "Record a domain expiry date, or add a dated check in Work. Missing dates are never guessed."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
                     }
                 }
@@ -223,6 +242,14 @@ export component WorkspacePanel inherits Rectangle {
                         }
                         Button { compact: true; height: 36px; text: "Review"; clicked => { root.review(reminder.key); } }
                     }
+                }
+                if root.page == 8 && root.has-assets: VerticalLayout { spacing: 8px;
+                    Text { text: "Prepare for a handover"; color: UiColors.text; font-size: UiColors.body-size + 3px; font-weight: 650; }
+                    if root.handover-gap-count == 0: Text { text: "Every visible asset has a contact, purpose or runbook, and a recent check."; color: UiColors.success; font-size: UiColors.body-size; wrap: word-wrap; }
+                    if root.handover-gap-count > 0: Text { text: root.handover-gap-count + " assets have missing or older information. These are documentation checks, not outage alerts."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+                    if root.show-handover-gaps: VerticalLayout { spacing: 8px; for gap in root.handover-gaps: WorkspaceResourceRow { item: gap; open(key) => { root.open(key); } } }
+                    if root.show-handover-gaps && root.handover-gap-count > root.handover-gaps.length: Text { text: "Showing " + root.handover-gaps.length + " of " + root.handover-gap-count + " assets that need review."; color: UiColors.muted; font-size: UiColors.body-size - 1px; }
+                    if root.handover-gap-count > 0: HorizontalLayout { spacing: 10px; Button { compact: true; quiet: true; text: root.show-handover-gaps ? "Hide examples" : "Show examples"; clicked => { root.show-handover-gaps = !root.show-handover-gaps; } } Button { compact: true; text: "Review all handover gaps"; clicked => { root.review-handover(); } } Rectangle { horizontal-stretch: 1; background: transparent; } }
                 }
                 if root.page == 8 && root.businesses.length > 0: Text { text: "Business context"; color: UiColors.text; font-size: UiColors.body-size + 3px; font-weight: 650; }
                 for business in root.businesses: WorkspaceResourceRow { visible: root.page == 8; item: business; open(key) => { root.open(key); } }
@@ -236,23 +263,44 @@ export component WorkspacePanel inherits Rectangle {
 
 export component WorkspaceDetail inherits Rectangle {
     in property <string> text;
+    in property <string> title;
+    in property <string> kind;
+    in property <string> notes;
+    in property <string> documentation;
+    in property <[AssetDetailField]> fields;
+    in property <[AssetDetailAction]> actions;
     in property <string> history;
     in property <[WorkspaceItem]> related;
     in property <bool> can-back;
     callback back(); callback close(); callback open(string); callback edit(); callback map();
+    callback copy(string,string); callback connect(int); callback open-documentation();
     background: UiColors.surface; border-width: 1px; border-color: UiColors.border;
     VerticalLayout { padding: 20px; spacing: 16px;
         HorizontalLayout { spacing: 10px;
             if root.can-back: Button { compact: true; text: "Back"; clicked => { root.back(); } }
-            Text { text: "Asset context"; color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
+            Text { text: root.title; color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; wrap: word-wrap; horizontal-stretch: 1; }
             Button { compact: true; text: "Close details"; clicked => { root.close(); } }
         }
         ScrollView { VerticalLayout { spacing: 12px;
-            Text { text: root.text; color: UiColors.text; font-size: UiColors.body-size; wrap: word-wrap; }
+            Text { text: root.kind; color: UiColors.muted; font-size: UiColors.body-size; }
+            for action[index] in root.actions: Button { compact: true; text: action.label; accessible-label: action.label; clicked => { root.connect(index); } }
+            if root.documentation != "": HorizontalLayout { Button { compact: true; text: "Open runbook"; clicked => { root.open-documentation(); } } Rectangle { horizontal-stretch: 1; background: transparent; } }
+            for field in root.fields: HorizontalLayout { spacing: 10px;
+                VerticalLayout { spacing: 3px; horizontal-stretch: 1;
+                    Text { text: field.label; color: UiColors.muted; font-size: UiColors.body-size - 1px; }
+                    Text { text: field.value; color: UiColors.text; font-size: UiColors.body-size; wrap: word-wrap; }
+                }
+                if field.copyable: Button { compact: true; quiet: true; text: "Copy"; accessible-label: "Copy " + field.label; clicked => { root.copy(field.value,field.label); } }
+            }
+            if root.notes != "": VerticalLayout { spacing: 6px;
+                Text { text: "Purpose & notes"; color: UiColors.text; font-size: UiColors.body-size + 1px; font-weight: 650; }
+                Text { text: root.notes; color: UiColors.text; font-size: UiColors.body-size; wrap: word-wrap; }
+            }
             Text { text: "Connected assets"; color: UiColors.text; font-size: UiColors.body-size + 3px; font-weight: 650; }
             if root.related.length == 0: Text { text: "No recorded connections. An independent asset is valid."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
             for item in root.related: WorkspaceResourceRow { item: item; open(key) => { root.open(key); } }
-            Text { text: root.history; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+            history-toggle := Button { compact: true; quiet: true; checkable: true; text: self.checked ? "Hide history" : "Show history"; }
+            if history-toggle.checked: Text { text: root.history; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
         } }
         HorizontalLayout { spacing: 10px;
             Button { compact: true; text: "Edit record"; clicked => { root.edit(); } }

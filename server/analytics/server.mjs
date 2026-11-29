@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Pool } from "pg";
 import { adminCredentialRedirect, daysFromUrl, hash, isMeaningfulVisitor, parseLogLine, passwordDigest, publicPagePaths, safeEqual } from "./lib.mjs";
+import { saveUpdateEvent, updateSummary } from "./client-updates.mjs";
 import { reclassifyDownloads } from "./download-classification.mjs";
 import { lookupGeo } from "./geo.mjs";
 import { createGoogleAuth } from "./google-auth.mjs";
@@ -35,6 +36,7 @@ const pool = new Pool({ connectionString: config.databaseUrl, max: 5 });
 const googleAuth = createGoogleAuth({ clientId: process.env.ITGLA_GOOGLE_CLIENT_ID, clientSecret: process.env.ITGLA_GOOGLE_CLIENT_SECRET, publicBaseUrl: config.publicBaseUrl });
 const sessionTtlSeconds = 8 * 60 * 60;
 const loginAttempts = new Map();
+const updateAttempts = new Map();
 
 function securityHeaders(contentType) {
   return {
@@ -71,8 +73,9 @@ function readBody(request) {
   return new Promise((resolve, reject) => {
     let body = "";
     request.on("data", (chunk) => {
+      if (body.length > 16_384) return;
       body += chunk;
-      if (body.length > 16_384) reject(new Error("request body too large"));
+      if (body.length > 16_384) { body = " ".repeat(16_385); reject(new Error("request body too large")); }
     });
     request.on("end", () => {
       try {
@@ -599,6 +602,17 @@ async function handle(request, response) {
     response.writeHead(303, { ...securityHeaders("text/plain; charset=utf-8"), Location: "/admin" });
     return response.end("Use the sign-in form at /admin.");
   }
+  if (request.method === "POST" && pathname === "/api/client-events") {
+    if (!sameOrigin(request)) return json(response,403,{message:"Origin not allowed"});
+    const now=Date.now(), address=clientAddress(request);
+    for (const [key,value] of updateAttempts) if(now-value.start>=60000) updateAttempts.delete(key);
+    if (!updateAttempts.has(address) && updateAttempts.size>=1024) return json(response,429,{message:"Try later"});
+    const attempt=updateAttempts.get(address)||{start:now,count:0}; attempt.count++;updateAttempts.set(address,attempt);
+    if(attempt.count>60) return json(response,429,{message:"Try later"});
+    const payload=await readBody(request).catch(()=>null);
+    if (!await saveUpdateEvent(pool,payload,config.visitorSalt)) return json(response,400,{message:"Invalid update event"});
+    return json(response,202,{status:"accepted"});
+  }
   if (request.method === "GET" && pathname === "/healthz") {
     await pool.query("select 1");
     return json(response, 200, { status: "ok" });
@@ -840,6 +854,7 @@ async function handle(request, response) {
       return json(response, 200, { status: "ok", computed_at: computedAt });
     }
     const days = daysFromUrl(url);
+    if (request.method === "GET" && pathname === "/admin/api/client-updates") return json(response,200,await updateSummary(pool,days));
     if (pathname === "/admin/api/overview") return sendReportSnapshot(response, "overview", days);
     if (pathname === "/admin/api/daily") return sendReportSnapshot(response, "daily", days);
     if (pathname === "/admin/api/countries") return sendReportSnapshot(response, "countries", days);
@@ -910,6 +925,7 @@ setInterval(() => {
   void refreshReportSnapshots().catch((error) => console.error("analytics report refresh failed", error));
 }, 60_000).unref();
 setInterval(() => {
+  void pool.query("delete from client_update_events where received_at < now()-interval '180 days'");
   void pool.query("delete from admin_sessions where expires_at <= now()");
   void pool.query(
     `update analytics_events set

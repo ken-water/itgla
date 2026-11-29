@@ -5,6 +5,11 @@ SetCompressor /SOLID lzma
 !include LogicLib.nsh
 !include WordFunc.nsh
 !include FileFunc.nsh
+!ifdef NSIS_WIN32_MAKENSIS
+!define PATHSEP "\"
+!else
+!define PATHSEP "/"
+!endif
 !ifndef ARP
 !define ARP "Software\Microsoft\Windows\CurrentVersion\Uninstall\ITGLA"
 !endif
@@ -15,6 +20,8 @@ SetCompressor /SOLID lzma
 !define SETUP_MUTEX "Local\ITGLA.Setup"
 !endif
 Var BackupDir
+Var ClientUpdate
+Var UpdateWait
 Name "ITGLA"
 OutFile "${OUTPUT}"
 !ifndef DEFAULT_INSTALL_DIR
@@ -32,9 +39,9 @@ VIAddVersionKey /LANG=1033 "FileDescription" "ITGLA Setup"
 VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1033 "ProductVersion" "${VERSION}"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright ITGLA"
-!define MUI_ICON "${PAYLOAD}/itgla.ico"
-!define MUI_UNICON "${PAYLOAD}/itgla.ico"
-!define MUI_WELCOMEFINISHPAGE_BITMAP "${ART}/sidebar.bmp"
+!define MUI_ICON "${PAYLOAD}${PATHSEP}itgla.ico"
+!define MUI_UNICON "${PAYLOAD}${PATHSEP}itgla.ico"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "${ART}${PATHSEP}sidebar.bmp"
 !define MUI_WELCOMEFINISHPAGE_BITMAP_STRETCH FitControl
 !define MUI_BGCOLOR "F4F6F1"
 !define MUI_TEXTCOLOR "203C30"
@@ -46,10 +53,14 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright ITGLA"
 !define MUI_FINISHPAGE_TEXT "Your local IT workspace is ready.$\r$\n$\r$\nOpen ITGLA to review your assets or explore the demo."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\itgla.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Open ITGLA"
+!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipClientUpdate
 !insertmacro MUI_PAGE_WELCOME
+!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipClientUpdate
 !insertmacro MUI_PAGE_DIRECTORY
+!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipClientUpdate
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_INSTFILES
+!define MUI_PAGE_CUSTOMFUNCTION_PRE SkipClientUpdate
 !insertmacro MUI_PAGE_FINISH
 !define MUI_UNCONFIRMPAGE_TEXT_TOP "Remove ITGLA program files? Your workspaces, settings and backups will be kept."
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -76,6 +87,13 @@ FunctionEnd
 
 Function .onInit
   SetShellVarContext current
+  StrCpy $ClientUpdate 0
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/ITGLAUPDATE" $1
+  ${IfNot} ${Errors}
+    StrCpy $ClientUpdate 1
+  ${EndIf}
   System::Call 'kernel32::CreateMutexW(p 0, i 0, w "${SETUP_MUTEX}") p.r0 ?e'
   Pop $1
   ${If} $1 == 183
@@ -103,6 +121,19 @@ Function un.onInit
     Abort
   ${EndIf}
   Call un.CheckWritable
+FunctionEnd
+
+Function SkipClientUpdate
+  ${If} $ClientUpdate == 1
+    Abort
+  ${EndIf}
+FunctionEnd
+
+Function .onInstSuccess
+  ${If} $ClientUpdate == 1
+    Exec '"$INSTDIR\itgla.exe"'
+    Quit
+  ${EndIf}
 FunctionEnd
 
 !macro BackupFile NAME
@@ -134,15 +165,36 @@ FunctionEnd
 
 Section "ITGLA (required)" Main
   SectionIn RO
+  ; Client exits cleanly after handing off the verified package. Wait for that
+  ; exit without terminating any other ITGLA process or touching its workspace.
+  ${If} $ClientUpdate == 1
+    StrCpy $UpdateWait 0
+    update_wait:
+    IfFileExists "$INSTDIR\itgla.exe" 0 update_ready
+    System::Call 'kernel32::CreateFileW(w "$INSTDIR\itgla.exe", i 0xC0000000, i 0, p 0, i 3, i 0, p 0) p.r0'
+    ${If} $0 != -1
+      System::Call 'kernel32::CloseHandle(p r0)'
+      Goto update_ready
+    ${EndIf}
+    IntOp $UpdateWait $UpdateWait + 1
+    ${If} $UpdateWait >= 60
+      MessageBox MB_OK|MB_ICONEXCLAMATION "ITGLA is still open in another window, or its installation folder is not writable. Close other ITGLA windows, then retry the update. Your installed program and workspace have not changed."
+      SetErrorLevel 2
+      Abort
+    ${EndIf}
+    Sleep 500
+    Goto update_wait
+    update_ready:
+  ${EndIf}
   Call CheckWritable
   InitPluginsDir
   ClearErrors
   SetOutPath "$PLUGINSDIR\payload"
-  File "${PAYLOAD}/itgla.exe"
-  File "${PAYLOAD}/itgla.ico"
-  File "${PAYLOAD}/README.md"
-  File "${PAYLOAD}/CHANGELOG.md"
-  File "${PAYLOAD}/WINDOWS-README.md"
+  File "${PAYLOAD}${PATHSEP}itgla.exe"
+  File "${PAYLOAD}${PATHSEP}itgla.ico"
+  File "${PAYLOAD}${PATHSEP}README.md"
+  File "${PAYLOAD}${PATHSEP}CHANGELOG.md"
+  File "${PAYLOAD}${PATHSEP}WINDOWS-README.md"
   IfErrors backup_failed
   StrCpy $BackupDir "$INSTDIR\.itgla-setup-backup"
   ${If} ${FileExists} "$BackupDir"
