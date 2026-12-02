@@ -9,6 +9,7 @@ import { saveUpdateEvent, updateSummary } from "./client-updates.mjs";
 import { reclassifyDownloads } from "./download-classification.mjs";
 import { lookupGeo } from "./geo.mjs";
 import { createGoogleAuth } from "./google-auth.mjs";
+import { attachPoolErrorHandler, runRetentionCleanup } from "./database-resilience.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const config = {
@@ -33,6 +34,7 @@ for (const [name, value] of Object.entries(config).filter(([name]) => name !== "
 }
 
 const pool = new Pool({ connectionString: config.databaseUrl, max: 5 });
+attachPoolErrorHandler(pool);
 const googleAuth = createGoogleAuth({ clientId: process.env.ITGLA_GOOGLE_CLIENT_ID, clientSecret: process.env.ITGLA_GOOGLE_CLIENT_SECRET, publicBaseUrl: config.publicBaseUrl });
 const sessionTtlSeconds = 8 * 60 * 60;
 const loginAttempts = new Map();
@@ -925,17 +927,7 @@ setInterval(() => {
   void refreshReportSnapshots().catch((error) => console.error("analytics report refresh failed", error));
 }, 60_000).unref();
 setInterval(() => {
-  void pool.query("delete from client_update_events where received_at < now()-interval '180 days'");
-  void pool.query("delete from admin_sessions where expires_at <= now()");
-  void pool.query(
-    `update analytics_events set
-       ip_address=null, country_code=null, country_name=null, region=null, city=null,
-       latitude=null, longitude=null, timezone=null, asn=null, organization=null, isp=null, geo_source=null
-     where occurred_at < now() - ($1::int * interval '1 day')
-       and (event_name='page_view' or left(event_name,9)='download_' or event_name='download')`,
-    [config.geoRetentionDays],
-  );
-  void pool.query("delete from analytics_events where occurred_at < now() - ($1::int * interval '1 day')", [config.retentionDays]);
+  void runRetentionCleanup(pool, config);
 }, 60 * 60 * 1000).unref();
 
 const server = http.createServer((request, response) => {
