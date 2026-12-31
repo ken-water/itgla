@@ -53,6 +53,27 @@ packager_status=0
 # rebuilt from the current release binary.
 if [[ ${packager_status} -ne 0 ]]; then
     app_dir="${package_output}/.cargo-packager/appimage/itgla.AppDir"
+    # Some cargo-packager/appimagetool combinations copy AppRun as 0744.
+    # Normalize the launcher permission and retry before considering runtime fallback.
+    if [[ -d "${app_dir}" && -f "${app_dir}/AppRun" ]]; then
+        chmod a+rx "${app_dir}/AppRun"
+        if "${cargo_packager}" --release --formats deb,appimage --out-dir "${package_output}"; then
+            packager_status=0
+        fi
+    fi
+fi
+if [[ ${packager_status} -ne 0 ]]; then
+    app_dir="${package_output}/.cargo-packager/appimage/itgla.AppDir"
+    # Some cargo-packager/appimagetool combinations copy AppRun as 0744.
+    # Normalize the launcher permission and retry before considering runtime fallback.
+    if [[ -d "${app_dir}" && -f "${app_dir}/AppRun" ]]; then
+        chmod a+rx "${app_dir}/AppRun"
+        if "${cargo_packager}" --release --formats deb,appimage --out-dir "${package_output}"; then
+            packager_status=0
+        fi
+    fi
+fi
+
     previous_appimage="${ITGLA_APPIMAGE_RUNTIME_SOURCE:-${output_directory}/${package_stem}.AppImage}"
     plugin="${user_home_directory}/.cache/.cargo-packager/AppImage/linuxdeploy-plugin-appimage.AppImage"
     if [[ ! -d "${app_dir}" || ! -x "${previous_appimage}" || ! -x "${plugin}" ]]; then
