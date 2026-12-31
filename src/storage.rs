@@ -709,6 +709,13 @@ impl Repository {
         Self::from_connection(Connection::open_in_memory()?, None)
     }
 
+    /// Keep operations state separate for each saved inventory, without a schema migration.
+    pub(crate) fn operations_directory(&self) -> Option<PathBuf> {
+        self.database_path
+            .as_ref()
+            .map(|path| path.with_extension("operations"))
+    }
+
     fn from_connection(
         connection: Connection,
         database_path: Option<PathBuf>,

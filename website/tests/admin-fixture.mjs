@@ -116,4 +116,5 @@ const server = http.createServer(async (request, response) => {
   response.end(await fs.readFile(path.join(root, asset[0])));
 });
 
-server.listen(4174, "127.0.0.1");
+const fixturePort = Number.parseInt(process.env.ITGLA_ADMIN_FIXTURE_PORT || "4174", 10);
+server.listen(fixturePort, "127.0.0.1");

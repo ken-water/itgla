@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script src="/site-language.js"></script>
+<link rel="stylesheet" href="/site-language.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logiciel d'inventaire de serveurs pour petites équipes - ITGLA</title>
+  <meta name="description" content="Gardez les adresses IP, les ports, les balises, les projets et les notes du serveur organisés dans un inventaire de serveur local pour les équipes indépendantes.">
+  <link rel="canonical" href="https://itgla.com/fr/server-inventory.html">
+  <meta property="og:type" content="article"><meta property="og:title" content="Logiciel d&#x27;inventaire de serveurs pour petites équipes - ITGLA"><meta property="og:description" content="Un inventaire local pratique pour les adresses de serveur, les ports, les balises, les projets et les notes opérationnelles."><meta property="og:url" content="https://itgla.com/fr/server-inventory.html">
+  <link rel="icon" href="/assets/favicon.ico?v=20261001" sizes="any"><link rel="stylesheet" href="/styles.css?v=20261112-auth-nav-r2"><link rel="stylesheet" href="/marketing.css?v=20261112-auth-nav-r2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Server Inventory Software for Small Teams", "url": "https://itgla.com/fr/server-inventory.html", "about": {"@type": "SoftwareApplication", "name": "ITGLA", "url": "https://itgla.com/fr/"}, "dateModified": "2026-11-29", "publisher": {"@id": "https://itgla.com/#organization"}, "isPartOf": {"@id": "https://itgla.com/#website"}}</script>
+
+
+
+
+
+
+<link rel="alternate" hreflang="en" href="https://itgla.com/server-inventory.html">
+<link rel="alternate" hreflang="de" href="https://itgla.com/de/server-inventory.html">
+<link rel="alternate" hreflang="fr" href="https://itgla.com/fr/server-inventory.html">
+<link rel="alternate" hreflang="x-default" href="https://itgla.com/server-inventory.html">
+</head>
+<body class="marketing-site">
+<a class="skip-link" href="#main">Passer au contenu principal</a>
+<header class="site-header"><a class="brand" href="/fr/" aria-label="Accueil ITGLA"><img src="/assets/itgla-node-map.svg" width="34" height="34" alt=""><span>ITGLA</span></a><nav class="site-nav" aria-label="Navigation principale"><a href="/fr/">Produit</a><a href="/fr/server-inventory.html" aria-current="page">Inventaire</a><a href="/fr/downloads.html">Téléchargements</a><a class="nav-signin" href="/fr/signin.html" title="Compte de site Web facultatif ; non requis pour l&#x27;application de bureau" aria-label="Compte de site Web (facultatif)">Compte</a></nav></header>
+<main id="main" tabindex="-1" class="document-main legal-document">
+  <header class="page-heading"><p class="eyebrow">Inventaire des infrastructures</p><h1>Logiciel d'inventaire de serveur pour petites équipes</h1><p>Un inventaire de serveur vous offre un endroit fiable pour enregistrer les machines que vous utilisez, comment les atteindre et les tâches qu'elles prennent en charge.</p></header><p class="guide-review">Documentation examinée par rapport à ITGLA 0.6.6 sur <time datetime="2026-11-29">2026-11-29</time>. <a href="/fr/about.html#documentation">Portée de la révision et corrections</a>.</p>
+  <section><h2>Qu'est-ce qui doit figurer dans un inventaire de serveur ?</h2><p>Commencez par le nom d'hôte, l'adresse IP, l'objectif et les balises. Conservez chaque port réel dans un service distinct lié à cet hôte. Ajoutez des champs structurés tels que le fournisseur de cloud, la région, le système d'exploitation, le projet, l'environnement ou le propriétaire lorsque ces informations vous aident à rechercher, filtrer ou confier la tâche à quelqu'un d'autre.</p></section>
+  <section><h2>Utiliser des balises pour un regroupement flexible</h2><p>Les balises fonctionnent bien pour les étiquettes transversales telles que <code>production</code>, <code>customer-a</code>, <code>nginx</code>, ou <code>needs-review</code>. Utilisez un champ dédié lorsqu'une valeur a une signification cohérente, telle que fournisseur de cloud ou système d'exploitation. ITGLA prend en charge les deux, vous pouvez donc commencer simplement et ajouter des colonnes personnalisées à mesure que votre inventaire augmente.</p></section>
+  <section><h2>Gardez l'inventaire maintenable</h2><p>Utilisez des noms cohérents, convenez d'un petit ensemble de balises d'environnement, évitez de mettre les informations d'identification dans les notes et examinez les enregistrements lorsqu'un serveur est retiré ou réaffecté. Une infrastructure de documents d'inventaire ; cela ne remplace pas la surveillance, les contrôles d'accès, les sauvegardes ou un gestionnaire de secrets.</p></section>
+  <section><h2>Connecter le serveur à ses services et domaines</h2><p>Dans Actifs &gt; Services, ajoutez un service distinct pour chaque port réel. Enregistrez son nom, sa version, son protocole, son adresse d'accès, ses balises et ses notes. Sélectionnez les enregistrements de serveur existants en tant qu'hôtes. Les enregistrements de domaine peuvent inclure des domaines parents, des dates de bureau d'enregistrement, des cibles CDN et plusieurs serveurs d'origine.</p><p>Documentez les dépendances des services, la réplication, le basculement et l'équilibrage de charge. Ce sont des relations sauvegardées que vous entretenez vous-même ; un lien enregistré ne constitue pas la preuve d'une dépendance active. La découverte d'URL et les vérifications autorisées séparément fournissent des observations pour votre examen, et non une architecture vérifiée complète.</p><p><a href="/fr/#product-tour">Voir le flux de travail Windows actuel</a>.</p></section>
+  <section><h2>Une option locale d'abord</h2><p>ITGLA stocke l'espace de travail dans une base de données SQLite locale. L'application de bureau actuelle ne nécessite pas de compte ni de synchronisation cloud. Vous pouvez importer une feuille de calcul, mapper ses colonnes, rechercher des valeurs personnalisées, filtrer par balises et copier rapidement des valeurs clés telles que les adresses IP des serveurs et les URL des sites. Les autres valeurs du tableau restent faciles à analyser et à modifier.</p><p><a href="/fr/downloads.html">Télécharger ITGLA</a> ou lire le <a href="/fr/import-server-inventory.html">guide d'importation de feuilles de calcul</a>.</p></section>
+<section><h2>Choisissez votre prochaine tâche</h2><p><a href="/fr/guides.html">Parcourir tous les guides</a> · <a href="/fr/discover-assets.html">Découvrir à partir d'une URL</a> · <a href="/fr/handover-guide.html">Préparer un transfert</a> · <a href="/fr/about.html">Mainteneur et corrections</a>.</p></section></main>
+<footer class="site-footer compact-footer"><a class="brand footer-brand" href="/fr/"><img src="/assets/itgla-node-map.svg" width="30" height="30" alt=""><span>ITGLA</span></a><p class="footer-slogan">Votre informatique, en un coup d’œil.</p><nav aria-label="Navigation en pied de page"><a href="/fr/server-inventory.html">Inventaire du serveur</a><a href="/fr/import-server-inventory.html">Guide d'importation</a><a href="/fr/downloads.html">Téléchargements</a><a href="/fr/privacy.html">Confidentialité</a><a href="/fr/legal.html">Conditions</a><a href="/fr/refund.html">Remboursements</a><a href="/fr/cookies.html">Cookies</a></nav></footer>
+<script src="/site-auth.js?v=20261217-de-r1" defer></script></body>
+</html>

@@ -23,7 +23,7 @@ component DetailField inherits VerticalLayout {
     in property <string> value;
     spacing: 3px;
     Text { text: root.label; color: UiColors.muted; font-size: UiColors.body-size - 1px; }
-    Text { text: root.value == "" ? "Not recorded" : root.value; color: UiColors.text; font-size: UiColors.body-size; wrap: word-wrap; }
+    Text { text: root.value == "" ? @tr("Not recorded") : root.value; color: UiColors.text; font-size: UiColors.body-size; wrap: word-wrap; }
 }
 
 component Label inherits Text { color: UiColors.text; font-size: UiColors.body-size - 1px; font-weight: 650; }
@@ -31,7 +31,7 @@ component Label inherits Text { color: UiColors.text; font-size: UiColors.body-s
 component RecordActions inherits Rectangle {
     callback action(int);
     background: transparent;
-    trigger := Button { width: parent.width; height: parent.height; quiet: true; text: "More actions"; clicked => { actions.show(); } }
+    trigger := Button { width: parent.width; height: parent.height; quiet: true; text: @tr("More actions"); clicked => { actions.show(); } }
     actions := PopupWindow {
         x: 0; y: root.height; width: 200px; height: 136px;
         close-policy: close-on-click-outside;
@@ -45,9 +45,9 @@ component RecordActions inherits Rectangle {
                 background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 5px;
                 VerticalLayout {
                     padding: 8px; spacing: 4px;
-                    Button { quiet: true; text: "Copy summary"; clicked => { actions.close(); trigger.focus(); root.action(0); } }
-                    Button { quiet: true; text: "Mark checked"; clicked => { actions.close(); trigger.focus(); root.action(1); } }
-                    Button { quiet: true; text: "Hide record"; clicked => { actions.close(); trigger.focus(); root.action(2); } }
+                    Button { quiet: true; text: @tr("Copy summary"); clicked => { actions.close(); trigger.focus(); root.action(0); } }
+                    Button { quiet: true; text: @tr("Mark checked"); clicked => { actions.close(); trigger.focus(); root.action(1); } }
+                    Button { quiet: true; text: @tr("Hide record"); clicked => { actions.close(); trigger.focus(); root.action(2); } }
                 }
             }
         }
@@ -117,20 +117,20 @@ export component InventoryPanel inherits Rectangle {
             min-width: 280px; horizontal-stretch: 1; spacing: 8px;
             HorizontalLayout {
                 height: 44px; spacing: 8px;
-                Text { text: root.form.kind == 0 ? "Services" : "Domains"; color: UiColors.text; font-size: UiColors.body-size + 11px; font-weight: 750; }
-                Button { compact: true; primary: root.view-mode == 1; text: "Connections"; clicked => { root.show-map(); } }
-                Button { compact: true; quiet: true; text: "Export CSV"; clicked => { root.export(); } }
-                Button { compact: true; primary: true; text: "New"; clicked => { root.new-record(root.form.kind); root.editor-open = true; root.editing = true; } }
+                Text { text: root.form.kind == 0 ? @tr("Services") : @tr("Domains"); color: UiColors.text; font-size: UiColors.body-size + 11px; font-weight: 750; }
+                Button { compact: true; primary: root.view-mode == 1; text: @tr("Connections"); clicked => { root.show-map(); } }
+                Button { compact: true; quiet: true; text: @tr("Export CSV"); clicked => { root.export(); } }
+                Button { compact: true; primary: true; text: @tr("New"); clicked => { root.new-record(root.form.kind); root.editor-open = true; root.editing = true; } }
             }
             HorizontalLayout {
                 min-height: 36px; spacing: 16px;
                 Text { text: root.filter-label; color: UiColors.muted; overflow: elide; }
-                if root.server-filtered: Button { compact: true; quiet: true; text: "All servers"; clicked => { root.clear-filter(); } }
-                ComboBox { accessible-label: "Record visibility"; width: 190px; model: ["Active records", "Hidden records"]; current-index: root.show-hidden ? 1 : 0; selected(value) => { root.show-hidden = self.current-index == 1; root.new-record(root.form.kind); } }
+                if root.server-filtered: Button { compact: true; quiet: true; text: @tr("All servers"); clicked => { root.clear-filter(); } }
+                ComboBox { accessible-label: @tr("Record visibility"); width: 190px; model: [@tr("Active records"), @tr("Hidden records")]; current-index: root.show-hidden ? 1 : 0; selected(value) => { root.show-hidden = self.current-index == 1; root.new-record(root.form.kind); } }
             }
-            if root.show-hidden: Text { text: "Hidden records are kept here. Choose Restore to return one to the active list."; color: UiColors.muted; wrap: word-wrap; }
-            LineEdit { accessible-label: "Search inventory"; height: 36px; placeholder-text: "Search name, tag, note, host, version…"; text <=> root.query; edited => { root.refresh(); } }
-            CheckBox { text: "More columns"; checked <=> root.more-columns; }
+            if root.show-hidden: Text { text: @tr("Hidden records are kept here. Choose Restore to return one to the active list."); color: UiColors.muted; wrap: word-wrap; }
+            LineEdit { accessible-label: @tr("Search inventory"); height: 36px; placeholder-text: @tr("Search name, tag, note, host, version…"); text <=> root.query; edited => { root.refresh(); } }
+            CheckBox { text: @tr("More columns"); checked <=> root.more-columns; }
             DataTable {
                 vertical-stretch: 1;
                 copy-kind: root.form.kind == 0 ? 1 : 2;
@@ -139,7 +139,7 @@ export component InventoryPanel inherits Rectangle {
                 rows: root.grid-rows; selected-id: root.form.id; sort-mode: root.grid-sort-mode; link-column: 1;
                 shown-columns: root.form.kind == 0 ? [true, true, true, true, root.more-columns, true, root.more-columns] : [true, true, root.more-columns, root.more-columns, true, true, root.more-columns];
                 column-weights: root.column-weights;
-                action-label: root.show-hidden ? "Restore" : "View";
+                action-label: root.show-hidden ? @tr("Restore") : @tr("View");
                 sort(mode) => { root.grid-sort(mode); }
                 cell-link(id,index) => { root.host-details(id); }
                 open(id) => { if root.show-hidden { root.hide(id,false); } else { root.editor-open = false; root.view-record(id); } }
@@ -153,103 +153,103 @@ export component InventoryPanel inherits Rectangle {
                 VerticalLayout {
                     padding: 14px; spacing: 8px;
                     HorizontalLayout {
-                        Text { text: (root.form.id == 0 ? "Add " : root.editing ? "Edit " : "View ") + (root.form.kind == 0 ? "service" : "domain"); color: UiColors.text; font-size: UiColors.body-size + 4px; font-weight: 700; }
-                        Button { compact: true; quiet: true; text: "Close"; clicked => { root.editor-open = false; } }
+                        Text { text: (root.form.id == 0 ? "Add " : root.editing ? @tr("Edit ") : @tr("View ")) + (root.form.kind == 0 ? "service" : "domain"); color: UiColors.text; font-size: UiColors.body-size + 4px; font-weight: 700; }
+                        Button { compact: true; quiet: true; text: @tr("Close"); clicked => { root.editor-open = false; } }
                     }
                     if !root.editing: VerticalLayout {
                         spacing: 14px;
                         HorizontalLayout {
                             spacing: 12px;
-                            DetailField { label: root.form.kind == 0 ? "Service" : "Domain"; value: root.form.name; }
-                            if root.form.business != "": DetailField { label: "Business / system"; value: root.form.business; }
+                            DetailField { label: root.form.kind == 0 ? @tr("Service") : @tr("Domain"); value: root.form.name; }
+                            if root.form.business != "": DetailField { label: @tr("Business / system"); value: root.form.business; }
                         }
-                        if root.form.pending-confirmation: Text { text: "Pending confirmation. Choose Edit to check and confirm this service."; color: UiColors.warning; wrap: word-wrap; }
+                        if root.form.pending-confirmation: Text { text: @tr("Pending confirmation. Choose Edit to check and confirm this service."); color: UiColors.warning; wrap: word-wrap; }
                         if root.form.kind == 0: VerticalLayout {
                             spacing: 12px;
                             HorizontalLayout {
                                 spacing: 12px;
-                                DetailField { label: "Port / protocol / transport"; value: root.form.ports + " / " + root.form.protocol + " / " + root.form.transport; }
-                                DetailField { label: "Version"; value: root.form.version; }
+                                DetailField { label: @tr("Port / protocol / transport"); value: root.form.ports + " / " + root.form.protocol + " / " + root.form.transport; }
+                                DetailField { label: @tr("Version"); value: root.form.version; }
                             }
                             HorizontalLayout {
                                 spacing: 8px;
-                                Button { compact: true; text: "Copy port"; clicked => { root.copy(root.form.ports, "Port"); } }
-                                Button { compact: true; text: root.form.protocol == "SSH" ? "Copy SSH command" : root.form.protocol == "HTTP" || root.form.protocol == "HTTPS" ? "Open in browser" : "Copy connection address"; enabled: !root.form.pending-confirmation; clicked => { root.connect(); } }
+                                Button { compact: true; text: @tr("Copy port"); clicked => { root.copy(root.form.ports, "Port"); } }
+                                Button { compact: true; text: root.form.protocol == "SSH" ? @tr("Copy SSH command") : root.form.protocol == "HTTP" || root.form.protocol == "HTTPS" ? @tr("Open in browser") : @tr("Copy connection address"); enabled: !root.form.pending-confirmation; clicked => { root.connect(); } }
                                 Rectangle { horizontal-stretch: 1; background: transparent; }
                             }
                         }
                         HorizontalLayout {
                             spacing: 12px;
-                            DetailField { horizontal-stretch: 1; label: "Access address / DNS target"; value: root.form.address; }
-                            if root.form.address != "": Button { compact: true; quiet: true; text: "Copy address"; clicked => { root.copy(root.form.address, "Address"); } }
+                            DetailField { horizontal-stretch: 1; label: @tr("Access address / DNS target"); value: root.form.address; }
+                            if root.form.address != "": Button { compact: true; quiet: true; text: @tr("Copy address"); clicked => { root.copy(root.form.address, "Address"); } }
                         }
                         if root.form.kind == 1: VerticalLayout {
                             spacing: 12px;
-                            if root.form.parent != "": DetailField { label: "Parent domain"; value: root.form.parent; }
-                            if root.form.registrar != "": DetailField { label: "Registrar"; value: root.form.registrar; }
-                            if root.form.registered != "": DetailField { label: "Registered"; value: root.form.registered; }
-                            if root.form.expires != "": DetailField { label: "Expires"; value: root.form.expires; }
-                            if root.form.cdn != "": DetailField { label: "CDN / proxy"; value: root.form.cdn; }
+                            if root.form.parent != "": DetailField { label: @tr("Parent domain"); value: root.form.parent; }
+                            if root.form.registrar != "": DetailField { label: @tr("Registrar"); value: root.form.registrar; }
+                            if root.form.registered != "": DetailField { label: @tr("Registered"); value: root.form.registered; }
+                            if root.form.expires != "": DetailField { label: @tr("Expires"); value: root.form.expires; }
+                            if root.form.cdn != "": DetailField { label: @tr("CDN / proxy"); value: root.form.cdn; }
                         }
-                        Label { text: "LINKED SERVERS"; }
+                        Label { text: @tr("LINKED SERVERS"); }
                         VerticalLayout {
                             spacing: 0px;
                             for host in root.hosts: VerticalLayout {
                                 if host.selected: Text { text: host.label; color: UiColors.text; wrap: word-wrap; }
                             }
                         }
-                        Button { compact: true; quiet: true; text: "View server details"; clicked => { root.host-details(root.form.id); } }
-                        if root.form.tags != "": DetailField { label: "Tags"; value: root.form.tags; }
-                        if root.form.notes != "": DetailField { label: "Notes"; value: root.form.notes; }
-                        if root.context.owner != "": DetailField { label: "Technical contact"; value: root.context.owner; }
-                        if root.context.backup-contact != "": DetailField { label: "Backup contact"; value: root.context.backup-contact; }
-                        if root.context.environment != "": DetailField { label: "Environment"; value: root.context.environment; }
-                        if root.context.documentation-state != 0: DetailField { label: "Documentation"; value: root.context.documentation-state == 1 ? "Unknown" : root.context.documentation-state == 2 ? "Not applicable" : root.context.documentation; }
-                        if root.context.documentation-state == 3 && root.context.documentation != "": Button { compact: true; text: "Open documentation"; clicked => { root.open-link(root.context.documentation); } }
-                        if root.context.source != "": DetailField { label: "Information source"; value: root.context.source; }
-                        DetailField { label: "Verification"; value: root.context.verification; }
+                        Button { compact: true; quiet: true; text: @tr("View server details"); clicked => { root.host-details(root.form.id); } }
+                        if root.form.tags != "": DetailField { label: @tr("Tags"); value: root.form.tags; }
+                        if root.form.notes != "": DetailField { label: @tr("Notes"); value: root.form.notes; }
+                        if root.context.owner != "": DetailField { label: @tr("Technical contact"); value: root.context.owner; }
+                        if root.context.backup-contact != "": DetailField { label: @tr("Backup contact"); value: root.context.backup-contact; }
+                        if root.context.environment != "": DetailField { label: @tr("Environment"); value: root.context.environment; }
+                        if root.context.documentation-state != 0: DetailField { label: @tr("Documentation"); value: root.context.documentation-state == 1 ? "Unknown" : root.context.documentation-state == 2 ? "Not applicable" : root.context.documentation; }
+                        if root.context.documentation-state == 3 && root.context.documentation != "": Button { compact: true; text: @tr("Open documentation"); clicked => { root.open-link(root.context.documentation); } }
+                        if root.context.source != "": DetailField { label: @tr("Information source"); value: root.context.source; }
+                        DetailField { label: @tr("Verification"); value: root.context.verification; }
                         if root.form.has-credentials: VerticalLayout {
                             spacing: 8px;
-                            Text { text: "Saved access account (protected)"; color: UiColors.text; }
-                            Button { compact: true; text: "Unlock saved account (30 sec)"; enabled: root.credentials-available; clicked => { root.unlock(); } }
+                            Text { text: @tr("Saved access account (protected)"); color: UiColors.text; }
+                            Button { compact: true; text: @tr("Unlock saved account (30 sec)"); enabled: root.credentials-available; clicked => { root.unlock(); } }
                             HorizontalLayout {
                                 spacing: 8px;
-                                Button { compact: true; text: "Copy user"; clicked => { root.copy-secret(false); } }
-                                Button { compact: true; text: "Copy password"; clicked => { root.copy-secret(true); } }
+                                Button { compact: true; text: @tr("Copy user"); clicked => { root.copy-secret(false); } }
+                                Button { compact: true; text: @tr("Copy password"); clicked => { root.copy-secret(true); } }
                             }
-                            CheckBox { text: "Show saved account"; checked <=> root.reveal; enabled: root.credentials-available && (root.username != "" || root.password != ""); }
+                            CheckBox { text: @tr("Show saved account"); checked <=> root.reveal; enabled: root.credentials-available && (root.username != "" || root.password != ""); }
                             if root.reveal: VerticalLayout {
                                 spacing: 8px;
-                                DetailField { label: "Username"; value: root.username; }
-                                DetailField { label: "Password"; value: root.password; }
+                                DetailField { label: @tr("Username"); value: root.username; }
+                                DetailField { label: @tr("Password"); value: root.password; }
                             }
-                            Text { text: "Clipboard history may retain copied secrets."; color: UiColors.muted; wrap: word-wrap; }
+                            Text { text: @tr("Clipboard history may retain copied secrets."); color: UiColors.muted; wrap: word-wrap; }
                         }
-                        DetailField { label: "Last verified"; value: root.form.verified-at; }
+                        DetailField { label: @tr("Last verified"); value: root.form.verified-at; }
                         for relation in root.relations: DetailField { label: relation.name; value: relation.notes; }
                     }
                     if root.editing: VerticalLayout {
                         spacing: 8px;
-                    if root.form.pending-confirmation: Text { text: "Pending confirmation. Check the port, protocol and hosting server, then choose Confirm service."; color: UiColors.warning; font-size: UiColors.body-size; wrap: word-wrap; }
-                    Label { text: root.form.kind == 0 ? "NAME *" : "DOMAIN / HOSTNAME *"; }
-                    LineEdit { accessible-label: "Service name or domain"; placeholder-text: root.form.kind == 0 ? "Orders PostgreSQL primary" : "api.example.com"; text <=> root.form.name; }
+                    if root.form.pending-confirmation: Text { text: @tr("Pending confirmation. Check the port, protocol and hosting server, then choose Confirm service."); color: UiColors.warning; font-size: UiColors.body-size; wrap: word-wrap; }
+                    Label { text: root.form.kind == 0 ? @tr("NAME *") : @tr("DOMAIN / HOSTNAME *"); }
+                    LineEdit { accessible-label: @tr("Service name or domain"); placeholder-text: root.form.kind == 0 ? "Orders PostgreSQL primary" : "api.example.com"; text <=> root.form.name; }
                     if root.form.kind == 0: VerticalLayout {
                         spacing: 8px;
-                        Label { text: "PORT"; }
+                        Label { text: @tr("PORT"); }
                         HorizontalLayout {
                             spacing: 8px;
-                            LineEdit { accessible-label: "Service ports"; placeholder-text: "5432"; text <=> root.form.ports; }
-                            Button { compact: true; quiet: true; text: "Copy port"; clicked => { root.copy(root.form.ports,"Port"); } }
+                            LineEdit { accessible-label: @tr("Service ports"); placeholder-text: "5432"; text <=> root.form.ports; }
+                            Button { compact: true; quiet: true; text: @tr("Copy port"); clicked => { root.copy(root.form.ports,"Port"); } }
                         }
-                        Text { text: "Add a separate service for each port on the same server."; color: UiColors.muted; font-size: UiColors.body-size - 1px; wrap: word-wrap; }
-                        Label { text: "PROTOCOL / APPLICATION"; }
-                        LineEdit { accessible-label: "Service protocol"; placeholder-text: "SSH, MySQL, PostgreSQL, HTTPS"; text <=> root.form.protocol; }
+                        Text { text: @tr("Add a separate service for each port on the same server."); color: UiColors.muted; font-size: UiColors.body-size - 1px; wrap: word-wrap; }
+                        Label { text: @tr("PROTOCOL / APPLICATION"); }
+                        LineEdit { accessible-label: @tr("Service protocol"); placeholder-text: "SSH, MySQL, PostgreSQL, HTTPS"; text <=> root.form.protocol; }
 
                     }
                     VerticalLayout {
                         padding-top: 12px; padding-bottom: 12px; spacing: 12px;
-                        Label { text: root.form.kind == 0 ? "HOSTING SERVERS" : "ORIGIN SERVERS"; }
-                        Text { text: root.form.kind == 0 ? "Choose all servers that run this service. Save record applies your selection." : "Choose the actual origin servers, independently of DNS or CDN addresses. Save record applies your selection."; color: UiColors.muted; font-size: UiColors.body-size - 1px; wrap: word-wrap; }
+                        Label { text: root.form.kind == 0 ? @tr("HOSTING SERVERS") : @tr("ORIGIN SERVERS"); }
+                        Text { text: root.form.kind == 0 ? @tr("Choose all servers that run this service. Save record applies your selection.") : @tr("Choose the actual origin servers, independently of DNS or CDN addresses. Save record applies your selection."); color: UiColors.muted; font-size: UiColors.body-size - 1px; wrap: word-wrap; }
                         ScrollView {
                             height: root.hosts.length == 0 ? 76px : root.hosts.length < 4 ? root.hosts.length * 64px + 8px : 224px;
                             VerticalLayout {
@@ -263,105 +263,105 @@ export component InventoryPanel inherits Rectangle {
                                         toggled => { root.hosts[index].selected = self.checked; }
                                     }
                                 }
-                                if root.hosts.length == 0: Text { height: 64px; text: "No servers yet. Add a server in the Servers tab, then return to link it here."; color: UiColors.muted; wrap: word-wrap; }
+                                if root.hosts.length == 0: Text { height: 64px; text: @tr("No servers yet. Add a server in the Servers tab, then return to link it here."); color: UiColors.muted; wrap: word-wrap; }
                             }
                         }
-                        Text { text: "Missing a server? Add it in the Servers tab first."; color: UiColors.muted; font-size: UiColors.body-size - 1px; wrap: word-wrap; }
+                        Text { text: @tr("Missing a server? Add it in the Servers tab first."); color: UiColors.muted; font-size: UiColors.body-size - 1px; wrap: word-wrap; }
                     }
-                    CheckBox { text: "More record details (optional)"; checked <=> root.extra-details; }
+                    CheckBox { text: @tr("More record details (optional)"); checked <=> root.extra-details; }
                     if root.extra-details: VerticalLayout {
                         spacing: 8px;
-                    Label { text: "BUSINESS / SYSTEM (OPTIONAL)"; }
-                    LineEdit { accessible-label: "Business or system"; placeholder-text: "Customer platform"; text <=> root.form.business; }
+                    Label { text: @tr("BUSINESS / SYSTEM (OPTIONAL)"); }
+                    LineEdit { accessible-label: @tr("Business or system"); placeholder-text: @tr("Customer platform"); text <=> root.form.business; }
                     if root.form.kind == 0: VerticalLayout {
                         spacing: 8px;
-                        Label { text: "TRANSPORT"; }
-                        ComboBox { accessible-label: "Service transport"; model: ["Unspecified", "TCP", "UDP"]; current-index: root.form.transport == "TCP" ? 1 : root.form.transport == "UDP" ? 2 : 0; selected(value) => { root.form.transport = value; } }
-                        Label { text: "VERSION"; }
-                            LineEdit { accessible-label: "Service version"; placeholder-text: "16.4"; text <=> root.form.version; }
-                        Label { text: "ACCESS ADDRESS"; }
+                        Label { text: @tr("TRANSPORT"); }
+                        ComboBox { accessible-label: @tr("Service transport"); model: [@tr("Unspecified"), "TCP", "UDP"]; current-index: root.form.transport == "TCP" ? 1 : root.form.transport == "UDP" ? 2 : 0; selected(value) => { root.form.transport = self.current-index == 1 ? "TCP" : self.current-index == 2 ? "UDP" : "Unspecified"; } }
+                        Label { text: @tr("VERSION"); }
+                            LineEdit { accessible-label: @tr("Service version"); placeholder-text: "16.4"; text <=> root.form.version; }
+                        Label { text: @tr("ACCESS ADDRESS"); }
                         HorizontalLayout {
                             spacing: 8px;
-                            LineEdit { accessible-label: "Access address or DNS target"; placeholder-text: "postgresql.example.com"; text <=> root.form.address; }
-                            Button { compact: true; quiet: true; text: "Copy"; clicked => { root.copy(root.form.address,"Access address"); } }
+                            LineEdit { accessible-label: @tr("Access address or DNS target"); placeholder-text: "postgresql.example.com"; text <=> root.form.address; }
+                            Button { compact: true; quiet: true; text: @tr("Copy"); clicked => { root.copy(root.form.address,"Access address"); } }
                         }
                         if root.form.id != 0: Button {
                             compact: true;
-                            text: root.form.protocol == "SSH" ? "Copy SSH command" : root.form.protocol == "HTTP" || root.form.protocol == "HTTPS" ? "Open in browser" : "Copy connection address";
+                            text: root.form.protocol == "SSH" ? @tr("Copy SSH command") : root.form.protocol == "HTTP" || root.form.protocol == "HTTPS" ? @tr("Open in browser") : @tr("Copy connection address");
                             enabled: !root.form.pending-confirmation && !root.show-hidden;
                             clicked => { root.connect(); }
                         }
                     }
                     if root.form.kind == 1: VerticalLayout {
                         spacing: 8px;
-                        Label { text: "PARENT DOMAIN / REGISTRAR"; }
+                        Label { text: @tr("PARENT DOMAIN / REGISTRAR"); }
                         HorizontalLayout {
                             spacing: 8px;
-                            LineEdit { accessible-label: "Parent domain"; placeholder-text: "example.com (optional)"; text <=> root.form.parent; }
-                            LineEdit { accessible-label: "Domain registrar"; placeholder-text: "Registrar"; text <=> root.form.registrar; }
+                            LineEdit { accessible-label: @tr("Parent domain"); placeholder-text: @tr("example.com (optional)"); text <=> root.form.parent; }
+                            LineEdit { accessible-label: @tr("Domain registrar"); placeholder-text: @tr("Registrar"); text <=> root.form.registrar; }
                         }
-                        Label { text: "REGISTERED / EXPIRES (YYYY-MM-DD)"; }
+                        Label { text: @tr("REGISTERED / EXPIRES (YYYY-MM-DD)"); }
                         HorizontalLayout {
                             spacing: 8px;
-                            LineEdit { accessible-label: "Registration date YYYY-MM-DD"; placeholder-text: "2026-01-01"; text <=> root.form.registered; }
-                            LineEdit { accessible-label: "Expiry date YYYY-MM-DD"; placeholder-text: "2027-01-01"; text <=> root.form.expires; }
+                            LineEdit { accessible-label: @tr("Registration date YYYY-MM-DD"); placeholder-text: "2026-01-01"; text <=> root.form.registered; }
+                            LineEdit { accessible-label: @tr("Expiry date YYYY-MM-DD"); placeholder-text: "2027-01-01"; text <=> root.form.expires; }
                         }
-                        Label { text: "CDN / PROXY"; }
-                        LineEdit { accessible-label: "CDN or proxy"; placeholder-text: "Cloudflare proxied; zone/account reference"; text <=> root.form.cdn; }
-                        Label { text: "DNS TARGET / ACCESS ADDRESS"; }
-                        LineEdit { accessible-label: "Access address or DNS target"; placeholder-text: "CNAME or public address (not the origin)"; text <=> root.form.address; }
+                        Label { text: @tr("CDN / PROXY"); }
+                        LineEdit { accessible-label: @tr("CDN or proxy"); placeholder-text: @tr("Cloudflare proxied; zone/account reference"); text <=> root.form.cdn; }
+                        Label { text: @tr("DNS TARGET / ACCESS ADDRESS"); }
+                        LineEdit { accessible-label: @tr("Access address or DNS target"); placeholder-text: @tr("CNAME or public address (not the origin)"); text <=> root.form.address; }
                     }
-                    Label { text: "TAGS (COMMA-SEPARATED)"; }
-                    LineEdit { accessible-label: "Tags separated by commas"; placeholder-text: "production, orders, critical"; text <=> root.form.tags; }
-                    Label { text: "NOTES"; }
-                    TextEdit { accessible-label: "Notes"; height: 78px; text <=> root.form.notes; }
+                    Label { text: @tr("TAGS (COMMA-SEPARATED)"); }
+                    LineEdit { accessible-label: @tr("Tags separated by commas"); placeholder-text: "production, orders, critical"; text <=> root.form.tags; }
+                    Label { text: @tr("NOTES"); }
+                    TextEdit { accessible-label: @tr("Notes"); height: 78px; text <=> root.form.notes; }
                     }
                     AssetContextEditor { form <=> root.context; open-link(url) => { root.open-link(url); } }
-                    if root.form.kind == 0: CheckBox { text: "Edit access account (optional)"; checked <=> root.account-open; }
+                    if root.form.kind == 0: CheckBox { text: @tr("Edit access account (optional)"); checked <=> root.account-open; }
                     if root.form.kind == 0 && root.account-open: VerticalLayout {
                         spacing: 8px;
-                        Label { text: "ACCESS ACCOUNT (OPTIONAL)"; }
-                        Text { text: root.credentials-available ? "Protected for this Windows user. Device/profile changes require re-entering credentials. Metadata and notes are not encrypted." : "Credential storage is available on Windows only. Keep secrets in your password manager on this platform."; font-size: UiColors.body-size - 2px; color: UiColors.muted; wrap: word-wrap; }
-                        if root.form.has-credentials: Button { compact: true; quiet: true; text: "Unlock saved account (30 sec)"; enabled: root.credentials-available; clicked => { root.unlock(); } }
+                        Label { text: @tr("ACCESS ACCOUNT (OPTIONAL)"); }
+                        Text { text: root.credentials-available ? @tr("Protected for this Windows user. Device/profile changes require re-entering credentials. Metadata and notes are not encrypted.") : @tr("Credential storage is available on Windows only. Keep secrets in your password manager on this platform."); font-size: UiColors.body-size - 2px; color: UiColors.muted; wrap: word-wrap; }
+                        if root.form.has-credentials: Button { compact: true; quiet: true; text: @tr("Unlock saved account (30 sec)"); enabled: root.credentials-available; clicked => { root.unlock(); } }
                         HorizontalLayout {
                             spacing: 8px;
-                            LineEdit { accessible-label: "Service username"; placeholder-text: "Username"; enabled: root.credentials-available; input-type: root.reveal ? InputType.text : InputType.password; text <=> root.username; }
-                            Button { compact: true; quiet: true; text: "Copy user"; enabled: root.credentials-available; clicked => { root.copy-secret(false); } }
+                            LineEdit { accessible-label: @tr("Service username"); placeholder-text: @tr("Username"); enabled: root.credentials-available; input-type: root.reveal ? InputType.text : InputType.password; text <=> root.username; }
+                            Button { compact: true; quiet: true; text: @tr("Copy user"); enabled: root.credentials-available; clicked => { root.copy-secret(false); } }
                         }
                         HorizontalLayout {
                             spacing: 8px;
-                            LineEdit { accessible-label: "Service password"; placeholder-text: "Password"; enabled: root.credentials-available; input-type: root.reveal ? InputType.text : InputType.password; text <=> root.password; }
-                            Button { compact: true; quiet: true; text: "Copy password"; enabled: root.credentials-available; clicked => { root.copy-secret(true); } }
+                            LineEdit { accessible-label: @tr("Service password"); placeholder-text: @tr("Password"); enabled: root.credentials-available; input-type: root.reveal ? InputType.text : InputType.password; text <=> root.password; }
+                            Button { compact: true; quiet: true; text: @tr("Copy password"); enabled: root.credentials-available; clicked => { root.copy-secret(true); } }
                         }
-                        CheckBox { text: "Show account fields"; checked <=> root.reveal; enabled: root.credentials-available; }
-                        if root.form.has-credentials: CheckBox { text: "Remove saved account on save"; checked <=> root.clear-credentials; }
-                        Text { text: "Blank fields keep the saved account. Enter both fields to replace it. Clipboard history may retain copied secrets."; color: UiColors.muted; font-size: UiColors.body-size - 2px; wrap: word-wrap; }
+                        CheckBox { text: @tr("Show account fields"); checked <=> root.reveal; enabled: root.credentials-available; }
+                        if root.form.has-credentials: CheckBox { text: @tr("Remove saved account on save"); checked <=> root.clear-credentials; }
+                        Text { text: @tr("Blank fields keep the saved account. Enter both fields to replace it. Clipboard history may retain copied secrets."); color: UiColors.muted; font-size: UiColors.body-size - 2px; wrap: word-wrap; }
                     }
-                    if root.form.id != 0: Text { text: root.form.verified-at == "" ? "Not yet verified" : "Last verified " + root.form.verified-at; color: UiColors.muted; }
+                    if root.form.id != 0: Text { text: root.form.verified-at == "" ? @tr("Not yet verified") : @tr("Last verified ") + root.form.verified-at; color: UiColors.muted; }
 
-                    if root.form.kind == 0 && root.form.id != 0: CheckBox { text: "Edit service relationships"; checked <=> root.relations-open; }
+                    if root.form.kind == 0 && root.form.id != 0: CheckBox { text: @tr("Edit service relationships"); checked <=> root.relations-open; }
                     if root.form.kind == 0 && root.form.id != 0 && root.relations-open: VerticalLayout {
                         spacing: 8px;
-                        Label { text: "SERVICE RELATIONS · SOURCE → TARGET"; }
-                        Text { text: "The current service is the source. Reverse links appear on the target service too."; color: UiColors.muted; font-size: UiColors.body-size - 2px; wrap: word-wrap; }
-                        ComboBox { model: ["Depends on", "Replicates to", "Fails over to", "Balances to"]; current-index <=> root.relation-kind; }
+                        Label { text: @tr("SERVICE RELATIONS · SOURCE → TARGET"); }
+                        Text { text: @tr("The current service is the source. Reverse links appear on the target service too."); color: UiColors.muted; font-size: UiColors.body-size - 2px; wrap: word-wrap; }
+                        ComboBox { model: [@tr("Depends on"), @tr("Replicates to"), @tr("Fails over to"), @tr("Balances to")]; current-index <=> root.relation-kind; }
                         ComboBox { model: root.target-labels; current-index <=> root.target-index; }
-                        LineEdit { accessible-label: "Service relation notes"; placeholder-text: "Relation notes"; text <=> root.relation-notes; }
-                        Button { compact: true; quiet: true; text: "Add / update relation"; enabled: root.target-labels.length > 0; clicked => { root.add-relation(); } }
+                        LineEdit { accessible-label: @tr("Service relation notes"); placeholder-text: @tr("Relation notes"); text <=> root.relation-notes; }
+                        Button { compact: true; quiet: true; text: @tr("Add / update relation"); enabled: root.target-labels.length > 0; clicked => { root.add-relation(); } }
                         for relation in root.relations: VerticalLayout {
                             spacing: 3px;
                             Text { text: relation.name; color: UiColors.text; wrap: word-wrap; }
                             Text { text: relation.notes; color: UiColors.muted; wrap: word-wrap; }
-                            Button { compact: true; quiet: true; text: "Remove relation"; clicked => { root.remove-relation(relation.id); } }
+                            Button { compact: true; quiet: true; text: @tr("Remove relation"); clicked => { root.remove-relation(relation.id); } }
                         }
                     }
                     }
                     if root.status != "": Text { text: root.status; color: root.status-error ? UiColors.error : UiColors.success; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
                 }
             }
-            if !root.editing: Button { x: parent.width - 204px; y: parent.height - max(40px, UiColors.body-size + 24px) - 14px; width: 190px; height: max(40px, UiColors.body-size + 24px); text: "Edit record"; primary: true; clicked => { root.editing = true; } }
-            if root.editing && root.form.id != 0: Button { x: 14px; y: parent.height - max(40px, UiColors.body-size + 24px) - 14px; width: 92px; height: max(40px, UiColors.body-size + 24px); text: "Cancel"; clicked => { root.select-record(root.form.id); root.editing = false; } }
-            if root.editing: Button { x: parent.width - self.width - 14px; y: parent.height - max(40px, UiColors.body-size + 24px) - 14px; width: 190px; height: max(40px, UiColors.body-size + 24px); text: root.form.pending-confirmation ? "Confirm service" : "Save record"; primary: true; enabled: !root.show-hidden; clicked => { root.save(); } }
+            if !root.editing: Button { x: parent.width - 204px; y: parent.height - max(40px, UiColors.body-size + 24px) - 14px; width: 190px; height: max(40px, UiColors.body-size + 24px); text: @tr("Edit record"); primary: true; clicked => { root.editing = true; } }
+            if root.editing && root.form.id != 0: Button { x: 14px; y: parent.height - max(40px, UiColors.body-size + 24px) - 14px; width: 92px; height: max(40px, UiColors.body-size + 24px); text: @tr("Cancel"); clicked => { root.select-record(root.form.id); root.editing = false; } }
+            if root.editing: Button { x: parent.width - self.width - 14px; y: parent.height - max(40px, UiColors.body-size + 24px) - 14px; width: 190px; height: max(40px, UiColors.body-size + 24px); text: root.form.pending-confirmation ? @tr("Confirm service") : @tr("Save record"); primary: true; enabled: !root.show-hidden; clicked => { root.save(); } }
         }
     }
 }

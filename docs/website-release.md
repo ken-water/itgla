@@ -16,6 +16,10 @@ The official website is a dependency-free static site under `website/`. Product 
 
 ## Desktop update manifest and optional reports
 
+### English/German static-site release — 2026-12-18
+
+Published `de-20261218-2611df1830` from the verified working-tree website artifact with content SHA-256 `2611df18304b3324c2c747f414d9efd81c3f3f17325b1442bde2698333b5b0e4` and archive SHA-256 `9e965262197a03f2a479ac861e4b65a46610cbe21b21e6d9bf5db7f8bba6193d`. The production root is `/var/www/itgla-site/releases/de-20261218-2611df1830`; previous root `/var/www/itgla-site/releases/seo-9a05ae7` is retained for rollback. A verified static backup is `/var/backups/itgla/de-20261218-2611df1830`. The separate release marker is `website-release.json`; desktop `release.json` stays byte-identical at 0.6.6. All six immutable packages returned HTTP 200 with their existing sizes. Local regression passed 67 tests; the candidate browser smoke and live HTTPS/browser checks passed in English and German. No backend restart, Nginx configuration, analytics schema, database, DNS, auth session, desktop package or download changed. The detailed receipt and browser evidence are in ignored local artifacts under `output/website-de-release/`.
+
 On 2026-11-29 the missing public `release.json` was restored for the existing
 0.6.4 release only. All six installer sizes and SHA-256 values were verified
 against the actual production files and `sha256sums` before publication.

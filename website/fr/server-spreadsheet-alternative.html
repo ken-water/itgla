@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script src="/site-language.js"></script>
+<link rel="stylesheet" href="/site-language.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alternative à la feuille de calcul d'inventaire de serveur - ITGLA</title>
+  <meta name="description" content="Lorsqu&#x27;une feuille de calcul d&#x27;inventaire de serveur devient difficile à rechercher et à maintenir cohérente, envisagez une table locale avec des balises, des importations mappées et des champs personnalisés.">
+  <link rel="canonical" href="https://itgla.com/fr/server-spreadsheet-alternative.html">
+  <meta property="og:type" content="article"><meta property="og:title" content="Une alternative aux feuilles de calcul pour l&#x27;inventaire des serveurs"><meta property="og:description" content="Sachez quand une feuille de calcul suffit et quand un inventaire de serveur local ciblé peut vous aider."><meta property="og:url" content="https://itgla.com/fr/server-spreadsheet-alternative.html"><meta property="og:image" content="https://itgla.com/assets/itgla-social.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Une alternative aux feuilles de calcul pour l&#x27;inventaire des serveurs"><meta name="twitter:description" content="Comparez une feuille de calcul générale avec un inventaire de serveur local ciblé."><meta name="twitter:image" content="https://itgla.com/assets/itgla-social.png">
+  <link rel="icon" href="/assets/favicon.ico?v=20261001" sizes="any"><link rel="stylesheet" href="/styles.css?v=20261112-auth-nav-r2"><link rel="stylesheet" href="/marketing.css?v=20261112-auth-nav-r2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Une alternative aux feuilles de calcul pour l'inventaire des serveurs", "mainEntityOfPage": "https://itgla.com/fr/server-spreadsheet-alternative.html", "author": {"@id": "https://itgla.com/#organization", "@type": "Organization", "name": "ITGLA", "url": "https://itgla.com/fr/about.html"}, "dateModified": "2026-11-29", "publisher": {"@id": "https://itgla.com/#organization"}, "isPartOf": {"@id": "https://itgla.com/#website"}}</script>
+
+
+
+
+
+
+<link rel="alternate" hreflang="en" href="https://itgla.com/server-spreadsheet-alternative.html">
+<link rel="alternate" hreflang="de" href="https://itgla.com/de/server-spreadsheet-alternative.html">
+<link rel="alternate" hreflang="fr" href="https://itgla.com/fr/server-spreadsheet-alternative.html">
+<link rel="alternate" hreflang="x-default" href="https://itgla.com/server-spreadsheet-alternative.html">
+</head>
+<body class="marketing-site">
+<a class="skip-link" href="#main">Passer au contenu principal</a>
+<header class="site-header"><a class="brand" href="/fr/" aria-label="Accueil ITGLA"><img src="/assets/itgla-node-map.svg" width="34" height="34" alt=""><span>ITGLA</span></a><nav class="site-nav" aria-label="Navigation principale"><a href="/fr/">Produit</a><a href="/fr/server-inventory.html">Inventaire</a><a href="/fr/downloads.html">Téléchargements</a><a class="nav-signin" href="/fr/signin.html" title="Compte de site Web facultatif ; non requis pour l&#x27;application de bureau" aria-label="Compte de site Web (facultatif)">Compte</a></nav></header>
+<main id="main" tabindex="-1" class="document-main legal-document">
+  <header class="page-heading"><p class="eyebrow">Guide de flux de travail</p><h1>Une alternative à une feuille de calcul pour l'inventaire des serveurs</h1><p>Une feuille de calcul est souvent le bon point de départ. Un inventaire ciblé peut être utile lorsque les mêmes informations sur le serveur deviennent difficiles à trouver, à standardiser ou à copier de manière fiable.</p></header><p class="guide-review">Documentation examinée par rapport à ITGLA 0.6.6 sur <time datetime="2026-11-29">2026-11-29</time>. <a href="/fr/about.html#documentation">Portée de la révision et corrections</a>.</p>
+  <section><h2>Quand une feuille de calcul est toujours adaptée</h2><p>Continuez à utiliser une feuille de calcul si vous avez besoin d'édition simultanée, de formules, de tableaux croisés dynamiques, d'une large collaboration ou d'un flux de travail personnalisé que votre équipe gère déjà bien. ITGLA n'est pas une feuille de calcul cloud collaborative et ne doit pas remplacer un flux de travail qui fonctionne pour vous.</p></section>
+  <section><h2>Quand un inventaire ciblé peut aider</h2><p>Envisagez un inventaire de serveur dédié lorsque vous recherchez à plusieurs reprises des adresses IP et des ports, devez filtrer les mêmes enregistrements par balises, souhaitez un tableau compact avec des colonnes prévisibles ou copiez des valeurs individuelles pendant un travail de routine.</p></section>
+  <section><h2>Déplacer les données sans reconstruire la feuille</h2><p>ITGLA peut lire les fichiers Excel, OpenDocument, CSV et TSV. Lors de l'importation, mappez l'adresse du serveur à l'adresse IP ; Les ports sont facultatifs pour les anciennes feuilles de calcul. Examinez les ports réels dans les enregistrements de service liés. Utilisez des balises pour les catégories flexibles, mappez-les aux champs suggérés tels que Projet ou Fournisseur de cloud, créez des champs personnalisés ou ignorez les colonnes non pertinentes.</p></section>
+  <section><h2>Connaître les compromis</h2><p>ITGLA est un outil de bureau local. Sa version actuelle ne fournit pas d'édition partagée, de synchronisation dans le cloud, d'exécution de commandes à distance arbitraires, de déploiement, de surveillance continue ou de coffre-fort de secrets. Vous pouvez exécuter un collecteur d'écouteur Windows/Linux en lecture seule distinct sur un hôte autorisé et examiner sa sortie avant l'importation. L'espace de travail est stocké localement, vous êtes donc responsable des sauvegardes et du choix d'un emplacement sûr pour la base de données.</p><p>Lire le <a href="/fr/server-inventory.html">guide d'inventaire des serveurs</a>, voir <a href="/fr/custom-server-fields.html">en quoi les balises et les champs personnalisés diffèrent</a>, ou <a href="/fr/downloads.html">télécharger ITGLA</a>.</p></section>
+<section><h2>Choisissez votre prochaine tâche</h2><p><a href="/fr/guides.html">Parcourir tous les guides</a> · <a href="/fr/discover-assets.html">Découvrir à partir d'une URL</a> · <a href="/fr/handover-guide.html">Préparer un transfert</a> · <a href="/fr/about.html">Mainteneur et corrections</a>.</p></section></main>
+<footer class="site-footer compact-footer"><a class="brand footer-brand" href="/fr/"><img src="/assets/itgla-node-map.svg" width="30" height="30" alt=""><span>ITGLA</span></a><p class="footer-slogan">Votre informatique, en un coup d’œil.</p><nav aria-label="Navigation en pied de page"><a href="/fr/server-inventory.html">Inventaire du serveur</a><a href="/fr/import-server-inventory.html">Guide d'importation</a><a href="/fr/downloads.html">Téléchargements</a><a href="/fr/privacy.html">Confidentialité</a><a href="/fr/legal.html">Conditions</a><a href="/fr/refund.html">Remboursements</a><a href="/fr/cookies.html">Cookies</a></nav></footer>
+<script src="/site-auth.js?v=20261217-de-r1" defer></script></body>
+</html>

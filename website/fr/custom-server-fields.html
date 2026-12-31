@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script src="/site-language.js"></script>
+<link rel="stylesheet" href="/site-language.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Champs personnalisés pour un inventaire de serveur - ITGLA</title>
+  <meta name="description" content="Choisissez des balises pour les étiquettes flexibles et les champs de serveur personnalisés pour des détails cohérents tels que le fournisseur de cloud, le système d&#x27;exploitation, le projet, la région et le propriétaire.">
+  <link rel="canonical" href="https://itgla.com/fr/custom-server-fields.html">
+  <meta property="og:type" content="article"><meta property="og:title" content="Balises ou champs personnalisés pour l&#x27;inventaire du serveur ?"><meta property="og:description" content="Un guide pratique pour organiser les détails du serveur avec des balises flexibles et des champs personnalisés structurés."><meta property="og:url" content="https://itgla.com/fr/custom-server-fields.html"><meta property="og:image" content="https://itgla.com/assets/itgla-social.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Balises ou champs personnalisés pour l&#x27;inventaire du serveur ?"><meta name="twitter:description" content="Utilisez ensemble des balises flexibles et des champs personnalisés structurés."><meta name="twitter:image" content="https://itgla.com/assets/itgla-social.png">
+  <link rel="icon" href="/assets/favicon.ico?v=20261001" sizes="any"><link rel="stylesheet" href="/styles.css?v=20261112-auth-nav-r2"><link rel="stylesheet" href="/marketing.css?v=20261112-auth-nav-r2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Balises ou champs personnalisés pour l'inventaire du serveur ?", "mainEntityOfPage": "https://itgla.com/fr/custom-server-fields.html", "author": {"@id": "https://itgla.com/#organization", "@type": "Organization", "name": "ITGLA", "url": "https://itgla.com/fr/about.html"}, "publisher": {"@id": "https://itgla.com/#organization"}, "dateModified": "2026-11-29", "isPartOf": {"@id": "https://itgla.com/#website"}}</script>
+
+
+
+
+
+
+<link rel="alternate" hreflang="en" href="https://itgla.com/custom-server-fields.html">
+<link rel="alternate" hreflang="de" href="https://itgla.com/de/custom-server-fields.html">
+<link rel="alternate" hreflang="fr" href="https://itgla.com/fr/custom-server-fields.html">
+<link rel="alternate" hreflang="x-default" href="https://itgla.com/custom-server-fields.html">
+</head>
+<body class="marketing-site">
+<a class="skip-link" href="#main">Passer au contenu principal</a>
+<header class="site-header"><a class="brand" href="/fr/" aria-label="Accueil ITGLA"><img src="/assets/itgla-node-map.svg" width="34" height="34" alt=""><span>ITGLA</span></a><nav class="site-nav" aria-label="Navigation principale"><a href="/fr/">Produit</a><a href="/fr/server-inventory.html">Inventaire</a><a href="/fr/downloads.html">Téléchargements</a><a class="nav-signin" href="/fr/signin.html" title="Compte de site Web facultatif ; non requis pour l&#x27;application de bureau" aria-label="Compte de site Web (facultatif)">Compte</a></nav></header>
+<main id="main" tabindex="-1" class="document-main legal-document">
+  <header class="page-heading"><p class="eyebrow">Conception sur le terrain</p><h1>Balises ou champs personnalisés pour l'inventaire du serveur ?</h1><p>Utilisez les deux. Les balises sont des étiquettes flexibles ; les champs sont destinés aux informations ayant une signification cohérente que vous souhaitez comparer ou rechercher séparément.</p></header><p class="guide-review">Documentation examinée par rapport à ITGLA 0.6.6 sur <time datetime="2026-11-29">2026-11-29</time>. <a href="/fr/about.html#documentation">Portée de la révision et corrections</a>.</p>
+  <section><h2>Utiliser des balises lorsque les catégories sont flexibles</h2><p>Les balises sont utiles pour les étiquettes transversales : <code>production</code>, <code>customer-a</code>, <code>nginx</code>, ou <code>needs-review</code>. Un serveur peut porter plusieurs balises et vous pouvez en ajouter une nouvelle sans modifier la structure de votre inventaire.</p></section>
+  <section><h2>Utiliser un champ lorsque la signification est stable</h2><p>Choisissez un champ dédié lorsqu'une valeur répond à la même question pour plusieurs enregistrements. Les exemples incluent le fournisseur de cloud, la région, le système d'exploitation, le projet, l'environnement, le propriétaire, le service et le domaine. Des champs cohérents facilitent la détection des valeurs manquantes et la comparaison des enregistrements.</p></section>
+  <section><h2>Gardez le modèle petit au début</h2><p>Commencez par un nom de serveur, une adresse IP et un objectif, puis ajoutez des balises pour un regroupement flexible. Placez chaque port réel dans un enregistrement de service lié, plutôt que de combiner les ports dans un champ de serveur personnalisé. Ajoutez un champ uniquement lorsque vous recherchez, triez ou comparez ce type d'informations à plusieurs reprises. Évitez de dupliquer la même valeur dans les balises et dans un champ, sauf si les deux étiquettes répondent à des objectifs différents.</p></section>
+  <section><h2>Les champs ne sont pas un lieu pour les secrets</h2><p>Ne stockez pas de mots de passe, de clés privées, de jetons d'accès, de codes de récupération ou d'autres informations d'identification dans des balises, des notes ou des champs personnalisés. Utilisez un gestionnaire de secrets dédié et créez un lien vers l'enregistrement approuvé uniquement lorsque cela est approprié.</p><p>ITGLA prend en charge les balises et les colonnes personnalisées dans son <a href="/fr/downloads.html">inventaire local des postes de travail</a>. Vous pouvez également <a href="/fr/import-server-inventory.html">mapper les champs lors de l'import d'une feuille de calcul</a>.</p></section>
+<section><h2>Choisissez votre prochaine tâche</h2><p><a href="/fr/guides.html">Parcourir tous les guides</a> · <a href="/fr/discover-assets.html">Découvrir à partir d'une URL</a> · <a href="/fr/handover-guide.html">Préparer un transfert</a> · <a href="/fr/about.html">Mainteneur et corrections</a>.</p></section></main>
+<footer class="site-footer compact-footer"><a class="brand footer-brand" href="/fr/"><img src="/assets/itgla-node-map.svg" width="30" height="30" alt=""><span>ITGLA</span></a><p class="footer-slogan">Votre informatique, en un coup d’œil.</p><nav aria-label="Navigation en pied de page"><a href="/fr/server-inventory.html">Inventaire du serveur</a><a href="/fr/import-server-inventory.html">Guide d'importation</a><a href="/fr/downloads.html">Téléchargements</a><a href="/fr/privacy.html">Confidentialité</a><a href="/fr/legal.html">Conditions</a><a href="/fr/refund.html">Remboursements</a><a href="/fr/cookies.html">Cookies</a></nav></footer>
+<script src="/site-auth.js?v=20261217-de-r1" defer></script></body>
+</html>

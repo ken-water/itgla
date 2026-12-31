@@ -3,7 +3,8 @@
   "private": true,
   "version": "0.6.6",
   "scripts": {
-    "test": "npm run test:language && npm run test:footer && npm run test:plans && npm run test:seo && playwright test",
+    "test": "npm run test:language && npm run test:localization && npm run test:footer && npm run test:plans && npm run test:seo && playwright test",
+    "test:localization": "python ../scripts/test_localization.py",
     "test:language": "node ../scripts/check-english-ui.mjs",
     "test:footer": "node ../scripts/check-footer-consistency.mjs",
     "test:plans": "node ../scripts/check-plan-config.mjs",

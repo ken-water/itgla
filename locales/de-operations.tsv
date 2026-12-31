@@ -1,0 +1,5 @@
+# Native operations entry and diagnostics
+Open SSH terminal	SSH-Terminal öffnen
+Operations require a saved local workspace.	Für den Betrieb ist ein gespeicherter lokaler Arbeitsbereich erforderlich.
+Operations could not start. Install Python 3.10+ and OpenSSH.	Die Betriebskonsole konnte nicht starten. Installieren Sie Python 3.10+ und OpenSSH.
+Opening operations console. Python 3.10+ and OpenSSH are required.	Betriebskonsole wird geöffnet. Python 3.10+ und OpenSSH sind erforderlich.

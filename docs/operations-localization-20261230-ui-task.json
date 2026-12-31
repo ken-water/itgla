@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "id": "operations-localization-ui-20261230",
+  "task_class": "application_page",
+  "objective": "Deliver a local operations console and English/German/French website/native presentation with isolated acceptance",
+  "scope": {"include": ["src/**", "ui/**", "website/**", "operations/**", "locales/**", "scripts/**", "docs/**", "build.rs", "Cargo.toml", "Cargo.lock", "README.md"], "exclude": ["production", ".github/**"]},
+  "current_stage": "VERIFY",
+  "stop_stage": "VERIFY",
+  "target_environment": "local",
+  "risk_flags": ["authentication", "authorization", "user_input", "dependency_change"],
+  "requested_actions": ["local_edit", "local_test", "local_build", "local_evidence"],
+  "authority": {"allowed_actions": ["local_edit", "local_test", "local_build", "local_evidence"]},
+  "metadata": {"plan": "docs/operations-localization-20261230.md", "authorization": "Explicit implementation/acceptance request; owner chose self-hosted Free/Pro/Team with commercial configuration pending. No external publication or payment.", "visual_direction": "Reuse the desktop green/neutral operational palette; semantic surface/text/action tokens, native forms, visible focus, compact responsive fields and explicit failure/approval states.", "scope_boundary": "Loopback local workspace tokens; not remote SaaS/MSP authentication. Preserve all pre-existing working changes."}
+}

@@ -1,0 +1,7 @@
+v0.6.7 · December 31, 2026	v0.6.7 · 31 décembre 2026
+Operate servers and containers in English, German or French	Gérez serveurs et conteneurs en anglais, allemand ou français
+Use browser-language selection and a persistent manual language choice.	Détectez la langue du navigateur et mémorisez le choix manuel.
+Add a local console for SSH profiles, Docker/Podman containers, logs, business links, reusable commands, scheduled workflows, approvals, audit history and failure notifications.	Ajoutez une console locale pour profils SSH, conteneurs Docker/Podman, journaux, liens métier, commandes, workflows planifiés, approbations, audit et notifications d’échec.
+Keep operations data separate from inventory schema 25.	Gardez les données d’opérations séparées du schéma d’inventaire 25.
+Update audited dependencies and improve account, analytics and website behavior.	Mettez à jour les dépendances auditées et améliorez le compte, l’analytique et le site.
+The operations console requires Python 3.10+ and OpenSSH. Back up your workspace before upgrading.	La console nécessite Python 3.10+ et OpenSSH. Sauvegardez votre espace de travail avant la mise à niveau.

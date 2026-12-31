@@ -1,7 +1,8 @@
+const adminBase = `http://127.0.0.1:${process.env.ITGLA_ADMIN_FIXTURE_PORT || "4174"}`;
 ﻿const {test,expect}=require('@playwright/test');
 
 test('chart hover responds immediately across the plot, keyboard and touch work', async({page})=>{
- await page.goto('http://127.0.0.1:4174/admin');
+ await page.goto(`${adminBase}/admin`);
  await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  const svg=page.locator('#overview-trend > svg');await expect(svg).toBeVisible();
  const bounds=await svg.boundingBox();
@@ -21,7 +22,7 @@ test('chart hover responds immediately across the plot, keyboard and touch work'
 });
 
 test('all admin dates use full ISO date and 24 hour local time including midnight and feedback',async({page})=>{
- await page.goto('http://127.0.0.1:4174/admin');
+ await page.goto(`${adminBase}/admin`);
  await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await expect(page.locator('#freshness')).toHaveText(/^Latest event: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} · Statistics updated: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
  await expect(page.locator('#overview-events tbody tr').first().locator('td').first()).toHaveText(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
@@ -33,7 +34,7 @@ test('all admin dates use full ISO date and 24 hour local time including midnigh
 
 test('visible dashboard checks cached statistics automatically every minute', async ({page})=>{
  await page.clock.install();
- await page.goto('http://127.0.0.1:4174/admin');
+ await page.goto(`${adminBase}/admin`);
  await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await expect(page.locator('#freshness')).toContainText('Statistics updated:');
  let overviewRequests=0;page.on('request',request=>{if(request.url().includes('/admin/api/overview?'))overviewRequests++;});
@@ -48,7 +49,7 @@ test('visible dashboard checks cached statistics automatically every minute', as
 
 test('Refresh button rebuilds the shared statistics snapshot immediately',async({page})=>{
  const calls=[];await page.route('**/admin/api/refresh',async route=>{calls.push(route.request().method());await route.fulfill({json:{status:'ok',computed_at:'2026-11-05T00:01:00Z'}});});
- await page.goto('http://127.0.0.1:4174/admin');await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.goto(`${adminBase}/admin`);await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  const refresh=page.waitForRequest('**/admin/api/refresh');const overview=page.waitForRequest('**/admin/api/overview?*');
  await page.getByRole('button',{name:'Refresh',exact:true}).click();await refresh;await overview;
  await expect(page.getByRole('button',{name:'Refresh',exact:true})).toBeEnabled();expect(calls).toEqual(['POST']);
@@ -58,7 +59,7 @@ test('Refresh button rebuilds the shared statistics snapshot immediately',async(
 test('stalled download details cannot hide funnel or charts; transient reads retry once',async({page})=>{
  await page.clock.install();let attempts=0;
  await page.route('**/admin/api/download-events-page?*',()=>{attempts++;});
- await page.goto('http://127.0.0.1:4174/admin');
+ await page.goto(`${adminBase}/admin`);
  await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  const pending=page.waitForRequest('**/admin/api/download-events-page?*');await page.getByRole('tab',{name:'Downloads',exact:true}).click();await pending;
  await expect(page.locator('#downloads-funnel')).toContainText('211');
@@ -73,7 +74,7 @@ test('stalled download details cannot hide funnel or charts; transient reads ret
 test('one transient report failure recovers automatically',async({page})=>{
  let attempts=0;
  await page.route('**/admin/api/download-summary?*',route=>++attempts===1?route.fulfill({status:503,contentType:'application/json',body:'{}'}):route.continue());
- await page.goto('http://127.0.0.1:4174/admin');
+ await page.goto(`${adminBase}/admin`);
  await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await page.getByRole('tab',{name:'Downloads',exact:true}).click();await expect(page.locator('#downloads-funnel')).toContainText('211');expect(attempts).toBe(2);
  await expect(page.locator('#dashboard-error')).toBeHidden();
@@ -88,7 +89,7 @@ test('download pagination retains rows on failed batches and retries without dup
   if(++secondAttempts===1)return route.abort();
   return route.fulfill({json:{events:rows(26),next_cursor:null}});
  });
- await page.goto('http://127.0.0.1:4174/admin');
+ await page.goto(`${adminBase}/admin`);
  await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await page.getByRole('tab',{name:'Downloads',exact:true}).click();await expect(page.locator('#downloads-events tbody tr')).toHaveCount(25);
  await page.getByRole('button',{name:'Load more',exact:true}).click();
@@ -103,7 +104,7 @@ test('download pagination retains rows on failed batches and retries without dup
 
 test('Downloads separates request counts from unique visitors and plots both units',async({page})=>{
  await page.route('**/admin/api/download-summary?*',route=>route.fulfill({json:{page_visitors:211,successful_visitors:30,no_download_visitors:181,failures:3,failed_visitors:2}}));
- await page.goto('http://127.0.0.1:4174/admin');await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.goto(`${adminBase}/admin`);await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await page.getByRole('tab',{name:'Downloads',exact:true}).click();
  const counts=page.locator('#download-request-metrics');await expect(counts).toContainText('Successful download requests');await expect(counts.locator('strong').nth(1)).toHaveText('87');await expect(counts.locator('strong').nth(3)).toHaveText('90');
  await expect(page.locator('#downloads-funnel')).toContainText('30 of 211');
@@ -117,7 +118,7 @@ test('Downloads separates request counts from unique visitors and plots both uni
 test('Downloads distinguishes scans, HEAD, checksums and partial transfers from package failures',async({page})=>{
  await page.route('**/admin/api/overview?*',route=>route.fulfill({json:{days:30,page_views:100,unique_visitors:20,downloads:10,download_page_views:30,download_failures:1,partial_requests:2,cancelled_requests:3,other_package_requests:4,checksum_requests:5,checksum_failures:6,download_metadata:7,download_probes:87,errors:0}}));
  await page.route('**/admin/api/download-events-page?*',route=>route.fulfill({json:{events:[{id:'1',event_name:'download_probe',path:'/downloads/.env',method:'GET',status_code:404,bytes_sent:100,occurred_at:'2026-11-24T00:00:00Z'}],next_cursor:null}}));
- await page.goto('http://127.0.0.1:4174/admin');await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.goto(`${adminBase}/admin`);await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await page.getByRole('tab',{name:'Downloads',exact:true}).click();
  const cards=page.locator('#download-request-metrics strong');
  await expect(cards).toHaveText(['30','10','1','20','2','3','5','6','7','87','4']);
@@ -128,7 +129,7 @@ test('Downloads distinguishes scans, HEAD, checksums and partial transfers from 
 
 test('upgrade reports distinguish observed new-version startup from verified downloads',async({page})=>{
  await page.route('**/admin/api/client-updates?*',route=>route.fulfill({json:{days:30,summary:[{event_name:'download_verified',events:9,installations:4},{event_name:'upgraded',events:3,installations:2}],versions:[{from_version:'0.6.4',target_version:'0.6.5',platform:'windows',arch:'x86_64',installations:2}],daily:[{day:'2026-11-25',event_name:'upgraded',events:3}]}}));
- await page.goto('http://127.0.0.1:4174/admin');await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.goto(`${adminBase}/admin`);await page.getByLabel('Username').fill('admin');await page.getByLabel('Password').fill('test-password');await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await page.getByRole('tab',{name:'Downloads',exact:true}).click();
  await expect(page.locator('#client-update-metrics .metric').nth(3)).toContainText('4');
  await expect(page.locator('#client-update-metrics .metric').nth(5)).toContainText('2');

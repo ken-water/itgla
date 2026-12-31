@@ -1,0 +1,14 @@
+{
+  "version": "2.0",
+  "id": "operations-localization-20261230",
+  "objective": "Implement local operations workflows and English/German/French website and desktop localization with isolated acceptance",
+  "level": "L4",
+  "profile": "worker",
+  "scope": {"include": ["src/**", "ui/**", "scripts/**", "locales/**", "website/**", "operations/**", "docs/**", "build.rs", "README.md", "Cargo.toml", "Cargo.lock", "deny.toml"], "exclude": [".github/**", "migrations/**"]},
+  "target": "local",
+  "risk_flags": ["persistent_data", "security_sensitive", "contract", "dependency_change", "public_api"],
+  "requested_actions": ["local_read", "local_edit", "local_test", "local_build", "local_evidence", "add_dependency"],
+  "authority": {"allowed_actions": ["local_read", "local_edit", "local_test", "local_build", "local_evidence", "add_dependency"]},
+  "planning": {"plan_ref": "docs/operations-localization-20261230.md", "approved": true},
+  "metadata": {"authorization": "User explicitly requested implementation of outstanding capabilities, German and French support, and acceptance tests. Local work only; no production/payment authority claimed."}
+}

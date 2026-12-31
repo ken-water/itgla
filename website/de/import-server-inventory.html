@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="/site-language.js"></script>
+<link rel="stylesheet" href="/site-language.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serverinventar aus Excel oder CSV importieren - ITGLA</title>
+  <meta name="description" content="Erfahren Sie, wie Sie eine Servertabelle importieren, IP- und optionale bisherige Portspalten zuordnen, Tags verwenden und vorgeschlagene oder eigene Felder ergänzen.">
+  <link rel="canonical" href="https://itgla.com/de/import-server-inventory.html">
+  <meta property="og:type" content="article"><meta property="og:title" content="Serverinventar aus Excel oder CSV importieren"><meta property="og:description" content="Server-IPs, Tags und eigene Felder zuordnen; optionale bisherige Ports als Dienste prüfen."><meta property="og:url" content="https://itgla.com/de/import-server-inventory.html">
+  <link rel="icon" href="/assets/favicon.ico?v=20261001" sizes="any"><link rel="stylesheet" href="/styles.css?v=20261112-auth-nav-r2"><link rel="stylesheet" href="/marketing.css?v=20261112-auth-nav-r2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Import a server inventory from Excel or CSV into ITGLA", "description": "Load a spreadsheet, map source columns, review required fields, and import the records locally.", "step": [{"@type": "HowToStep", "name": "Choose a spreadsheet", "text": "Select an Excel, OpenDocument, CSV, or TSV file with a header row."}, {"@type": "HowToStep", "name": "Map columns", "text": "Map one source column to IP Address. Ports and Tags are optional; map other columns to suggested or custom fields."}, {"@type": "HowToStep", "name": "Import and review", "text": "Confirm the mappings and import the rows into the local server inventory."}], "dateModified": "2026-11-29", "publisher": {"@id": "https://itgla.com/#organization"}, "isPartOf": {"@id": "https://itgla.com/#website"}}</script>
+
+
+
+
+
+
+<link rel="alternate" hreflang="en" href="https://itgla.com/import-server-inventory.html">
+<link rel="alternate" hreflang="de" href="https://itgla.com/de/import-server-inventory.html">
+<link rel="alternate" hreflang="fr" href="https://itgla.com/fr/import-server-inventory.html">
+<link rel="alternate" hreflang="x-default" href="https://itgla.com/import-server-inventory.html">
+</head>
+<body class="marketing-site">
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<header class="site-header"><a class="brand" href="/de/" aria-label="ITGLA-Startseite"><img src="/assets/itgla-node-map.svg" width="34" height="34" alt=""><span>ITGLA</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="/de/">Produkt</a><a href="/de/server-inventory.html">Inventar</a><a href="/de/downloads.html">Downloads</a><a class="nav-signin" href="/de/signin.html" title="Optionales Website-Konto; für die Desktop-App nicht erforderlich" aria-label="Website-Konto (optional)">Konto</a></nav></header>
+<main id="main" tabindex="-1" class="document-main legal-document">
+  <header class="page-heading"><p class="eyebrow">Importanleitung</p><h1>Serverinventar aus Excel oder CSV importieren</h1><p>Behalten Sie Ihre vorhandene Tabelle. In ITGLA legen Sie selbst fest, welchem Serverfeld jede Quellspalte zugeordnet wird.</p></header><p class="guide-review">Dokumentation anhand von ITGLA 0.6.6 geprüft am <time datetime="2026-11-29">2026-11-29</time>. <a href="/de/about.html#documentation">Prüfumfang und Korrekturen</a>.</p>
+  <section><h2>Mit einem kleinen Beispiel beginnen</h2><p><a href="/assets/server-inventory-example.csv" download>Fiktives CSV-Beispiel herunterladen</a> um den Import ohne echte Infrastrukturinformationen zu testen.</p><ol><li>Öffnen Sie die Desktop-App und wählen Sie „Tabelle importieren“.</li><li>Wählen Sie Ihre Datei und ordnen Sie eine IP-Adressspalte zu. Ports sind bei älteren Tabellen optional. Ordnen Sie weitere Spalten zu oder überspringen Sie diese.</li><li>Prüfen Sie die Duplikatregel und bestätigen Sie den Import. Kontrollieren Sie die resultierenden Zeilen vor einem größeren Import.</li></ol><p>Dieser Ablauf importiert Servereinträge. Prüfen Sie danach verknüpfte Dienste. Ohne Portangaben schlägt ITGLA einen SSH-Dienst auf Port 22 zur Bestätigung vor; dies beweist keinen laufenden SSH-Dienst. Ergänzen oder korrigieren Sie tatsächliche Dienstports, Versionen und Hosts selbst. Domains und weitere Beziehungen müssen separat geprüft werden.</p></section>
+  <section><h2>Unterstützte Dateien und erforderliche Spalten</h2><p>ITGLA akzeptiert Excel-, OpenDocument-, CSV- und TSV-Dateien mit Kopfzeile. Ordnen Sie für einen einfachen Import eine Spalte folgendem Feld zu: <strong>IP-Adresse</strong>. <strong>Ports</strong> ist optional und unterstützt ältere Tabellen. Pflegen Sie laufende Portangaben unter Dienste, verknüpft mit dem Host. Tags sind optional; ohne eigene Tags erhalten importierte Einträge ein <code>imported</code> Tag.</p><p>Die CSV-Vorlage der App ist optional. Vorhandene Tabellen müssen nicht die genauen ITGLA-Spaltennamen verwenden.</p></section>
+  <section><h2>Spalten Tags oder strukturierten Feldern zuordnen</h2><p>Verwenden Sie Tags für flexible Kennzeichnungen wie <code>prod</code>, <code>database</code>oder <code>customer-a</code>. Verwenden Sie strukturierte Felder für vergleichbare Angaben wie Cloud-Anbieter, Region, Betriebssystem, Projekt, Umgebung, Verantwortlicher, Dienst oder Domain. Sie können Spalten vorhandenen eigenen Feldern zuordnen, neue Felder anlegen oder Spalten überspringen.</p></section>
+  <section><h2>Zuverlässige Tabelle vorbereiten</h2><ul><li>Verwenden Sie eine Kopfzeile und eine Zeile je Server.</li><li>Verwenden Sie eine Zeile pro Server. Ergänzen Sie tatsächliche Ports als verknüpfte Dienste. Prüfen Sie nach dem Import einer bisherigen Portspalte die daraus entstandenen Dienste.</li><li>Trennen Sie mehrere Tags durch Kommas.</li><li>Verwenden Sie einheitliche Werte für Felder wie Umgebung und Cloud-Anbieter.</li><li>Keine Passwörter, privaten Schlüssel, Zugriffstoken oder andere Geheimnisse angeben.</li></ul></section>
+  <section><h2>Import bleibt auf Ihrem Gerät</h2><p>Die Desktop-App liest die ausgewählte Datei lokal und speichert Einträge in ihrer SQLite-Datenbank. Das aktuelle Produkt lädt weder Ihre Tabelle noch Servereinträge zu ITGLA hoch.</p><p><a href="/de/downloads.html">ITGLA herunterladen</a> · <a href="/de/server-inventory.html">Leitfaden zum Serverinventar</a> · <a href="/de/privacy.html">Datenschutzerklärung</a></p></section>
+<section><h2>Nächste Aufgabe wählen</h2><p><a href="/de/guides.html">Alle Anleitungen durchsuchen</a> · <a href="/de/discover-assets.html">Aus einer URL ermitteln</a> · <a href="/de/handover-guide.html">Übergabe vorbereiten</a> · <a href="/de/about.html">Projektbetreuung und Korrekturen</a>.</p></section></main>
+<footer class="site-footer compact-footer"><a class="brand footer-brand" href="/de/"><img src="/assets/itgla-node-map.svg" width="30" height="30" alt=""><span>ITGLA</span></a><p class="footer-slogan">IT auf einen Blick.</p><nav aria-label="Fußzeilennavigation"><a href="/de/server-inventory.html">Serverinventar</a><a href="/de/import-server-inventory.html">Importanleitung</a><a href="/de/downloads.html">Downloads</a><a href="/de/privacy.html">Datenschutz</a><a href="/de/legal.html">Nutzungsbedingungen</a><a href="/de/refund.html">Erstattungen</a><a href="/de/cookies.html">Cookies</a></nav></footer>
+<script src="/site-auth.js?v=20261217-de-r1" defer></script></body>
+</html>

@@ -2,7 +2,7 @@
 
 ITGLA is a local-first desktop inventory for keeping server details easy to find and copy.
 
-Current version: `0.6.6`
+Current version: `0.6.7`
 
 ## Run
 
@@ -49,8 +49,14 @@ The script writes the versioned archive and SHA-256 checksum to `dist/`. See [do
 
 The current desktop is free and has no asset-count limit. Paid options may be considered in the future; no paid plan is available today.
 
-All server data remains local. Cloud sync, authentication, billing, monitoring integrations, and destructive infrastructure actions are not enabled.
+In the 0.6.7 desktop, server data remains local. Hosted cloud sync, team authentication and billing are not enabled. The optional operations console has a separate authorization and execution scope.
 
 Rust architecture, dependency decisions, verification gates, and rollback behavior are documented in [docs/engineering.md](docs/engineering.md).
 
 The product and revenue path toward the first ten paid users is documented in [docs/roadmap-to-10-paid-users-2027-06.md](docs/roadmap-to-10-paid-users-2027-06.md).
+
+## Operations and localization
+
+Version 0.6.7 adds English/German/French presentation and an optional local operations console with OpenSSH profiles, Docker/Podman access, persistent command workflows, approval, schedules, history and configurable failure webhooks. Console access includes revocable local workspace roles. The companion requires Python 3.10+ and OpenSSH; it runs separately so closing the desktop does not stop its jobs. The operator computer must stay running.
+
+The 0.6.7 installers include these changes. Gumroad license verification is configurable but disabled by default; prices, paid entitlements and subscription reconciliation remain pending. No hosted team service, MSP tenancy, cloud sync or Plesk/cPanel provisioning is claimed. Read the [operations guide](operations/README.md) and [acceptance record](docs/operations-localization-20261230.md) before enabling scheduled operations.
