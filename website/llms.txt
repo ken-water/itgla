@@ -4,7 +4,7 @@
 
 ## Product facts
 
-- Current release: 0.6.6. Official website: https://itgla.com/ . Release manifest: https://itgla.com/release.json .
+- Current release: 0.6.7. Official website: https://itgla.com/ . Release manifest: https://itgla.com/release.json .
 - The current desktop is free with no asset-count limit and no required account. Paid options may be considered in the future; no paid plan, price or checkout is available today.
 - The workspace is a local SQLite database. Website sign-in is optional and separate; it does not enable desktop cloud sync or shared editing.
 - Servers record machines and IP addresses. Each service records its actual port and links to its host. Domains can record parent domains, registrar/expiry/CDN information and hosting/origin server relationships. DNS and CDN addresses are observations, not proof of an origin server.
@@ -95,3 +95,5 @@ Reviewed against 0.6.6 on 2026-11-29. Future proposals are not shipping capabili
 - https://itgla.com/fr/handover-guide.html
 - https://itgla.com/fr/about.html
 - https://itgla.com/fr/security.html
+
+Windows and Linux downloads are version 0.6.7; macOS downloads remain version 0.6.6. Packages are built locally and published on itgla.com.

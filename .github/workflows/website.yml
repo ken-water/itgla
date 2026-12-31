@@ -35,13 +35,55 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v5
 
-      - name: Fetch immutable desktop release assets
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Fetch verified desktop packages from the official website
         run: |
-          release_tag="v$(node -p 'require("./package.json").version')"
-          gh release download "$release_tag" --repo "$GITHUB_REPOSITORY" --dir "downloads/$release_tag" --clobber
-          (cd "downloads/$release_tag" && sha256sum -c sha256sums)
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import urllib.parse
+          import urllib.request
+          manifest = json.loads(pathlib.Path('release.json').read_text())
+          packages = manifest['packages']
+          for package in packages:
+              url = package['url']
+              parsed = urllib.parse.urlparse(url)
+              if parsed.scheme != 'https' or parsed.netloc != 'itgla.com' or not parsed.path.startswith('/downloads/'):
+                  raise SystemExit('Untrusted official package URL')
+              destination = pathlib.Path(parsed.path.lstrip('/'))
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              with urllib.request.urlopen(url, timeout=120) as response:
+                  data = response.read()
+              if len(data) != package['size'] or hashlib.sha256(data).hexdigest() != package['sha256']:
+                  raise SystemExit('Official package failed size/SHA-256 verification: ' + destination.name)
+              destination.write_bytes(data)
+          # The portable ZIP is a website download, outside the desktop-update manifest.
+          version = manifest['version']
+          directory = pathlib.Path('downloads') / ('v' + version)
+          url = 'https://itgla.com/downloads/v' + version + '/sha256sums'
+          with urllib.request.urlopen(url, timeout=60) as response:
+              checksums = response.read()
+          (directory / 'sha256sums').write_bytes(checksums)
+          for line in checksums.decode().splitlines():
+              digest, name = line.split()
+              if name != f'itgla-v{version}-windows-x86_64.zip':
+                  continue
+              with urllib.request.urlopen('https://itgla.com/downloads/v' + version + '/' + name, timeout=120) as response:
+                  data = response.read()
+              if hashlib.sha256(data).hexdigest() != digest:
+                  raise SystemExit('Portable ZIP checksum mismatch')
+              (directory / name).write_bytes(data)
+          # macOS intentionally stays on its last locally recorded release.
+          legacy = json.loads(pathlib.Path('macos-release.json').read_text())
+          for package in legacy['packages']:
+              with urllib.request.urlopen(package['url'], timeout=120) as response:
+                  data = response.read()
+              if len(data) != package['size'] or hashlib.sha256(data).hexdigest() != package['sha256']:
+                  raise SystemExit('macOS package failed size/SHA-256 verification')
+              destination = pathlib.Path(urllib.parse.urlparse(package['url']).path.lstrip('/'))
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_bytes(data)
+          PY
 
       - name: Install test dependencies
         run: npm ci

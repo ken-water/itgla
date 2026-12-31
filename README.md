@@ -16,7 +16,7 @@ The first build downloads and compiles Slint, so it takes longer than subsequent
 
 ## Packages
 
-Releases include a Windows x86_64 EXE installer and portable ZIP, Linux x86_64 DEB, RPM, and AppImage packages, and macOS ARM64 and Intel DMGs. Windows and Linux packages are built locally; only the two DMGs use GitHub Actions. Windows and macOS artifacts are currently unsigned. Every artifact has a matching SHA-256 file and the release includes a combined lowercase `sha256sums` manifest. Official downloads are available at [itgla.com](https://itgla.com/downloads.html).
+Windows x86_64 EXE/ZIP and Linux x86_64 DEB/RPM/AppImage packages are built locally, verified and uploaded directly to [itgla.com](https://itgla.com/downloads.html). GitHub stores source code; Windows/Linux builds and binary publication do not run there. Use the local proxy `127.0.0.1:5670` when external networking fails. Each artifact has a SHA-256 sidecar and the release includes a combined lowercase `sha256sums` manifest. Version 0.6.7 updates Windows and Linux; macOS ARM64/Intel downloads remain on 0.6.6. Windows and macOS artifacts are currently unsigned.
 
 Linux builds require glibc 2.35 or newer, such as Ubuntu 22.04+. macOS packages require macOS 14 or newer.
 

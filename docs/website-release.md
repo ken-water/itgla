@@ -1,6 +1,6 @@
 # Website release
 
-The official website is a dependency-free static site under `website/`. Product claims and download URLs must match an immutable GitHub release before production deployment.
+The official website is a dependency-free static site under `website/`. Windows and Linux packages must be built locally, verified, and uploaded directly to the official website. GitHub stores source code; a GitHub Release is not a publication prerequisite. Product claims and download URLs must match the exact verified official-site artifacts. If networking fails, use the local proxy at `127.0.0.1:5670`.
 
 ## Production
 
@@ -28,7 +28,7 @@ passed post-deployment checks. This repair does not publish the pending desktop
 changes or enable anonymous update reporting. The deployment receipt and
 rollback location are recorded in `output/fix-20261129/manifest-deployment.json`.
 
-Run `python scripts/sync-release-manifest.py --prepare --packages-dir dist --summary "Release summary"`, then `python scripts/sync-release-manifest.py --require-packages`. The preparation reads exact bytes and SHA-256 from all six artifacts. Publish `website/release.json` only after all platform packages and checksums are available at the official download page. A future or partially uploaded release must never be advertised by this manifest. The local candidate still describes 0.6.4; creating the file does not publish a newer release.
+For Windows/Linux-only publication, run `python scripts/sync-release-manifest.py --prepare --packages-dir <local-artifacts> --platforms windows linux --require-packages --summary "Release summary"`. Omit `--platforms` to require all six installer formats. The gate requires the complete artifact set for the explicitly selected platforms; it does not silently skip missing files. Publish `website/release.json` only after every listed package and checksum is verified on the official server. macOS downloads may remain at their previous immutable version in `website/macos-release.json`. A future or partially uploaded release must never be advertised. Keep all historical download directories. Website CI fetches existing binaries from the official website and verifies size/SHA-256; it does not build desktop packages or depend on GitHub Release assets.
 
 Before enabling optional update reports, apply the additive `client_update_events` table/indexes from `server/analytics/schema.sql`, deploy the validated backend/admin assets and validate the exact `/api/client-events` proxy route. Keep deduplication, payload limits and 180-day retention. Rollback may leave the additive table; do not drop event data to roll back code. No deployment is included in the 2026-11-25 local implementation.
 
