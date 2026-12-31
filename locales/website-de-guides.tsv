@@ -1,0 +1,150 @@
+Your first useful IT inventory - ITGLA	Ihr erstes nützliches IT-Inventar - ITGLA
+Start locally without an account. Connect a server, a service and a domain, then find the information you need.	Starten Sie lokal ohne Konto. Verbinden Sie Server, Dienst und Domain und finden Sie die benötigten Informationen.
+IT in a glance	IT auf einen Blick
+Your first useful IT inventory	Ihr erstes nützliches IT-Inventar
+Documentation reviewed against ITGLA 0.6.6 on	Dokumentation anhand von ITGLA 0.6.6 geprüft am
+Review scope and corrections	Prüfumfang und Korrekturen
+Choose how to start	Einstieg auswählen
+Download the current free desktop release	Aktuelle kostenlose Desktop-Version herunterladen
+. Open Guide and choose Try sample data or Discover from URL. You can also add your first server or import a table. Your real records stay separate.	. Öffnen Sie Anleitung und wählen Sie Beispieldaten ausprobieren oder Aus URL ermitteln. Alternativ können Sie einen Server anlegen oder eine Tabelle importieren. Ihre echten Daten bleiben getrennt.
+Download a fictional CSV example	Fiktives CSV-Beispiel herunterladen
+or follow the	oder lesen Sie die
+import guide	Importanleitung
+. Use the template in the application's import dialog for its exact field requirements.	. Nutzen Sie für die genauen Feldanforderungen die Vorlage im Importdialog der App.
+What goes where?	Was gehört wohin?
+Server:	Server:
+a machine, such as a VPS with an IP address.	eine Maschine, beispielsweise ein VPS mit IP-Adresse.
+Service:	Dienst:
+something running on a server, such as your website, SSH or PostgreSQL. Record its actual port.	etwas, das auf einem Server läuft, etwa Ihre Website, SSH oder PostgreSQL. Erfassen Sie den tatsächlichen Port.
+Domain:	Domain:
+a name such as api.example.com. Link it to the server that receives its traffic.	ein Name wie api.example.com. Verknüpfen Sie ihn mit dem Server, der den Datenverkehr empfängt.
+Business:	Geschäftsbereich:
+a group for a product or project and its related assets.	eine Gruppe für ein Produkt oder Projekt und dessen Ressourcen.
+Web bookmarks:	Web-Lesezeichen:
+saved URLs for quick access. Use Assets > Bookmarks. Saving a link does not establish where it is hosted.	gespeicherte URLs für schnellen Zugriff unter Ressourcen > Lesezeichen. Ein gespeicherter Link belegt nicht, wo die Website gehostet wird.
+Try one task with sample data	Eine Aufgabe mit Beispieldaten ausprobieren
+Open Guide and choose Try sample data.	Öffnen Sie Anleitung und wählen Sie Beispieldaten ausprobieren.
+Choose Search all assets and search for PostgreSQL.	Wählen Sie Alle Ressourcen durchsuchen und suchen Sie nach PostgreSQL.
+Open PostgreSQL primary. Check its host IP and port, then copy the value you need.	Öffnen Sie PostgreSQL primary. Prüfen Sie Host-IP und Port und kopieren Sie den benötigten Wert.
+Choose View on map to inspect its connections. Return to the overview when finished.	Wählen Sie Auf Karte anzeigen für die Verbindungen. Kehren Sie danach zur Übersicht zurück.
+To copy a whole column in the desktop, click the copy button beside its column heading. Hover over it to see which column will be copied. Clicking the column name only changes sorting.	Für eine ganze Spalte klicken Sie auf die Kopierschaltfläche neben dem Spaltentitel. Beim Darüberfahren wird die betroffene Spalte angezeigt. Ein Klick auf den Namen ändert nur die Sortierung.
+Build one useful connection	Eine nützliche Verbindung anlegen
+Add a server with its name, address and purpose.	Legen Sie einen Server mit Name, Adresse und Zweck an.
+Open Services. Review the proposed SSH service on port 22; confirm it only if it matches your server. Add other services separately with their actual ports.	Öffnen Sie Dienste. Prüfen Sie den vorgeschlagenen SSH-Dienst auf Port 22 und bestätigen Sie ihn nur, wenn er zutrifft. Legen Sie weitere Dienste mit ihren tatsächlichen Ports separat an.
+Add a domain, select its hosting server and record any known expiry date.	Legen Sie eine Domain an, wählen Sie ihren Hosting-Server und erfassen Sie das bekannte Ablaufdatum.
+Open Asset map, select the resource and follow its host and services. Hide unrelated nodes from the diagram and restore them when needed.	Öffnen Sie die Ressourcenkarte, wählen Sie eine Ressource und verfolgen Sie Host und Dienste. Blenden Sie unbeteiligte Knoten aus und bei Bedarf wieder ein.
+These are records you maintain, not an automatically discovered or live-verified architecture.	Dies sind von Ihnen gepflegte Aufzeichnungen, keine automatisch ermittelte oder laufend geprüfte Architektur.
+Protect your work	Ihre Arbeit sichern
+In the current release, Settings > Save full backup saves a full local database backup. Keep a separate secure copy. A table export or legacy project JSON is not a full backup of services, domains and relationships.	Einstellungen > Vollständige Sicherung speichern sichert die lokale Datenbank. Bewahren Sie eine separate sichere Kopie auf. Tabellenexporte und ältere Projekt-JSON-Dateien sind keine vollständige Sicherung von Diensten, Domains und Beziehungen.
+Full backups contain sensitive data and are not encrypted containers. Windows-protected service credentials may need to be re-entered under another user or device. Keep passwords and private keys out of notes.	Vollständige Sicherungen enthalten sensible Daten und sind nicht verschlüsselt. Windows-geschützte Zugangsdaten müssen bei Benutzer- oder Gerätewechsel gegebenenfalls neu eingegeben werden. Keine Passwörter oder privaten Schlüssel in Notizen speichern.
+Current desktop: overview and reminders	Aktuelle Desktop-App: Übersicht und Erinnerungen
+Open full-size desktop screenshot	Desktop-Bildschirmfoto in voller Größe öffnen
+ITGLA desktop overview with a recorded domain reminder, business context and compact search and map actions.	ITGLA-Übersicht mit erfasster Domain-Erinnerung, Geschäftskontext sowie kompakten Such- und Kartenaktionen.
+ITGLA 0.6.6 with fictional sample data.	ITGLA 0.6.6 mit fiktiven Beispieldaten.
+The current 0.6.6 desktop release includes: a direct Try sample data button, an Overview with a short guide, global search, shared asset details, manual reminders, a restore confirmation and a metadata handover export.	Version 0.6.6 enthält einen direkten Einstieg in Beispieldaten, eine Übersicht mit Kurzanleitung, globale Suche, gemeinsame Ressourcendetails, manuelle Erinnerungen, Wiederherstellungsbestätigung und Metadatenübergabe.
+Use Overview > Find an asset or Ctrl/Cmd+K. Search a name, IP, purpose or contact; open a result and follow its connected assets.	Nutzen Sie Übersicht > Ressource finden oder Strg/Cmd+K. Suchen Sie nach Name, IP, Zweck oder Kontakt und folgen Sie verbundenen Ressourcen.
+Record a domain expiry or add a dated Work item. Reminders update while ITGLA is open. Closing the program stops these checks; there are no closed-app notifications or automatic certificate checks.	Erfassen Sie Domain-Ablaufdaten oder terminierte Aufgaben. Erinnerungen werden nur bei geöffnetem ITGLA aktualisiert. Nach dem Schließen gibt es keine Benachrichtigungen oder automatischen Zertifikatsprüfungen.
+Use Settings > Save full backup to choose a destination. To recover, choose Restore backup, review the replacement warning, then Restore and close. Reopen ITGLA. The source must use the same database schema; a pre-restore recovery copy is kept locally.	Wählen Sie unter Einstellungen > Vollständige Sicherung speichern ein Ziel. Zur Wiederherstellung wählen Sie Sicherung wiederherstellen, prüfen die Warnung und wählen Wiederherstellen und schließen. Öffnen Sie ITGLA erneut. Das Datenbankschema muss übereinstimmen; eine vorherige Wiederherstellungskopie bleibt lokal erhalten.
+Use Export handover for a readable metadata summary. Credential fields and custom columns are excluded. Notes and document links are optional; review them before sharing. Names, addresses and contacts can still be sensitive. Review the file before sharing. Choose a new filename; existing files are never overwritten.	Übergabe exportieren erstellt eine lesbare Metadatenübersicht ohne Zugangsdaten und eigene Spalten. Notizen und Dokumentlinks sind optional. Prüfen Sie den Export vor dem Teilen; auch Namen, Adressen und Kontakte können sensibel sein. Wählen Sie einen neuen Dateinamen; vorhandene Dateien werden nie überschrieben.
+Sample data stays isolated from your real workspace. Never restore a test backup over your only working copy.	Beispieldaten bleiben getrennt. Überschreiben Sie nie Ihre einzige Arbeitskopie mit einer Testsicherung.
+What stopped you?	Was hat Sie aufgehalten?
+Tell us what you were trying to find, where you got stuck and whether you would use ITGLA again.	Was wollten Sie finden, wo kamen Sie nicht weiter und würden Sie ITGLA erneut verwenden?
+without credentials or private infrastructure details.	ohne Zugangsdaten oder private Infrastrukturinformationen.
+Read what is included for free	Kostenlosen Funktionsumfang ansehen
+Choose your next task	Nächste Aufgabe wählen
+Browse all guides	Alle Anleitungen durchsuchen
+Discover from a URL	Aus einer URL ermitteln
+Maintainer and corrections	Projektbetreuung und Korrekturen
+Free desktop capabilities - ITGLA	Kostenlose Desktop-Funktionen - ITGLA
+See what the free ITGLA desktop includes: local assets, relationships, search, import, reminders and backup. No current asset limit or required account.	Kostenlose ITGLA-Funktionen: lokale Ressourcen, Beziehungen, Suche, Import, Erinnerungen und Sicherung. Derzeit keine Ressourcenbegrenzung und kein Pflichtkonto.
+Useful tools. Free to use.	Nützliche Werkzeuge. Kostenlos nutzbar.
+Manage your IT environment on your own device. Start without an account.	Verwalten Sie Ihre IT-Umgebung auf Ihrem Gerät. Starten Sie ohne Konto.
+What is included today	Aktueller Funktionsumfang
+The current desktop app is free and has no asset-count limit. There is no paid plan or price available today.	Die aktuelle Desktop-App ist kostenlos und ohne Ressourcenbegrenzung. Derzeit gibt es keine kostenpflichtigen Tarife oder Preise.
+Current free capabilities	Aktuelle kostenlose Funktionen
+Included in the free desktop release 0.6.6	In der kostenlosen Desktop-Version 0.6.6 enthalten
+What you can do	Ihre Möglichkeiten
+Included	Enthalten
+Servers, services, domains and businesses	Server, Dienste, Domains und Geschäftsbereiche
+Keep hosts, ports, versions, contacts and notes together.	Hosts, Ports, Versionen, Kontakte und Notizen gemeinsam verwalten.
+Relationships and asset map	Beziehungen und Ressourcenkarte
+Follow recorded hosting, origin and dependency relationships.	Erfasste Hosting-, Ursprungs- und Abhängigkeitsbeziehungen verfolgen.
+Search and spreadsheet import	Suche und Tabellenimport
+Find an asset by name, IP or context; review imports before saving.	Ressourcen nach Name, IP oder Kontext finden; Importe vor dem Speichern prüfen.
+URL discovery	URL-Ermittlung
+Review public observations before adding assets. Internal services and origin servers cannot be inferred from a public URL alone.	Öffentliche Beobachtungen vor der Übernahme prüfen. Interne Dienste und Ursprungsserver lassen sich nicht allein aus einer öffentlichen URL ableiten.
+Full local database backup	Vollständige lokale Datenbanksicherung
+Save a complete local recovery copy and restore with confirmation.	Vollständige lokale Wiederherstellungskopie speichern und nach Bestätigung wiederherstellen.
+Recorded-date reminders	Erinnerungen an erfasste Termine
+Review domain dates and manual checks while the app is open.	Domaintermine und manuelle Prüfungen bei geöffneter App prüfen.
+Metadata handover summary	Metadaten-Übergabeübersicht
+Export a readable overview of recorded assets and relationships.	Lesbare Übersicht erfasster Ressourcen und Beziehungen exportieren.
+Managed asset capacity	Verwaltbare Ressourcen
+No current limit	Derzeit unbegrenzt
+Your information stays yours	Ihre Informationen bleiben Ihre
+The desktop works locally. You do not need a website account to download or use it. Cloud sync and shared team workspaces are not enabled.	Die Desktop-App arbeitet lokal. Für Download und Nutzung ist kein Website-Konto erforderlich. Cloud-Synchronisierung und gemeinsame Team-Arbeitsbereiche sind nicht aktiviert.
+Full database backups contain sensitive data and are not encrypted containers. Handover summaries exclude credential fields. Purpose, notes and document links are optional; names, addresses, contacts and any selected notes may still be sensitive.	Vollständige Sicherungen enthalten sensible Daten und sind nicht verschlüsselt. Übergaben schließen Zugangsdaten aus. Zweck, Notizen und Dokumentlinks sind optional; Namen, Adressen, Kontakte und ausgewählte Notizen können dennoch sensibel sein.
+Download the free desktop app	Kostenlose Desktop-App herunterladen
+See how to get started	Einstieg ansehen
+Will ITGLA charge in the future?	Wird ITGLA künftig kostenpflichtig?
+We may consider paid options in the future. For now, our focus is making the free product useful and easy to maintain; no paid plan or price is available today.	Kostenpflichtige Optionen sind künftig denkbar. Derzeit konzentrieren wir uns auf ein nützliches, leicht zu pflegendes kostenloses Produkt; es gibt keine kostenpflichtigen Tarife oder Preise.
+Tell us which task would save you time.	Welche Aufgabe würde Ihnen Zeit sparen?
+Feedback - ITGLA	Feedback - ITGLA
+Product feedback	Produktfeedback
+Feedback now lives on the home page.	Feedback finden Sie jetzt auf der Startseite.
+Use the short form there to send a message with an optional reply email.	Nutzen Sie dort das kurze Formular mit optionaler Antwort-E-Mail.
+Open feedback form	Feedbackformular öffnen
+Security and data boundaries - ITGLA	Sicherheit und Datengrenzen - ITGLA
+Understand what ITGLA stores locally, what discovery sends to the network and what to review before sharing or upgrading.	Erfahren Sie, was ITGLA lokal speichert, welche Netzwerkanfragen die Ermittlung sendet und was Sie vor Teilen oder Update prüfen sollten.
+Breadcrumb	Navigationspfad
+Home	Startseite
+Guides	Anleitungen
+/ Security and data boundaries	/ Sicherheit und Datengrenzen
+Security and data boundaries	Sicherheit und Datengrenzen
+The desktop workspace is a local SQLite database. It does not require a website account or upload your inventory for cloud sync. Local storage still depends on the security of your device, operating-system account and backups.	Der Arbeitsbereich ist eine lokale SQLite-Datenbank. Kein Website-Konto ist erforderlich und kein Inventar wird zur Cloud-Synchronisierung hochgeladen. Lokale Speicherung hängt weiterhin von der Sicherheit Ihres Geräts, Betriebssystemkontos und Ihrer Sicherungen ab.
+Windows service credential protection uses CurrentUser DPAPI. It is tied to the Windows user/device context; Linux/macOS support service metadata. Keep secrets out of tags, notes and custom fields.	Der Windows-Zugangsschutz nutzt CurrentUser DPAPI und ist an Benutzer und Gerät gebunden. Linux/macOS unterstützen Dienstmetadaten. Keine Geheimnisse in Tags, Notizen oder eigenen Feldern speichern.
+Discovery and host collection	Ermittlung und Hosterfassung
+Public URL discovery makes bounded DNS/HTTP requests. CDN or shared-hosting IPs do not establish origin-server ownership. Optional certificate-transparency lookup discloses the queried domain to its provider. Authorize only systems you control or have permission to inspect.	Die URL-Ermittlung sendet begrenzte DNS-/HTTP-Anfragen. CDN- oder Shared-Hosting-IPs belegen keinen Ursprungsserverbesitz. Optionale Zertifikatstransparenzabfragen übermitteln die Domain an den Anbieter. Autorisieren Sie nur eigene oder ausdrücklich freigegebene Systeme.
+Read-only Windows/Linux collectors are run separately on the chosen host. Review the script and the collected output before importing; listener names and ports do not establish complete software versions, dependencies or vulnerabilities. ITGLA does not provide unattended server login or continuous monitoring.	Nur lesende Windows-/Linux-Sammler werden separat auf dem gewählten Host ausgeführt. Prüfen Sie Skript und Ausgabe vor dem Import. Listenernamen und Ports belegen keine vollständigen Softwareversionen, Abhängigkeiten oder Schwachstellen. ITGLA bietet keine unbeaufsichtigte Serveranmeldung oder Dauerüberwachung.
+Backups and handover	Sicherungen und Übergabe
+A full database backup contains sensitive inventory and is not an encrypted container. Store it securely. Windows-protected credentials may require re-entry on another device or profile. Legacy project JSON is not a complete workspace backup.	Eine vollständige Datenbanksicherung enthält sensible Informationen und ist nicht verschlüsselt. Bewahren Sie sie sicher auf. Windows-Zugangsdaten müssen auf anderen Geräten oder Profilen eventuell neu eingegeben werden. Ältere Projekt-JSON-Dateien sind keine vollständige Arbeitsbereichssicherung.
+Metadata handover documents exclude saved credential fields and custom columns. Purpose, notes, document links and sources are optional. Names, IPs and contacts can still be sensitive; inspect the preview and saved document before sharing. See the	Metadatenübergaben enthalten keine gespeicherten Zugangsdaten und eigenen Spalten. Zweck, Notizen, Dokumentlinks und Quellen sind optional. Namen, IPs und Kontakte können dennoch sensibel sein. Prüfen Sie Vorschau und Dokument vor dem Teilen. Siehe
+handover guide	Übergabeanleitung
+Updates and reporting	Updates und Berichte
+Windows and macOS packages are unsigned; macOS packages are not notarized. Verify the	Windows- und macOS-Pakete sind nicht signiert; macOS-Pakete sind nicht notarisiert. Prüfen Sie
+published SHA-256 and source	veröffentlichte SHA-256-Prüfsummen und Quelle
+. Client update downloads verify size and SHA-256; verification is not code signing.	. Die App prüft bei Update-Downloads Größe und SHA-256; dies ist keine Codesignierung.
+Anonymous update reporting is optional and off by default. Website logs and reporting have separate retention rules in the	Anonyme Update-Berichte sind optional und standardmäßig deaktiviert. Für Website-Protokolle und Berichte gelten die jeweiligen Aufbewahrungsregeln der
+privacy policy	Datenschutzerklärung
+. No certification, audit guarantee or vulnerability-free claim is made.	. Es wird keine Zertifizierung, Auditgarantie oder Schwachstellenfreiheit behauptet.
+Report a concern	Bedenken melden
+Use the support routes	Nutzen Sie die Supportwege
+. Start with a sanitized description and request a suitable channel for sensitive follow-up. Do not send credentials or confidential customer data.	. Beginnen Sie mit einer bereinigten Beschreibung und fragen Sie nach einem geeigneten Kanal für sensible Details. Senden Sie keine Zugangsdaten oder vertraulichen Kundendaten.
+About ITGLA and support - ITGLA	Über ITGLA und Support - ITGLA
+ITGLA is a local-first IT inventory project. Check its public source, releases and support routes before deciding whether it fits your work.	ITGLA ist ein IT-Inventarprojekt mit lokaler Datenspeicherung. Prüfen Sie öffentliche Quellen, Versionen und Supportwege, bevor Sie über die Eignung entscheiden.
+/ About ITGLA and support	/ Über ITGLA und Support
+About ITGLA and support	Über ITGLA und Support
+Who maintains ITGLA?	Wer betreut ITGLA?
+The public ITGLA repository is maintained under the	Das öffentliche ITGLA-Repository wird betreut unter dem
+ken-water GitHub account	GitHub-Konto ken-water
+. The repository and its history identify the account responsible for published source changes. ITGLA means IT in a glance.	. Repository und Verlauf zeigen das für veröffentlichte Quelländerungen verantwortliche Konto. ITGLA bedeutet IT auf einen Blick.
+Use	Nutzen Sie
+for product information and official downloads. The current desktop is free, with no required account or asset-count limit. Future paid options may be considered.	für Produktinformationen und offizielle Downloads. Die Desktop-App ist kostenlos, ohne Pflichtkonto oder Ressourcenbegrenzung. Künftige kostenpflichtige Optionen sind denkbar.
+Get help or report a problem	Hilfe erhalten oder Problem melden
+Send feedback through the website	Feedback über die Website senden
+or	oder
+open a public issue	öffentliches Issue eröffnen
+. Include the app version, operating system, steps, expected result and what happened. Replace real hostnames and IPs with fictional examples. Remove passwords, tokens, private keys and private infrastructure details.	. Nennen Sie App-Version, Betriebssystem, Schritte, erwartetes und tatsächliches Ergebnis. Ersetzen Sie echte Hostnamen und IPs durch Beispiele. Entfernen Sie Passwörter, Token, private Schlüssel und interne Infrastrukturdetails.
+Support is provided through these routes; there is no published response-time guarantee. For a potentially sensitive issue, use the feedback form to ask for a suitable follow-up channel before sharing technical details. Do not publish exploit details or secrets in an issue.	Support erfolgt über diese Wege ohne veröffentlichte Antwortzeitgarantie. Fragen Sie bei sensiblen Problemen zuerst im Feedbackformular nach einem geeigneten Folgekanal. Veröffentlichen Sie keine Exploit-Details oder Geheimnisse in Issues.
+How these guides are reviewed	Wie diese Anleitungen geprüft werden
+The 2026-11-29 documentation review checked behavior against the 0.6.6 source and automated regression evidence: IP-only import, proposed SSH confirmation, per-service ports, reviewed discovery and metadata handover export. This is a documentation/source review, not an independent security certification or a customer case study.	Die Dokumentationsprüfung vom 29.11.2026 verglich Verhalten mit Quellcode und automatisierten Regressionstests von 0.6.6: IP-Import, SSH-Bestätigung, Dienstports, geprüfte Ermittlung und Metadatenübergabe. Dies ist eine Dokumentations-/Quellprüfung, keine unabhängige Sicherheitszertifizierung oder Kundenfallstudie.
+Guides identify their review date and version. See the	Anleitungen nennen Prüfdatum und Version. Siehe
+release notes	Versionshinweise
+and	und
+tagged source and artifacts	versionierte Quellen und Pakete
+Report a documentation mismatch	Abweichung in der Dokumentation melden
+with the page URL and version.	mit Seiten-URL und Version.
+Before trusting an inventory	Bevor Sie einem Inventar vertrauen
+Review discovered candidates and saved relationships. Keep full backups and verify downloaded checksums. Read the	Prüfen Sie ermittelte Vorschläge und gespeicherte Beziehungen. Bewahren Sie vollständige Sicherungen auf und prüfen Sie Download-Prüfsummen. Lesen Sie
+security and data boundaries	Sicherheit und Datengrenzen
+. A recorded relationship is documentation, not proof of current reachability or ownership.	. Eine erfasste Beziehung ist Dokumentation, kein Beleg aktueller Erreichbarkeit oder Eigentümerschaft.

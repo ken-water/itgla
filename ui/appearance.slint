@@ -8,11 +8,11 @@ component AppearancePreview inherits Rectangle {
     VerticalLayout {
         spacing: 0px;
         Rectangle { height: 36px; background: UiColors.raised;
-            Text { x: 12px; width: parent.width - 24px; height: parent.height; text: "Server / Environment / Status"; color: UiColors.muted; font-size: UiColors.body-size; vertical-alignment: center; }
+            Text { x: 12px; width: parent.width - 24px; height: parent.height; text: @tr("Server / Environment / Status"); color: UiColors.muted; font-size: UiColors.body-size; vertical-alignment: center; }
         }
         for name in ["app-01", "db-01"]: Rectangle {
             height: root.row-height;
-            Text { x: 12px; width: parent.width - 24px; height: parent.height; text: name + "     Production     Active"; color: UiColors.text; font-size: UiColors.body-size; vertical-alignment: center; }
+            Text { x: 12px; width: parent.width - 24px; height: parent.height; text: name + @tr("     Production     Active"); color: UiColors.text; font-size: UiColors.body-size; vertical-alignment: center; }
             Rectangle { y: parent.height - 1px; width: parent.width; height: 1px; background: UiColors.border; }
         }
     }
@@ -29,43 +29,43 @@ export component AppearanceControls inherits Rectangle {
       spacing: 28px;
       VerticalLayout {
         width: root.width > 750px ? root.width * 0.55 : root.width; spacing: 8px;
-        Text { text: "Color theme"; color: UiColors.text; font-size: UiColors.body-size; font-weight: 650; }
+        Text { text: @tr("Color theme"); color: UiColors.text; font-size: UiColors.body-size; font-weight: 650; }
         HorizontalLayout {
             height: 52px; spacing: 8px;
-            for theme[index] in ["Field Atlas", "Slate", "Sand", "Contrast", "Dark"]: Button {
+            for theme[index] in ["Field Atlas", @tr("Slate"), @tr("Sand"), @tr("Contrast"), @tr("Dark")]: Button {
                 horizontal-stretch: 1; height: 52px; label-size: UiColors.body-size;
-                text: index == 0 ? "Atlas" : theme; accessible-label: "Color: " + (index == 0 ? "Field Atlas" : theme);
+                text: index == 0 ? "Atlas" : theme; accessible-label: @tr("Color: ") + (index == 0 ? "Field Atlas" : theme);
                 swatch: index == 0 ? #183c32 : index == 1 ? #285a98 : index == 2 ? #b99357 : index == 3 ? #000000 : #34485c;
                 accessible-checkable: true; checked: root.theme-index == index;
                 clicked => { root.theme-index = index; root.edited(); }
             }
         }
-        Text { text: "Text size: " + ["Small", "Medium", "Large"][max(0, min(2, root.font-size-step - 1))] + " / " + max(1, min(3, root.font-size-step)) + " of 3"; accessible-label: "Text size"; accessible-role: text; color: UiColors.text; font-size: UiColors.body-size; font-weight: 650; }
+        Text { text: @tr("Text size: ") + [@tr("Small"), @tr("Medium"), @tr("Large")][max(0, min(2, root.font-size-step - 1))] + " / " + max(1, min(3, root.font-size-step)) + @tr(" of 3"); accessible-label: @tr("Text size"); accessible-role: text; color: UiColors.text; font-size: UiColors.body-size; font-weight: 650; }
         HorizontalLayout { height: 42px; spacing: 8px;
-            for label[index] in ["1 - Small", "2 - Medium", "3 - Large"]: Button {
+            for label[index] in [@tr("1 - Small"), @tr("2 - Medium"), @tr("3 - Large")]: Button {
                 horizontal-stretch: 1; compact: true; text: label;
                 label-size: [12px, 13px, 15px][index];
-                accessible-label: "Text size " + (index + 1);
+                accessible-label: @tr("Text size ") + (index + 1);
                 accessible-checkable: true; checked: root.font-size-step == index + 1;
                 clicked => { root.font-size-step = index + 1; root.edited(); }
             }
         }
         HorizontalLayout {
             height: 36px; spacing: 6px;
-            Text { text: "Row spacing"; color: UiColors.text; font-size: UiColors.body-size; vertical-alignment: center; }
-            for density[index] in ["Compact", "Comfy", "Roomy"]: Button {
+            Text { text: @tr("Row spacing"); color: UiColors.text; font-size: UiColors.body-size; vertical-alignment: center; }
+            for density[index] in [@tr("Compact"), @tr("Comfy"), @tr("Roomy")]: Button {
                 horizontal-stretch: 1; height: 36px; label-size: UiColors.body-size;
-                text: density; accessible-label: "Row spacing: " + density;
+                text: density; accessible-label: @tr("Row spacing: ") + density;
                 accessible-checkable: true; checked: root.table-density == index;
                 clicked => { root.table-density = index; root.edited(); }
             }
         }
-        if root.width <= 750px: Text { text: "Preview"; color: UiColors.muted; font-size: UiColors.body-size; }
+        if root.width <= 750px: Text { text: @tr("Preview"); color: UiColors.muted; font-size: UiColors.body-size; }
         if root.width <= 750px: AppearancePreview { row-height: root.preview-row-height; }
       }
       if root.width > 750px: VerticalLayout {
         width: root.width * 0.42; spacing: 12px;
-        Text { text: "Preview"; color: UiColors.muted; font-size: UiColors.body-size; }
+        Text { text: @tr("Preview"); color: UiColors.muted; font-size: UiColors.body-size; }
         AppearancePreview { row-height: root.preview-row-height; }
         Rectangle { vertical-stretch: 1; background: transparent; }
       }

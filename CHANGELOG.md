@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.6.7 - 2026-12-31
+
+- Add English, German and French website and desktop localization, with browser-language selection and a persistent manual choice.
+- Add a local operations console for SSH profiles, Docker/Podman containers, logs, business links, reusable commands, scheduled workflows, approvals, audit history and failure notifications.
+- Keep operations data separate from the existing inventory schema and preserve local-only desktop workspaces.
+- Update audited dependencies and improve account, analytics and website behavior.
+
 ## 0.6.6 - 2026-11-29
 
 - Upgrade bundled SQLite to 3.54.1 and URL parsing to 2.5.9 after pre-release dependency audit.

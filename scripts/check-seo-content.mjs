@@ -10,7 +10,8 @@ const manifest=JSON.parse(read('release.json'));
 const llms=read('llms.txt'),sitemap=read('sitemap.xml');
 const sitemapUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 for(const url of sitemapUrls){
- const relative=new URL(url).pathname.slice(1)||'index.html';
+ const route=new URL(url).pathname;
+ const relative=route.slice(1)+(route.endsWith('/')?'index.html':'');
  const source=read(relative);
  assert.equal((source.match(/<h1(?:\s[^>]*)?>/g)||[]).length,1,relative+' sitemap H1');
  assert.ok(source.includes(`rel="canonical" href="${url}"`),relative+' sitemap canonical');

@@ -1,0 +1,186 @@
+Dependencies	Abhängigkeiten
+Depth 1	Tiefe 1
+Depth 2	Tiefe 2
+Descending · Click for ascending	Absteigend · Für aufsteigend klicken
+Ascending · Click for descending	Aufsteigend · Für absteigend klicken
+Discover	Ermitteln
+Discover from URL	Aus URL ermitteln
+Discovery URL	URL zur Ermittlung
+Discovery inbox	Ermittelte Ressourcen
+Discovery progress	Fortschritt der Ermittlung
+Discovery run	Ermittlungslauf
+Discovery status filter	Ermittlungsstatus filtern
+Discovery type filter	Ermittlungstyp filtern
+Documentation availability	Dokumentationsverfügbarkeit
+Domain / Subdomain	Domain / Subdomain
+Domain registrar	Domain-Registrar
+Domain, address or evidence	Domain, Adresse oder Nachweis
+Download the verified package here, then install and restart ITGLA.	Laden Sie hier das geprüfte Paket herunter, installieren Sie es und starten Sie ITGLA neu.
+Downloading...	Wird heruntergeladen...
+Drag empty space to pan. Select a resource to trace its connections.	Ziehen Sie eine freie Fläche zum Verschieben. Wählen Sie eine Ressource, um ihre Verbindungen zu verfolgen.
+Due date	Fälligkeitsdatum
+Due date or window	Fälligkeitsdatum oder Zeitraum
+Due soon	Bald fällig
+Due today	Heute fällig
+ENVIRONMENT	UMGEBUNG
+ENVIRONMENT *	UMGEBUNG *
+Edit 	Bearbeiten: 
+Edit access account (optional)	Zugangskonto bearbeiten (optional)
+Edit cell	Zelle bearbeiten
+Edit port	Port bearbeiten
+Edit port: 	Port bearbeiten: 
+Edit record	Eintrag bearbeiten
+Edit relationship 	Beziehung bearbeiten: 
+Edit service relationships	Dienstbeziehungen bearbeiten
+Enter a public URL, review discovered domains and pages, then confirm what to add.	Geben Sie eine öffentliche URL ein, prüfen Sie ermittelte Domains und Seiten und bestätigen Sie die Übernahme.
+Every visible asset has a contact, purpose or runbook, and a recent check.	Alle sichtbaren Ressourcen haben einen Kontakt, Zweck oder Betriebsleitfaden und wurden kürzlich geprüft.
+Existing asset for 	Bestehende Ressource für 
+Exit sample	Beispiel verlassen
+Expand branch / neighbors	Zweig / Nachbarn erweitern
+Expires	Läuft ab
+Expiry	Ablauf
+Expiry date YYYY-MM-DD	Ablaufdatum JJJJ-MM-TT
+Explore a complete sample workspace and asset map. Your own data stays untouched.	Erkunden Sie einen Beispiel-Arbeitsbereich mit Ressourcenkarte. Ihre eigenen Daten bleiben unverändert.
+Export CSV	CSV exportieren
+External reference	Externer Verweis
+Fictional demo. Your real data is unchanged.	Fiktive Demo. Ihre echten Daten bleiben unverändert.
+Filter all assets	Alle Ressourcen filtern
+Filter by 	Filtern nach 
+Filter tags	Tags filtern
+Find a resource across the workspace	Ressource im gesamten Arbeitsbereich finden
+Find a resource and understand its context.	Finden Sie eine Ressource und verstehen Sie ihren Kontext.
+Find an asset	Ressource finden
+Find public pages, DNS records, certificate names and sitemap links. Review findings before adding assets.	Öffentliche Seiten, DNS-Einträge, Zertifikatsnamen und Sitemap-Links ermitteln. Prüfen Sie die Ergebnisse vor der Übernahme.
+Focus connections	Verbindungen fokussieren
+From	Von
+Full backups include sensitive data; store them securely. Windows credentials remain tied to your Windows profile. Preview handover documents before saving. Notes and document links are optional; saved credential fields are excluded.	Vollständige Sicherungen enthalten sensible Daten und müssen sicher aufbewahrt werden. Windows-Zugangsdaten bleiben an Ihr Windows-Profil gebunden. Prüfen Sie Übergabedokumente vor dem Speichern. Notizen und Dokumentlinks sind optional; gespeicherte Zugangsdaten werden ausgeschlossen.
+HOSTING SERVERS	HOSTING-SERVER
+HTTP evidence	HTTP-Nachweise
+HTTP headers	HTTP-Header
+HTTPS headers and certificate validation	HTTPS-Header und Zertifikatsprüfung
+Hidden (	Ausgeblendet (
+Hidden bookmarks	Ausgeblendete Lesezeichen
+Hidden records	Ausgeblendete Einträge
+Hidden records are kept here. Choose Restore to return one to the active list.	Ausgeblendete Einträge bleiben hier erhalten. Mit Wiederherstellen kommen sie zurück in die aktive Liste.
+Hidden servers	Ausgeblendete Server
+Hidden sites	Ausgeblendete Websites
+Hide business	Geschäftsbereich ausblenden
+Hide discovery	Ermittlung ausblenden
+Hide evidence	Nachweise ausblenden
+Hide examples	Beispiele ausblenden
+Hide from this diagram	In diesem Diagramm ausblenden
+Hide guide	Anleitung ausblenden
+Hide history	Verlauf ausblenden
+Hide record	Eintrag ausblenden
+Hide responsibility & references	Verantwortung und Verweise ausblenden
+Hide this server?	Diesen Server ausblenden?
+Hide this site?	Diese Website ausblenden?
+Hosting	Hosting
+Hosting server details	Details des Hosting-Servers
+Hosting servers	Hosting-Server
+I checked this information	Ich habe diese Angaben geprüft
+I have permission to check these targets and ports	Ich bin berechtigt, diese Ziele und Ports zu prüfen
+IP ADDRESS	IP-ADRESSE
+IP ADDRESS *	IP-ADRESSE *
+IP Address is required. Ports are optional; imported ports become linked services for review.	Eine IP-Adresse ist erforderlich. Ports sind optional und werden als verknüpfte Dienste zur Prüfung importiert.
+ITGLA - IT Resource Workspace	ITGLA - IT-Ressourcen-Arbeitsbereich
+Ignore	Ignorieren
+Ignored	Ignoriert
+Import a table	Tabelle importieren
+Import adds all new listeners as proposals. Existing values change only for selected fields. Cancel changes nothing. Repeated imports retain existing services.	Neue Listener werden als Vorschläge importiert. Bestehende Werte ändern sich nur für ausgewählte Felder. Abbrechen ändert nichts. Bestehende Dienste bleiben beim erneuten Import erhalten.
+Import server collection	Servererfassung importieren
+Import, backup, and demo	Import, Sicherung und Demo
+Import, colleague, ticket or reference	Import, Kollege, Ticket oder Verweis
+Include purpose, notes, document links and sources	Zweck, Notizen, Dokumentlinks und Quellen einschließen
+Information source	Informationsquelle
+Installed: ITGLA 	Installiert: ITGLA 
+Keep the execution steps visible and mark each one complete.	Behalten Sie die Ausführungsschritte im Blick und markieren Sie erledigte Schritte.
+Know what runs where, who can help and what needs attention.	Wissen, was wo läuft, wer helfen kann und was geprüft werden muss.
+LINKED SERVERS	VERKNÜPFTE SERVER
+Last checked	Zuletzt geprüft
+Last verified 	Zuletzt geprüft: 
+Link	Verknüpfen
+Link available	Verknüpfung vorhanden
+Links	Verknüpfungen
+Load a file to configure column mapping	Laden Sie eine Datei, um Spalten zuzuordnen
+Load file	Datei laden
+Local	Lokal
+Locate resource and focus its connections	Ressource finden und Verbindungen fokussieren
+MEDIA	MEDIEN
+Make your first useful connection	Erstellen Sie Ihre erste nützliche Verbindung
+Manage ports, versions and access accounts in Services.	Verwalten Sie Ports, Versionen und Zugangskonten unter Dienste.
+Mark checked	Als geprüft markieren
+Mark stale	Als veraltet markieren
+Media values	Medienwerte
+Missing a server? Add it in the Servers tab first.	Fehlt ein Server? Legen Sie ihn zuerst unter Server an.
+More actions	Weitere Aktionen
+More columns	Weitere Spalten
+More options	Weitere Optionen
+More record details (optional)	Weitere Eintragsdetails (optional)
+Move this server out of your active list. You can restore it from Hidden servers at any time.	Dieser Server wird aus der aktiven Liste entfernt. Sie können ihn unter Ausgeblendete Server jederzeit wiederherstellen.
+Move this site out of your active list. You can restore it from Hidden sites at any time.	Diese Website wird aus der aktiven Liste entfernt. Sie können sie unter Ausgeblendete Websites jederzeit wiederherstellen.
+NAME	NAME
+NAME *	NAME *
+NOTES	NOTIZEN
+Name *	Name *
+Name and URL are required. Map source columns automatically or choose each destination.	Name und URL sind erforderlich. Ordnen Sie Quellspalten automatisch oder einzeln zu.
+Name, IP or port; Enter opens the first match	Name, IP oder Port; Eingabe öffnet den ersten Treffer
+Name, IP, domain, purpose or contact	Name, IP, Domain, Zweck oder Kontakt
+Needs attention	Handlungsbedarf
+New asset type	Neuer Ressourcentyp
+New work	Neue Aufgabe
+Next discovery page	Nächste Ermittlungsseite
+No checklist items. Add the first execution step below.	Keine Checklisteneinträge. Fügen Sie unten den ersten Ausführungsschritt hinzu.
+No connected resources. Add a business, domain, server or service to begin.	Keine verbundenen Ressourcen. Beginnen Sie mit einem Geschäftsbereich, einer Domain, einem Server oder Dienst.
+No date reminders due	Keine Terminerinnerungen fällig
+No hidden servers.	Keine ausgeblendeten Server.
+No hidden sites.	Keine ausgeblendeten Websites.
+No inferred neighbors	Keine abgeleiteten Nachbarn
+No matching assets. Add one, or change your search.	Keine passenden Ressourcen. Fügen Sie eine hinzu oder ändern Sie die Suche.
+No matching observations. Change the filters or select another run.	Keine passenden Beobachtungen. Ändern Sie die Filter oder wählen Sie einen anderen Lauf.
+No matching records.	Keine passenden Einträge.
+No recorded connections. An independent asset is valid.	Keine gespeicherten Verbindungen. Eine unabhängige Ressource ist zulässig.
+No sample value	Kein Beispielwert
+No servers match the current filters.	Keine Server entsprechen den aktuellen Filtern.
+No servers yet. Add a server in the Servers tab, then return to link it here.	Noch keine Server. Legen Sie unter Server einen an und verknüpfen Sie ihn anschließend hier.
+No servers yet. Choose New server or import an Excel/CSV table.	Noch keine Server. Wählen Sie Neuer Server oder importieren Sie eine Excel-/CSV-Tabelle.
+No sites yet. Add one in the panel on the right, or import an Excel/CSV table.	Noch keine Websites. Legen Sie rechts eine an oder importieren Sie eine Excel-/CSV-Tabelle.
+No work matches the current filters.	Keine Aufgaben entsprechen den aktuellen Filtern.
+No work yet. Create a change, task, or renewal to keep the next action visible.	Noch keine Aufgaben. Legen Sie eine Änderung, Aufgabe oder Verlängerung an, um den nächsten Schritt festzuhalten.
+Not applicable	Nicht zutreffend
+Not checked	Nicht geprüft
+Not recorded	Nicht erfasst
+Not yet verified	Noch nicht geprüft
+Notes / responsibility	Notizen / Verantwortung
+Notes and links may contain sensitive information entered manually.	Notizen und Links können manuell eingegebene sensible Informationen enthalten.
+ORIGIN SERVERS	URSPRUNGSSERVER
+OVERVIEW	ÜBERSICHT
+OWNER / DATES	VERANTWORTUNG / TERMINE
+One row per access point. Copy an address or describe its protocol and purpose.	Eine Zeile je Zugangspunkt. Kopieren Sie eine Adresse oder beschreiben Sie Protokoll und Zweck.
+Only assets needing handover review	Nur Ressourcen mit Übergabe-Prüfbedarf
+Only check machines you own or have permission to inspect.	Prüfen Sie nur eigene Maschinen oder solche, für die Sie eine Berechtigung haben.
+Only this and related	Nur diese und verbundene
+Open 	Öffnen: 
+Open demo	Demo öffnen
+Open documentation	Dokumentation öffnen
+Open group	Gruppe öffnen
+Open in browser	Im Browser öffnen
+Open in browser: 	Im Browser öffnen: 
+Open runbook	Betriebsleitfaden öffnen
+Operations	Vorgänge
+Optional proxy, e.g. http://127.0.0.1:5670	Optionaler Proxy, z. B. http://127.0.0.1:5670
+Optional. Blank means not recorded. Enter Unknown or Not applicable explicitly when appropriate.	Optional. Leer bedeutet nicht erfasst. Tragen Sie gegebenenfalls ausdrücklich Unbekannt oder Nicht zutreffend ein.
+Address / host	Adresse / Host
+Technical contact	Technischer Kontakt
+Port	Port
+Version	Version
+Service confirmation	Dienstbestätigung
+Connection	Verbindung
+Domain	Domain
+Expiry	Ablaufdatum
+CDN / proxy	CDN / Proxy
+Handover follow-up	Übergabe-Nachverfolgung
+Add a responsible contact	Verantwortlichen Kontakt ergänzen
+Add purpose or a runbook link	Zweck oder Runbook-Link ergänzen
+Check recorded details	Erfasste Angaben prüfen
+Confirm the proposed service	Vorgeschlagenen Dienst bestätigen

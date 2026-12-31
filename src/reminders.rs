@@ -111,30 +111,35 @@ fn items_at(
                 "{} · {}",
                 a.name,
                 if days < 0 {
-                    format!("recorded expiry {} days ago", -days)
+                    crate::localization::format(
+                        "recorded expiry {} days ago",
+                        &[(-days).to_string()],
+                    )
                 } else if days == 0 {
-                    "expires today".into()
+                    crate::localization::text("expires today")
                 } else {
-                    format!("expires in {days} days")
+                    crate::localization::format("expires in {} days", &[days.to_string()])
                 }
             ),
-            description: format!(
+            description: crate::localization::format(
                 "Due {} · Contact: {} · {}{}",
-                a.expires,
-                if a.owner.is_empty() {
-                    "Not recorded"
-                } else {
-                    &a.owner
-                },
-                state,
-                if state == "Postponed" {
-                    format!(
-                        " until {}",
-                        saved.as_ref().map(|s| s.1.as_str()).unwrap_or_default()
-                    )
-                } else {
-                    String::new()
-                }
+                &[
+                    a.expires.clone(),
+                    if a.owner.is_empty() {
+                        crate::localization::text("Not recorded")
+                    } else {
+                        a.owner.clone()
+                    },
+                    crate::localization::text(state),
+                    if state == "Postponed" {
+                        crate::localization::format(
+                            " until {}",
+                            &[saved.as_ref().map(|s| s.1.clone()).unwrap_or_default()],
+                        )
+                    } else {
+                        String::new()
+                    },
+                ],
             ),
             state: state.into(),
             due: a.expires.clone(),

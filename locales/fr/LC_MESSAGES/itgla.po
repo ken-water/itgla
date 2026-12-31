@@ -1,0 +1,2567 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "     Production     Active"
+msgstr "     Production Active"
+
+msgid " assets have missing or older information. These are documentation checks, not outage alerts."
+msgstr " les actifs comportent des informations manquantes ou plus anciennes. Il s'agit de vérifications de documentation et non d'alertes de panne."
+
+msgid " assets that need review."
+msgstr " actifs qui nécessitent un examen."
+
+msgid " of "
+msgstr " de "
+
+msgid " of 3"
+msgstr " sur 3"
+
+msgid " until {}"
+msgstr " jusqu'au {}"
+
+msgid " · showing first 1000; refine your search"
+msgstr " · montrant les 1000 premiers ; affiner votre recherche"
+
+msgid " · showing first 50; refine your search"
+msgstr " · montrant les 50 premiers ; affiner votre recherche"
+
+msgid "+  New work"
+msgstr "+ Nouvelle œuvre"
+
+msgid "1 - Small"
+msgstr "1 - Petit"
+
+msgid "1. Add or import your Servers.\\n2. Open Services and confirm the proposed SSH service ports.\\n3. Add Domains and connect the relevant servers.\\n4. Use the asset map to review relationships."
+msgstr "1. Ajoutez ou importez vos serveurs.\\n2. Ouvrez Services et confirmez les ports de service SSH proposés.\\n3. Ajoutez des domaines et connectez les serveurs concernés.\\n4. Utilisez la carte des actifs pour examiner les relations."
+
+msgid "2 - Medium"
+msgstr "2 - Moyen"
+
+msgid "3 - Large"
+msgstr "3 - Grand"
+
+msgid "A pending SSH service on port 22 will be created in Services. Review it there before confirming."
+msgstr "Un service SSH en attente sur le port 22 sera créé dans Services. Vérifiez-le ici avant de confirmer."
+
+msgid "ACCESS ACCOUNT (OPTIONAL)"
+msgstr "COMPTE D'ACCÈS (OPTIONNEL)"
+
+msgid "ACCESS ADDRESS"
+msgstr "ADRESSE D'ACCÈS"
+
+msgid "ACTIONS"
+msgstr "ACTIONS"
+
+msgid "ASSETS"
+msgstr "ACTIFS"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Access address"
+msgstr "Adresse d'accès"
+
+msgid "Access address / DNS target"
+msgstr "Adresse d'accès / Cible DNS"
+
+msgid "Access address or DNS target"
+msgstr "Adresse d'accès ou cible DNS"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Activate to change sort direction. Use Fit columns to resize without a pointer."
+msgstr "Activer pour changer le sens du tri. Utilisez Ajuster les colonnes pour redimensionner sans pointeur."
+
+msgid "Activate to open work details."
+msgstr "Activez pour ouvrir les détails du travail."
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Active records"
+msgstr "Enregistrements actifs"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "Add / update relation"
+msgstr "Ajouter/mettre à jour la relation"
+
+msgid "Add a field only when a fact deserves its own sortable column."
+msgstr "Ajoutez un champ uniquement lorsqu'un fait mérite sa propre colonne triable."
+
+msgid "Add a responsible contact"
+msgstr "Ajouter un contact responsable"
+
+msgid "Add a separate service for each port on the same server."
+msgstr "Ajoutez un service distinct pour chaque port sur le même serveur."
+
+msgid "Add a verification or execution step"
+msgstr "Ajouter une étape de vérification ou d'exécution"
+
+msgid "Add all"
+msgstr "Tout ajouter"
+
+msgid "Add asset"
+msgstr "Ajouter un actif"
+
+msgid "Add custom field"
+msgstr "Ajouter un champ personnalisé"
+
+msgid "Add custom media"
+msgstr "Ajouter un média personnalisé"
+
+msgid "Add custom priority"
+msgstr "Ajouter une priorité personnalisée"
+
+msgid "Add env"
+msgstr "Ajouter un environnement"
+
+msgid "Add first server"
+msgstr "Ajouter le premier serveur"
+
+msgid "Add link"
+msgstr "Ajouter un lien"
+
+msgid "Add port"
+msgstr "Ajouter un port"
+
+msgid "Add purpose or a runbook link"
+msgstr "Ajouter un objectif ou un lien vers un runbook"
+
+msgid "Add server"
+msgstr "Ajouter un serveur"
+
+msgid "Add shown"
+msgstr "Ajouter affiché"
+
+msgid "Add site"
+msgstr "Ajouter un site"
+
+msgid "Add status"
+msgstr "Ajouter un statut"
+
+msgid "Add tag"
+msgstr "Ajouter une balise"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Address / host"
+msgstr "Adresse/hôte"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "All current workspace data and settings will be replaced. A recovery copy is saved as backups/pre-restore.db. ITGLA closes after restoring; open it again to load the recovered workspace. Only a full backup from the same database schema is supported."
+msgstr "Toutes les données et paramètres actuels de l'espace de travail seront remplacés. Une copie de récupération est enregistrée sous backups/pre-restore.db. ITGLA se ferme après la restauration ; ouvrez-le à nouveau pour charger l'espace de travail récupéré. Seule une sauvegarde complète à partir du même schéma de base de données est prise en charge."
+
+msgid "All links"
+msgstr "Tous les liens"
+
+msgid "All servers"
+msgstr "Tous les serveurs"
+
+msgid "All states"
+msgstr "Tous les états"
+
+msgid "All status"
+msgstr "Tous les statuts"
+
+msgid "All types"
+msgstr "Tous types"
+
+msgid "Also query certificate transparency (crt.sh)"
+msgstr "Interrogez également la transparence des certificats (crt.sh)"
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "Appearance, import and backup preferences are saved together."
+msgstr "Les préférences d'apparence, d'importation et de sauvegarde sont enregistrées ensemble."
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Archive"
+msgstr "Archives"
+
+msgid "Ascending · Click for descending"
+msgstr "Ascendant · Cliquez pour descendre"
+
+msgid "Asset map"
+msgstr "Carte des actifs"
+
+msgid "Asset type filter"
+msgstr "Filtre de type d'actif"
+
+msgid "Assets"
+msgstr "Actifs"
+
+msgid "Attention"
+msgstr "Attention"
+
+msgid "Authorized check profile"
+msgstr "Profil de chèque autorisé"
+
+msgid "Authorized ports"
+msgstr "Ports autorisés"
+
+msgid "Authorized targets"
+msgstr "Cibles autorisées"
+
+msgid "Auto match"
+msgstr "Correspondance automatique"
+
+msgid "Auto-fit on open"
+msgstr "Ajustement automatique à l'ouverture"
+
+msgid "BACKUPS TO KEEP"
+msgstr "SAUVEGARDES À CONSERVER"
+
+msgid "BUSINESS / SYSTEM (OPTIONAL)"
+msgstr "ENTREPRISE / SYSTÈME (OPTIONNEL)"
+
+msgid "BUSINESSES"
+msgstr "ENTREPRISES"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Back to active"
+msgstr "Retour à l'actif"
+
+msgid "Back to overview"
+msgstr "Retour à l'aperçu"
+
+msgid "Backup"
+msgstr "Sauvegarde"
+
+msgid "Backup and recovery"
+msgstr "Sauvegarde et restauration"
+
+msgid "Backup contact"
+msgstr "Contact de secours"
+
+msgid "Backups"
+msgstr "Sauvegardes"
+
+msgid "Balances to"
+msgstr "Soldes à"
+
+msgid "Blank fields keep the saved account. Enter both fields to replace it. Clipboard history may retain copied secrets."
+msgstr "Les champs vides conservent le compte enregistré. Saisissez les deux champs pour le remplacer. L'historique du Presse-papiers peut conserver les secrets copiés."
+
+msgid "Block"
+msgstr "Bloquer"
+
+msgid "Blocked"
+msgstr "Bloqué"
+
+msgid "Bookmarks"
+msgstr "Signets"
+
+msgid "Boolean"
+msgstr "Booléen"
+
+msgid "Browse"
+msgstr "Parcourir"
+
+msgid "Browse all"
+msgstr "Parcourir tout"
+
+msgid "Browser"
+msgstr "Navigateur"
+
+msgid "Business"
+msgstr "Affaires"
+
+msgid "Business / system"
+msgstr "Métier/système"
+
+msgid "Business context"
+msgstr "Contexte commercial"
+
+msgid "Business details"
+msgstr "Détails de l'entreprise"
+
+msgid "Business filter"
+msgstr "Filtre métier"
+
+msgid "Business name"
+msgstr "Nom commercial"
+
+msgid "Business notes"
+msgstr "Notes commerciales"
+
+msgid "Business or system"
+msgstr "Entreprise ou système"
+
+msgid "Business tags"
+msgstr "Balises commerciales"
+
+msgid "Businesses"
+msgstr "Entreprises"
+
+msgid "CDN / PROXY"
+msgstr "CDN/PROXY"
+
+msgid "CDN / proxy"
+msgstr "CDN/proxy"
+
+msgid "CDN or proxy"
+msgstr "CDN ou proxy"
+
+msgid "CHANNEL"
+msgstr "CANAL"
+
+msgid "CNAME or public address (not the origin)"
+msgstr "CNAME ou adresse publique (pas l'origine)"
+
+msgid "CONNECTIONS"
+msgstr "CONNEXIONS"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Cancel import"
+msgstr "Annuler l'importation"
+
+msgid "Cancel review"
+msgstr "Annuler l'examen"
+
+msgid "Cancelled"
+msgstr "Annulé"
+
+msgid "Cell saved"
+msgstr "Cellule enregistrée"
+
+msgid "Certificate"
+msgstr "Certificat"
+
+msgid "Certificate transparency proxy"
+msgstr "Proxy de transparence du certificat"
+
+msgid "Certificates"
+msgstr "Certificats"
+
+msgid "Change"
+msgstr "Changement"
+
+msgid "Changes appear immediately. Apply to keep them, or Cancel to restore your previous appearance."
+msgstr "Les modifications apparaissent immédiatement. Appliquez pour les conserver, ou Annulez pour restaurer votre apparence précédente."
+
+msgid "Changes save immediately. Unknown legacy protocols are left unspecified."
+msgstr "Les modifications sont enregistrées immédiatement. Les protocoles hérités inconnus ne sont pas spécifiés."
+
+msgid "Check for a new version when you choose. No automatic installation."
+msgstr "Recherchez une nouvelle version lorsque vous le souhaitez. Pas d'installation automatique."
+
+msgid "Check for updates"
+msgstr "Vérifier les mises à jour"
+
+msgid "Check itgla.com for updates once a day"
+msgstr "Consultez itgla.com pour les mises à jour une fois par jour"
+
+msgid "Check recorded details"
+msgstr "Vérifier les détails enregistrés"
+
+msgid "Check server ports"
+msgstr "Vérifier les ports du serveur"
+
+msgid "Checked by"
+msgstr "Vérifié par"
+
+msgid "Checked by (optional)"
+msgstr "Vérifié par (facultatif)"
+
+msgid "Checking..."
+msgstr "Vérification..."
+
+msgid "Checklist"
+msgstr "Liste de contrôle"
+
+msgid "Checklist item added"
+msgstr "Élément de la liste de contrôle ajouté"
+
+msgid "Checklist item deleted"
+msgstr "Élément de la liste de contrôle supprimé"
+
+msgid "Choose a group to explore"
+msgstr "Choisissez un groupe à explorer"
+
+msgid "Choose a table or enter its full path"
+msgstr "Choisissez une table ou saisissez son chemin complet"
+
+msgid "Choose all assets or one business and its saved downstream dependencies. Shared dependencies may be included. Hidden records and saved credentials are excluded. Review before sharing."
+msgstr "Choisissez tous les actifs ou une entreprise et ses dépendances en aval enregistrées. Des dépendances partagées peuvent être incluses. Les enregistrements masqués et les informations d'identification enregistrées sont exclus. Révisez avant de partager."
+
+msgid "Choose all servers that run this service. Save record applies your selection."
+msgstr "Choisissez tous les serveurs qui exécutent ce service. Enregistrer l'enregistrement applique votre sélection."
+
+msgid "Choose an easy starting point. No account needed."
+msgstr "Choisissez un point de départ facile. Aucun compte requis."
+
+msgid "Choose an option and see it here immediately. You can also open Appearance from any tab."
+msgstr "Choisissez une option et voyez-la ici immédiatement. Vous pouvez également ouvrir l'apparence à partir de n'importe quel onglet."
+
+msgid "Choose file"
+msgstr "Choisir un fichier"
+
+msgid "Choose the actual origin servers, independently of DNS or CDN addresses. Save record applies your selection."
+msgstr "Choisissez les serveurs d'origine réels, indépendamment des adresses DNS ou CDN. Enregistrer l'enregistrement applique votre sélection."
+
+msgid "Choose view action"
+msgstr "Choisir l'action d'affichage"
+
+msgid "Clear"
+msgstr "Effacer"
+
+msgid "Clear form"
+msgstr "Effacer le formulaire"
+
+msgid "Clear selection"
+msgstr "Effacer la sélection"
+
+msgid "Click to sort ascending · Numbers sort by value"
+msgstr "Cliquez pour trier par ordre croissant · Les nombres sont triés par valeur"
+
+msgid "Clipboard history may retain copied secrets."
+msgstr "L'historique du Presse-papiers peut conserver les secrets copiés."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Close appearance"
+msgstr "Apparition rapprochée"
+
+msgid "Close details"
+msgstr "Fermer les détails"
+
+msgid "Close editor"
+msgstr "Fermer l'éditeur"
+
+msgid "Close guide"
+msgstr "Fermer le guide"
+
+msgid "Close ports"
+msgstr "Fermer les ports"
+
+msgid "Close search"
+msgstr "Fermer la recherche"
+
+msgid "Cloudflare proxied; zone/account reference"
+msgstr "Cloudflare mandaté ; référence de zone/compte"
+
+msgid "Collapse branch"
+msgstr "Réduire la branche"
+
+msgid "Collapse branch "
+msgstr "Réduire la branche "
+
+msgid "Collected host or listener"
+msgstr "Hôte ou auditeur collecté"
+
+msgid "Color theme"
+msgstr "Thème de couleur"
+
+msgid "Color: "
+msgstr "Couleur : "
+
+msgid "Columns"
+msgstr "Colonnes"
+
+msgid "Comfy"
+msgstr "Confortable"
+
+msgid "Compact"
+msgstr "Compacte"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Confirm and add"
+msgstr "Confirmer et ajouter"
+
+msgid "Confirm and link"
+msgstr "Confirmer et lier"
+
+msgid "Confirm evidence"
+msgstr "Confirmer les preuves"
+
+msgid "Confirm import"
+msgstr "Confirmer l'importation"
+
+msgid "Confirm service"
+msgstr "Confirmer le service"
+
+msgid "Confirm the proposed service"
+msgstr "Confirmer le service proposé"
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
+msgid "Connected assets"
+msgstr "Actifs connectés"
+
+msgid "Connection"
+msgstr "Connexion"
+
+msgid "Connection column "
+msgstr "Colonne de connexion "
+
+msgid "Connections"
+msgstr "Connexions"
+
+msgid "Contact"
+msgstr "Contacter"
+
+msgid "Contains"
+msgstr "Contient"
+
+msgid "Contrast"
+msgstr "Contraste"
+
+msgid "Copied"
+msgstr "Copié"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Copy "
+msgstr "Copier "
+
+msgid "Copy SSH"
+msgstr "Copier SSH"
+
+msgid "Copy SSH command"
+msgstr "Copier la commande SSH"
+
+msgid "Copy SSH command: "
+msgstr "Copier la commande SSH : "
+
+msgid "Copy address"
+msgstr "Copier l'adresse"
+
+msgid "Copy address: "
+msgstr "Copier l'adresse : "
+
+msgid "Copy all displayed rows in this column. Does not change sorting."
+msgstr "Copiez toutes les lignes affichées dans cette colonne. Ne change pas le tri."
+
+msgid "Copy column "
+msgstr "Copier la colonne "
+
+msgid "Copy connection address"
+msgstr "Copier l'adresse de connexion"
+
+msgid "Copy password"
+msgstr "Copier le mot de passe"
+
+msgid "Copy port"
+msgstr "Copier le port"
+
+msgid "Copy row"
+msgstr "Copier la ligne"
+
+msgid "Copy row "
+msgstr "Copier la ligne "
+
+msgid "Copy summary"
+msgstr "Copier le résumé"
+
+msgid "Copy user"
+msgstr "Copier l'utilisateur"
+
+msgid "Create backup now"
+msgstr "Créer une sauvegarde maintenant"
+
+msgid "Create link"
+msgstr "Créer un lien"
+
+msgid "Create new"
+msgstr "Créer un nouveau"
+
+msgid "Create work"
+msgstr "Créer une œuvre"
+
+msgid "Credential storage is available on Windows only. Keep secrets in your password manager on this platform."
+msgstr "Le stockage des informations d'identification est disponible uniquement sous Windows. Gardez des secrets dans votre gestionnaire de mots de passe sur cette plateforme."
+
+msgid "Credentials"
+msgstr "Informations d'identification"
+
+msgid "Custom field added"
+msgstr "Champ personnalisé ajouté"
+
+msgid "Custom fields"
+msgstr "Champs personnalisés"
+
+msgid "Customer platform"
+msgstr "Plateforme client"
+
+msgid "Customer portal"
+msgstr "Portail client"
+
+msgid "DEMO"
+msgstr "DÉMO"
+
+msgid "DESC"
+msgstr "DESC"
+
+msgid "DISPLAY / CUSTOM FIELDS / BACKUPS"
+msgstr "AFFICHAGE / CHAMPS PERSONNALISÉS / SAUVEGARDES"
+
+msgid "DNS / origin"
+msgstr "DNS/origine"
+
+msgid "DNS TARGET / ACCESS ADDRESS"
+msgstr "CIBLE DNS / ADRESSE D'ACCÈS"
+
+msgid "DNS address"
+msgstr "Adresse DNS"
+
+msgid "DNS record"
+msgstr "Enregistrement DNS"
+
+msgid "DOMAIN / HOSTNAME *"
+msgstr "DOMAINE / NOM D'HÔTE *"
+
+msgid "DOMAINS"
+msgstr "DOMAINES"
+
+msgid "DUPLICATE IMPORTS"
+msgstr "IMPORTATIONS EN DOUBLE"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Date reminders: "
+msgstr "Rappels de dates : "
+
+msgid "Default"
+msgstr "Par défaut"
+
+msgid "Default IP address"
+msgstr "Adresse IP par défaut"
+
+msgid "Default environment"
+msgstr "Environnement par défaut"
+
+msgid "Default name (or uses IP)"
+msgstr "Nom par défaut (ou utilise IP)"
+
+msgid "Default ports"
+msgstr "Ports par défaut"
+
+msgid "Default status"
+msgstr "Statut par défaut"
+
+msgid "Default tags"
+msgstr "Balises par défaut"
+
+msgid "Defaults for empty or missing columns"
+msgstr "Valeurs par défaut pour les colonnes vides ou manquantes"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Demo reset"
+msgstr "Réinitialisation de la démo"
+
+msgid "Demo workspace"
+msgstr "Espace de travail de démonstration"
+
+msgid "Demo workspace opened; real data is untouched"
+msgstr "Espace de travail de démonstration ouvert ; les données réelles sont intactes"
+
+msgid "Dependencies"
+msgstr "Dépendances"
+
+msgid "Depends on"
+msgstr "Dépend de"
+
+msgid "Depth 1"
+msgstr "Profondeur 1"
+
+msgid "Depth 2"
+msgstr "Profondeur 2"
+
+msgid "Descending · Click for ascending"
+msgstr "Décroissant · Cliquez pour ascendant"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Deutsch"
+msgstr "Allemand"
+
+msgid "Development"
+msgstr "Développement"
+
+msgid "Discover"
+msgstr "Découvrir"
+
+msgid "Discover from URL"
+msgstr "Découvrir à partir d'une URL"
+
+msgid "Discovery URL"
+msgstr "URL de découverte"
+
+msgid "Discovery inbox"
+msgstr "Boîte de réception de découverte"
+
+msgid "Discovery progress"
+msgstr "Avancement de la découverte"
+
+msgid "Discovery run"
+msgstr "Exécution de découverte"
+
+msgid "Discovery status filter"
+msgstr "Filtre d'état de découverte"
+
+msgid "Discovery type filter"
+msgstr "Filtre de type découverte"
+
+msgid "Documentation"
+msgstr "Documentation"
+
+msgid "Documentation URL"
+msgstr "URL de la documentation"
+
+msgid "Documentation availability"
+msgstr "Disponibilité de la documentation"
+
+msgid "Domain"
+msgstr "Domaine"
+
+msgid "Domain / Subdomain"
+msgstr "Domaine / Sous-domaine"
+
+msgid "Domain details"
+msgstr "Détails du domaine"
+
+msgid "Domain registrar"
+msgstr "Bureau d'enregistrement de domaine"
+
+msgid "Domain, address or evidence"
+msgstr "Domaine, adresse ou preuve"
+
+msgid "Domains"
+msgstr "Domaines"
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "Download the verified package here, then install and restart ITGLA."
+msgstr "Téléchargez le package vérifié ici, puis installez et redémarrez ITGLA."
+
+msgid "Download update"
+msgstr "Télécharger la mise à jour"
+
+msgid "Downloading..."
+msgstr "Téléchargement..."
+
+msgid "Drag empty space to pan. Select a resource to trace its connections."
+msgstr "Faites glisser l'espace vide vers le panoramique. Sélectionnez une ressource pour tracer ses connexions."
+
+msgid "Due"
+msgstr "Due"
+
+msgid "Due date"
+msgstr "Date d'échéance"
+
+msgid "Due date or window"
+msgstr "Date ou fenêtre d'échéance"
+
+msgid "Due soon"
+msgstr "Bientôt attendu"
+
+msgid "Due today"
+msgstr "À rendre aujourd'hui"
+
+msgid "Due {} · Contact: {} · {}{}"
+msgstr "À payer {} · Contact : {} · {}{}"
+
+msgid "Duplicate imports"
+msgstr "Importations en double"
+
+msgid "ENVIRONMENT"
+msgstr "ENVIRONNEMENT"
+
+msgid "ENVIRONMENT *"
+msgstr "ENVIRONNEMENT*"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Edit "
+msgstr "Modifier "
+
+msgid "Edit access account (optional)"
+msgstr "Modifier le compte d'accès (facultatif)"
+
+msgid "Edit business"
+msgstr "Modifier l'entreprise"
+
+msgid "Edit cell"
+msgstr "Modifier la cellule"
+
+msgid "Edit domain"
+msgstr "Modifier le domaine"
+
+msgid "Edit port"
+msgstr "Modifier le port"
+
+msgid "Edit port: "
+msgstr "Modifier le port : "
+
+msgid "Edit record"
+msgstr "Modifier l'enregistrement"
+
+msgid "Edit relationship "
+msgstr "Modifier la relation "
+
+msgid "Edit server"
+msgstr "Modifier le serveur"
+
+msgid "Edit service"
+msgstr "Modifier le service"
+
+msgid "Edit service relationships"
+msgstr "Modifier les relations de service"
+
+msgid "Edit site"
+msgstr "Modifier le site"
+
+msgid "English"
+msgstr "Anglais"
+
+msgid "Enter a public URL, review discovered domains and pages, then confirm what to add."
+msgstr "Entrez une URL publique, examinez les domaines et les pages découverts, puis confirmez ce que vous souhaitez ajouter."
+
+msgid "Environment"
+msgstr "Environnement"
+
+msgid "Environment and Status stay consistent in editors and imports. Tags remain flexible suggestions."
+msgstr "L'environnement et le statut restent cohérents dans les éditeurs et les importations. Les balises restent des suggestions flexibles."
+
+msgid "Error"
+msgstr "Erreur"
+
+msgid "Every visible asset has a contact, purpose or runbook, and a recent check."
+msgstr "Chaque actif visible a un contact, un objectif ou un runbook et une vérification récente."
+
+msgid "Existing asset for "
+msgstr "Actif existant pour "
+
+msgid "Exit demo"
+msgstr "Quitter la démo"
+
+msgid "Exit sample"
+msgstr "Exemple de sortie"
+
+msgid "Expand branch"
+msgstr "Développer la branche"
+
+msgid "Expand branch "
+msgstr "Développer la branche "
+
+msgid "Expand branch / neighbors"
+msgstr "Développer la branche / les voisins"
+
+msgid "Expires"
+msgstr "Expire"
+
+msgid "Expiry"
+msgstr "Expiration"
+
+msgid "Expiry date YYYY-MM-DD"
+msgstr "Date d'expiration AAAA-MM-JJ"
+
+msgid "Explore a complete sample workspace and asset map. Your own data stays untouched."
+msgstr "Explorez un exemple complet d'espace de travail et de carte des actifs. Vos propres données restent intactes."
+
+msgid "Explore demo"
+msgstr "Explorer la démo"
+
+msgid "Export"
+msgstr "Exporter"
+
+msgid "Export CSV"
+msgstr "Exporter au format CSV"
+
+msgid "Export handover"
+msgstr "Transfert d'exportation"
+
+msgid "Export summary"
+msgstr "Résumé de l'exportation"
+
+msgid "External reference"
+msgstr "Référence externe"
+
+msgid "Fails over to"
+msgstr "Bascule vers"
+
+msgid "Fictional demo. Your real data is unchanged."
+msgstr "Démo fictive. Vos données réelles restent inchangées."
+
+msgid "Field name"
+msgstr "Nom du champ"
+
+msgid "Field type"
+msgstr "Type de champ"
+
+msgid "Filter all assets"
+msgstr "Filtrer tous les actifs"
+
+msgid "Filter by "
+msgstr "Filtrer par "
+
+msgid "Filter tags"
+msgstr "Balises de filtre"
+
+msgid "Find a resource across the workspace"
+msgstr "Rechercher une ressource dans l'espace de travail"
+
+msgid "Find a resource and understand its context."
+msgstr "Trouver une ressource et comprendre son contexte."
+
+msgid "Find an asset"
+msgstr "Trouver un actif"
+
+msgid "Find public pages, DNS records, certificate names and sitemap links. Review findings before adding assets."
+msgstr "Recherchez des pages publiques, des enregistrements DNS, des noms de certificats et des liens vers le plan du site. Examinez les résultats avant d’ajouter des actifs."
+
+msgid "Fit columns"
+msgstr "Ajuster les colonnes"
+
+msgid "Focus"
+msgstr "Mise au point"
+
+msgid "Focus connections"
+msgstr "Connexions de mise au point"
+
+msgid "From"
+msgstr "De"
+
+msgid "Full backup"
+msgstr "Sauvegarde complète"
+
+msgid "Full backups include sensitive data; store them securely. Windows credentials remain tied to your Windows profile. Preview handover documents before saving. Notes and document links are optional; saved credential fields are excluded."
+msgstr "Les sauvegardes complètes incluent des données sensibles ; rangez-les en toute sécurité. Les informations d'identification Windows restent liées à votre profil Windows. Prévisualisez les documents de transfert avant de les enregistrer. Les notes et les liens vers les documents sont facultatifs ; les champs d’informations d’identification enregistrés sont exclus."
+
+msgid "Getting started"
+msgstr "Mise en route"
+
+msgid "Guide"
+msgstr "Guide"
+
+msgid "HOSTING SERVERS"
+msgstr "SERVEURS D'HÉBERGEMENT"
+
+msgid "HTTP evidence"
+msgstr "Preuve HTTP"
+
+msgid "HTTP headers"
+msgstr "En-têtes HTTP"
+
+msgid "HTTPS headers and certificate validation"
+msgstr "En-têtes HTTPS et validation des certificats"
+
+msgid "Handover"
+msgstr "Transfert"
+
+msgid "Handover follow-up"
+msgstr "Suivi de la remise"
+
+msgid "Handover summary"
+msgstr "Récapitulatif du transfert"
+
+msgid "Help"
+msgstr "Aide"
+
+msgid "Hidden"
+msgstr "Caché"
+
+msgid "Hidden ("
+msgstr "Caché ("
+
+msgid "Hidden bookmarks"
+msgstr "Signets cachés"
+
+msgid "Hidden records"
+msgstr "Enregistrements masqués"
+
+msgid "Hidden records are kept here. Choose Restore to return one to the active list."
+msgstr "Les enregistrements cachés sont conservés ici. Choisissez Restaurer pour en remettre un dans la liste active."
+
+msgid "Hidden servers"
+msgstr "Serveurs cachés"
+
+msgid "Hidden sites"
+msgstr "Sites cachés"
+
+msgid "Hide"
+msgstr "Masquer"
+
+msgid "Hide business"
+msgstr "Masquer les affaires"
+
+msgid "Hide discovery"
+msgstr "Masquer la découverte"
+
+msgid "Hide evidence"
+msgstr "Masquer les preuves"
+
+msgid "Hide examples"
+msgstr "Masquer les exemples"
+
+msgid "Hide from this diagram"
+msgstr "Masquer de ce diagramme"
+
+msgid "Hide guide"
+msgstr "Masquer le guide"
+
+msgid "Hide history"
+msgstr "Masquer l'historique"
+
+msgid "Hide record"
+msgstr "Masquer l'enregistrement"
+
+msgid "Hide responsibility & references"
+msgstr "Masquer la responsabilité et les références"
+
+msgid "Hide this server?"
+msgstr "Masquer ce serveur ?"
+
+msgid "Hide this site?"
+msgstr "Masquer ce site ?"
+
+msgid "History"
+msgstr "Historique"
+
+msgid "Hosted on"
+msgstr "Hébergé sur"
+
+msgid "Hosting"
+msgstr "Hébergement"
+
+msgid "Hosting server details"
+msgstr "Détails du serveur d'hébergement"
+
+msgid "Hosting servers"
+msgstr "Serveurs d'hébergement"
+
+msgid "I checked this information"
+msgstr "J'ai vérifié ces informations"
+
+msgid "I have permission to check these targets and ports"
+msgstr "J'ai l'autorisation de vérifier ces cibles et ces ports"
+
+msgid "IP ADDRESS"
+msgstr "ADRESSE IP"
+
+msgid "IP ADDRESS *"
+msgstr "ADRESSE IP*"
+
+msgid "IP Address"
+msgstr "Adresse IP"
+
+msgid "IP Address is required. Ports are optional; imported ports become linked services for review."
+msgstr "L'adresse IP est requise. Les ports sont facultatifs ; les ports importés deviennent des services liés pour examen."
+
+msgid "IP address"
+msgstr "Adresse IP"
+
+msgid "ITGLA - IT Resource Workspace"
+msgstr "ITGLA - Espace de travail des ressources informatiques"
+
+msgid "Ignore"
+msgstr "Ignorer"
+
+msgid "Ignored"
+msgstr "Ignoré"
+
+msgid "Ignored impacts restored for review"
+msgstr "Impacts ignorés restaurés pour examen"
+
+msgid "Impact added to scope"
+msgstr "Impact ajouté au périmètre"
+
+msgid "Impact reviewed and ignored"
+msgstr "Impact examiné et ignoré"
+
+msgid "Import"
+msgstr "Importer"
+
+msgid "Import a table"
+msgstr "Importer un tableau"
+
+msgid "Import adds all new listeners as proposals. Existing values change only for selected fields. Cancel changes nothing. Repeated imports retain existing services."
+msgstr "L'importation ajoute tous les nouveaux auditeurs en tant que propositions. Les valeurs existantes changent uniquement pour les champs sélectionnés. Annuler ne change rien. Les importations répétées conservent les services existants."
+
+msgid "Import server collection"
+msgstr "Importer la collection du serveur"
+
+msgid "Import servers"
+msgstr "Serveurs d'importation"
+
+msgid "Import sites"
+msgstr "Sites d'importation"
+
+msgid "Import table"
+msgstr "Tableau d'importation"
+
+msgid "Import, backup, and demo"
+msgstr "Importation, sauvegarde et démo"
+
+msgid "Import, colleague, ticket or reference"
+msgstr "Importation, collègue, ticket ou référence"
+
+msgid "In progress"
+msgstr "En cours"
+
+msgid "Inbox"
+msgstr "Boîte de réception"
+
+msgid "Incident"
+msgstr "Incident"
+
+msgid "Include purpose, notes, document links and sources"
+msgstr "Inclure l'objectif, les notes, les liens vers les documents et les sources"
+
+msgid "Information source"
+msgstr "Source d'informations"
+
+msgid "Install and restart"
+msgstr "Installer et redémarrer"
+
+msgid "Installed: ITGLA "
+msgstr "Installé : ITGLA "
+
+msgid "Keep the execution steps visible and mark each one complete."
+msgstr "Gardez les étapes d'exécution visibles et marquez chacune d'elles comme terminée."
+
+msgid "Know what runs where, who can help and what needs attention."
+msgstr "Sachez ce qui se passe où, qui peut aider et ce qui nécessite votre attention."
+
+msgid "LAUNCH@"
+msgstr "LANCEMENT@"
+
+msgid "LINKED SERVERS"
+msgstr "SERVEURS LIÉS"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Language changes are saved immediately."
+msgstr "Les changements de langue sont enregistrés immédiatement."
+
+msgid "Large"
+msgstr "Grand"
+
+msgid "Last checked"
+msgstr "Dernière vérification"
+
+msgid "Last verified"
+msgstr "Dernière vérification"
+
+msgid "Last verified "
+msgstr "Dernière vérification "
+
+msgid "Later"
+msgstr "Plus tard"
+
+msgid "Launch"
+msgstr "Lancement"
+
+msgid "Link"
+msgstr "Lien"
+
+msgid "Link available"
+msgstr "Lien disponible"
+
+msgid "Links"
+msgstr "Liens"
+
+msgid "Load a file to configure column mapping"
+msgstr "Charger un fichier pour configurer le mappage des colonnes"
+
+msgid "Load file"
+msgstr "Charger le fichier"
+
+msgid "Loading..."
+msgstr "Chargement..."
+
+msgid "Local"
+msgstr "Locale"
+
+msgid "Locate resource and focus its connections"
+msgstr "Localiser la ressource et concentrer ses connexions"
+
+msgid "MEDIA"
+msgstr "MÉDIAS"
+
+msgid "Maintenance"
+msgstr "Entretien"
+
+msgid "Make your first useful connection"
+msgstr "Établissez votre première connexion utile"
+
+msgid "Manage ports, versions and access accounts in Services."
+msgstr "Gérer les ports, les versions et les comptes d'accès dans les Services."
+
+msgid "Managed choice added"
+msgstr "Choix géré ajouté"
+
+msgid "Managed choices"
+msgstr "Choix gérés"
+
+msgid "Mark checked"
+msgstr "Marque cochée"
+
+msgid "Mark stale"
+msgstr "Marque périmée"
+
+msgid "Media values"
+msgstr "Valeurs des médias"
+
+msgid "Medium"
+msgstr "Moyen"
+
+msgid "Migration"
+msgstr "Migrations"
+
+msgid "Missing a server? Add it in the Servers tab first."
+msgstr "Il manque un serveur ? Ajoutez-le d'abord dans l'onglet Serveurs."
+
+msgid "More actions"
+msgstr "Plus d'actions"
+
+msgid "More columns"
+msgstr "Plus de colonnes"
+
+msgid "More options"
+msgstr "Plus d'options"
+
+msgid "More record details (optional)"
+msgstr "Plus de détails sur l'enregistrement (facultatif)"
+
+msgid "Move this server out of your active list. You can restore it from Hidden servers at any time."
+msgstr "Retirez ce serveur de votre liste active. Vous pouvez le restaurer à partir des serveurs cachés à tout moment."
+
+msgid "Move this site out of your active list. You can restore it from Hidden sites at any time."
+msgstr "Déplacez ce site hors de votre liste active. Vous pouvez le restaurer à partir des sites cachés à tout moment."
+
+msgid "NAME"
+msgstr "NOM"
+
+msgid "NAME *"
+msgstr "NOM *"
+
+msgid "NOTES"
+msgstr "REMARQUES"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Name *"
+msgstr "Nom *"
+
+msgid "Name and URL are required. Map source columns automatically or choose each destination."
+msgstr "Le nom et l'URL sont requis. Mappez automatiquement les colonnes source ou choisissez chaque destination."
+
+msgid "Name, IP or port; Enter opens the first match"
+msgstr "Nom, IP ou port ; Enter ouvre le premier match"
+
+msgid "Name, IP, domain, purpose or contact"
+msgstr "Nom, IP, domaine, finalité ou contact"
+
+msgid "Needs attention"
+msgstr "Nécessite une attention particulière"
+
+msgid "Needs review"
+msgstr "Révision nécessaire"
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "New asset type"
+msgstr "Nouveau type d'actif"
+
+msgid "New business"
+msgstr "Nouvelle affaire"
+
+msgid "New environment"
+msgstr "Nouvel environnement"
+
+msgid "New server"
+msgstr "Nouveau serveur"
+
+msgid "New site"
+msgstr "Nouveau site"
+
+msgid "New status"
+msgstr "Nouveau statut"
+
+msgid "New work"
+msgstr "Nouveaux travaux"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "Next discovery page"
+msgstr "Page de découverte suivante"
+
+msgid "No"
+msgstr "Non"
+
+msgid "No checklist items. Add the first execution step below."
+msgstr "Aucun élément de la liste de contrôle. Ajoutez la première étape d'exécution ci-dessous."
+
+msgid "No connected resources. Add a business, domain, server or service to begin."
+msgstr "Aucune ressource connectée. Ajoutez une entreprise, un domaine, un serveur ou un service pour commencer."
+
+msgid "No date reminders due"
+msgstr "Aucun rappel de date dû"
+
+msgid "No hidden servers."
+msgstr "Pas de serveurs cachés."
+
+msgid "No hidden sites."
+msgstr "Aucun site caché."
+
+msgid "No inferred neighbors"
+msgstr "Aucun voisin déduit"
+
+msgid "No matches"
+msgstr "Aucune correspondance"
+
+msgid "No matching assets. Add one, or change your search."
+msgstr "Aucun actif correspondant. Ajoutez-en un ou modifiez votre recherche."
+
+msgid "No matching observations. Change the filters or select another run."
+msgstr "Aucune observation correspondante. Modifiez les filtres ou sélectionnez une autre exécution."
+
+msgid "No matching records."
+msgstr "Aucun enregistrement correspondant."
+
+msgid "No recorded connections. An independent asset is valid."
+msgstr "Aucune connexion enregistrée. Un actif indépendant est valable."
+
+msgid "No records"
+msgstr "Aucun enregistrement"
+
+msgid "No results"
+msgstr "Aucun résultat"
+
+msgid "No sample value"
+msgstr "Aucune valeur d'échantillon"
+
+msgid "No servers match the current filters."
+msgstr "Aucun serveur ne correspond aux filtres actuels."
+
+msgid "No servers yet. Add a server in the Servers tab, then return to link it here."
+msgstr "Aucun serveur pour l'instant. Ajoutez un serveur dans l'onglet Serveurs, puis revenez le lier ici."
+
+msgid "No servers yet. Choose New server or import an Excel/CSV table."
+msgstr "Aucun serveur pour l'instant. Choisissez Nouveau serveur ou importez un tableau Excel/CSV."
+
+msgid "No sites yet. Add one in the panel on the right, or import an Excel/CSV table."
+msgstr "Aucun site pour l'instant. Ajoutez-en un dans le panneau de droite ou importez un tableau Excel/CSV."
+
+msgid "No work matches the current filters."
+msgstr "Aucune œuvre ne correspond aux filtres actuels."
+
+msgid "No work yet. Create a change, task, or renewal to keep the next action visible."
+msgstr "Pas encore de travaux. Créez un changement, une tâche ou un renouvellement pour garder la prochaine action visible."
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "Not applicable"
+msgstr "Non applicable"
+
+msgid "Not checked"
+msgstr "Non coché"
+
+msgid "Not recorded"
+msgstr "Non enregistré"
+
+msgid "Not yet verified"
+msgstr "Pas encore vérifié"
+
+msgid "Notes"
+msgstr "Remarques"
+
+msgid "Notes / responsibility"
+msgstr "Notes / responsabilité"
+
+msgid "Notes and links may contain sensitive information entered manually."
+msgstr "Les notes et les liens peuvent contenir des informations sensibles saisies manuellement."
+
+msgid "Number"
+msgstr "Numéro"
+
+msgid "ORIGIN SERVERS"
+msgstr "SERVEURS D'ORIGINE"
+
+msgid "OVERVIEW"
+msgstr "APERÇU"
+
+msgid "OWNER / DATES"
+msgstr "PROPRIÉTAIRE / DATES"
+
+msgid "Offline"
+msgstr "Hors ligne"
+
+msgid "One row per access point. Copy an address or describe its protocol and purpose."
+msgstr "Une ligne par point d'accès. Copiez une adresse ou décrivez son protocole et son objectif."
+
+msgid "Online"
+msgstr "En ligne"
+
+msgid "Only assets needing handover review"
+msgstr "Seuls les actifs nécessitant un examen de transfert"
+
+msgid "Only check machines you own or have permission to inspect."
+msgstr "Vérifiez uniquement les machines que vous possédez ou que vous êtes autorisé à inspecter."
+
+msgid "Only this and related"
+msgstr "Uniquement ceci et les"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Open "
+msgstr "Ouvrir "
+
+msgid "Open SSH terminal"
+msgstr "Ouvrir le terminal SSH"
+
+msgid "Open demo"
+msgstr "Démo ouverte"
+
+msgid "Open demo workspace"
+msgstr "Ouvrir l'espace de travail de démonstration"
+
+msgid "Open documentation"
+msgstr "Ouvrir la documentation"
+
+msgid "Open group"
+msgstr "Groupe ouvert"
+
+msgid "Open in browser"
+msgstr "Ouvrir dans le navigateur"
+
+msgid "Open in browser: "
+msgstr "Ouvrir dans le navigateur : "
+
+msgid "Open installer"
+msgstr "Ouvrir le programme d'installation"
+
+msgid "Open runbook"
+msgstr "Ouvrir le runbook"
+
+msgid "Open sample data"
+msgstr "Ouvrir des exemples de données"
+
+msgid "Opening operations console. Python 3.10+ and OpenSSH are required."
+msgstr "Ouverture de la console. Python 3.10+ et OpenSSH sont nécessaires."
+
+msgid "Operations"
+msgstr "Exploitation"
+
+msgid "Operations could not start. Install Python 3.10+ and OpenSSH."
+msgstr "Impossible de démarrer la console. Installez Python 3.10+ et OpenSSH."
+
+msgid "Operations require a saved local workspace."
+msgstr "L’exploitation nécessite un espace de travail local enregistré."
+
+msgid "Optional"
+msgstr "Facultatif"
+
+msgid "Optional proxy, e.g. http://127.0.0.1:5670"
+msgstr "Proxy facultatif, par ex. http://127.0.0.1:5670"
+
+msgid "Optional. Blank means not recorded. Enter Unknown or Not applicable explicitly when appropriate."
+msgstr "Facultatif. Blanc signifie non enregistré. Entrez Inconnu ou Non applicable explicitement, le cas échéant."
+
+msgid "Origin on"
+msgstr "Origine sur"
+
+msgid "Origin servers"
+msgstr "Serveurs d'origine"
+
+msgid "Overdue"
+msgstr "En retard"
+
+msgid "Overview"
+msgstr "Aperçu"
+
+msgid "Owner"
+msgstr "Propriétaire"
+
+msgid "Ownership"
+msgstr "Propriété"
+
+msgid "Owns"
+msgstr "Possède"
+
+msgid "P0–P3 are the defaults. Custom priorities use the same color system."
+msgstr "P0 à P3 sont les valeurs par défaut. Les priorités personnalisées utilisent le même système de couleurs."
+
+msgid "PARENT DOMAIN / REGISTRAR"
+msgstr "DOMAINE PARENT / REGISTRAIRE"
+
+msgid "PORT"
+msgstr "PORT"
+
+msgid "PORTS"
+msgstr "PORTS"
+
+msgid "POTENTIAL IMPACT · REVIEW BEFORE READY"
+msgstr "IMPACT POTENTIEL · EXAMEN AVANT PRÊT"
+
+msgid "POTENTIAL IMPACT · SHOWING UP TO 50 · REVIEW BEFORE READY"
+msgstr "IMPACT POTENTIEL · MONTRANT JUSQU'À 50 · EXAMEN AVANT PRÊT"
+
+msgid "PRIORITY"
+msgstr "PRIORITÉ"
+
+msgid "PROJECT"
+msgstr "PROJET"
+
+msgid "PROJECTS"
+msgstr "PROJETS"
+
+msgid "PROTOCOL / APPLICATION"
+msgstr "PROTOCOLE / APPLICATION"
+
+msgid "PUBLISH@"
+msgstr "PUBLIER@"
+
+msgid "PUBLISH@  ·  MEDIA  ·  CHANNEL"
+msgstr "PUBLIER@ · MÉDIA · CANAL"
+
+msgid "PURPOSE"
+msgstr "OBJECTIF"
+
+msgid "Page down"
+msgstr "Page suivante"
+
+msgid "Page up"
+msgstr "Page précédente"
+
+msgid "Parent domain"
+msgstr "Domaine parent"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Pending confirmation. Check the port, protocol and hosting server, then choose Confirm service."
+msgstr "En attente de confirmation. Vérifiez le port, le protocole et le serveur d'hébergement, puis choisissez Confirmer le service."
+
+msgid "Pending confirmation. Choose Edit to check and confirm this service."
+msgstr "En attente de confirmation. Choisissez Modifier pour vérifier et confirmer ce service."
+
+msgid "Person, team or contact reference"
+msgstr "Référence de la personne, de l'équipe ou du contact"
+
+msgid "Planned"
+msgstr "Prévu"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Port *"
+msgstr "Port*"
+
+msgid "Port / protocol / transport"
+msgstr "Port / protocole / transport"
+
+msgid "Port address"
+msgstr "Adresse du port"
+
+msgid "Port number"
+msgstr "Numéro de port"
+
+msgid "Port protocol"
+msgstr "Protocole de port"
+
+msgid "Port purpose"
+msgstr "Objectif du port"
+
+msgid "Port transport"
+msgstr "Transports portuaires"
+
+msgid "Ports"
+msgstr "Ports"
+
+msgid "Postponed"
+msgstr "Reporté"
+
+msgid "Potential impact: "
+msgstr "Impact potentiel : "
+
+msgid "Prefer to start manually? Add a server or import your existing spreadsheet below."
+msgstr "Vous préférez démarrer manuellement ? Ajoutez un serveur ou importez votre feuille de calcul existante ci-dessous."
+
+msgid "Preferences saved"
+msgstr "Préférences enregistrées"
+
+msgid "Prepare for a handover"
+msgstr "Préparer un transfert"
+
+msgid "Press Space to copy. Press Enter to edit."
+msgstr "Appuyez sur Espace pour copier. Appuyez sur Entrée pour modifier."
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Preview only · not saved yet."
+msgstr "Aperçu uniquement · pas encore enregistré."
+
+msgid "Preview only · save settings to keep your choices."
+msgstr "Aperçu uniquement · enregistrez les paramètres pour conserver vos choix."
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Previous discovery page"
+msgstr "Page de découverte précédente"
+
+msgid "Priority"
+msgstr "Priorité"
+
+msgid "Priority values"
+msgstr "Valeurs prioritaires"
+
+msgid "Production"
+msgstr "Réalisation"
+
+msgid "Production, staging, Unknown..."
+msgstr "Production, mise en scène, Inconnu..."
+
+msgid "Projects"
+msgstr "Projets"
+
+msgid "Protected for this Windows user. Device/profile changes require re-entering credentials. Metadata and notes are not encrypted."
+msgstr "Protégé pour cet utilisateur Windows. Les modifications de périphérique/profil nécessitent la nouvelle saisie des informations d’identification. Les métadonnées et les notes ne sont pas cryptées."
+
+msgid "Protocol"
+msgstr "Protocole"
+
+msgid "Protocol / application"
+msgstr "Protocole/application"
+
+msgid "Provider, Region, Owner…"
+msgstr "Fournisseur, Région, Propriétaire…"
+
+msgid "Public API gateway"
+msgstr "Passerelle API publique"
+
+msgid "Public or private network. Select exact IPs, names or a small CIDR. Maximum 64 targets, 16 ports and 256 checks. Read-only TCP connections; no login or software identification."
+msgstr "Réseau public ou privé. Sélectionnez des adresses IP exactes, des noms ou un petit CIDR. Maximum 64 cibles, 16 ports et 256 contrôles. Connexions TCP en lecture seule ; pas de connexion ni d'identification du logiciel."
+
+msgid "Purpose"
+msgstr "Objectif"
+
+msgid "Purpose & notes"
+msgstr "Objectif et remarques"
+
+msgid "Purpose not recorded"
+msgstr "Finalité non enregistrée"
+
+msgid "Purpose, e.g. administrator login or read replica"
+msgstr "Objectif, par ex. connexion administrateur ou réplique en lecture"
+
+msgid "Query certificate transparency"
+msgstr "Transparence du certificat de requête"
+
+msgid "REGISTERED / EXPIRES (YYYY-MM-DD)"
+msgstr "ENREGISTRÉ / EXPIRE (AAAA-MM-JJ)"
+
+msgid "REMINDERS"
+msgstr "RAPPELS"
+
+msgid "RESOURCES"
+msgstr "RESSOURCES"
+
+msgid "Ready"
+msgstr "Prêt"
+
+msgid "Ready for review"
+msgstr "Prêt pour la révision"
+
+msgid "Recently checked"
+msgstr "Récemment vérifié"
+
+msgid "Record a domain expiry date, or add a dated check in Work. Missing dates are never guessed."
+msgstr "Enregistrez une date d'expiration de domaine, ou ajoutez un chèque daté dans Work. Les dates manquantes ne sont jamais devinées."
+
+msgid "Record visibility"
+msgstr "Visibilité des enregistrements"
+
+msgid "Recorded dates and manual checks. Reminders update while ITGLA is open; no alerts when closed."
+msgstr "Dates enregistrées et contrôles manuels. Mise à jour des rappels pendant qu'ITGLA est ouvert ; aucune alerte à la fermeture."
+
+msgid "Refresh"
+msgstr "Actualiser"
+
+msgid "Registered"
+msgstr "Enregistré"
+
+msgid "Registrar"
+msgstr "Greffier"
+
+msgid "Registration date YYYY-MM-DD"
+msgstr "Date d'inscription AAAA-MM-JJ"
+
+msgid "Related to"
+msgstr "Lié à"
+
+msgid "Relation notes"
+msgstr "Notes relatives aux relations"
+
+msgid "Relationship"
+msgstr "Relation"
+
+msgid "Relationship notes"
+msgstr "Notes sur les relations"
+
+msgid "Relationship notes (optional)"
+msgstr "Notes sur les relations (facultatif)"
+
+msgid "Relationship source"
+msgstr "Source de la relation"
+
+msgid "Relationship target"
+msgstr "Cible relationnelle"
+
+msgid "Relationship type"
+msgstr "Type de relation"
+
+msgid "Relationships"
+msgstr "Relations"
+
+msgid "Reminder status filter"
+msgstr "Filtre d'état des rappels"
+
+msgid "Reminders"
+msgstr "Rappels"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Remove link"
+msgstr "Supprimer le lien"
+
+msgid "Remove port: "
+msgstr "Supprimer le port : "
+
+msgid "Remove relation"
+msgstr "Supprimer la relation"
+
+msgid "Remove saved account on save"
+msgstr "Supprimer le compte enregistré lors de l'enregistrement"
+
+msgid "Renew production API certificate"
+msgstr "Renouveler le certificat API de production"
+
+msgid "Renewal"
+msgstr "Renouvellement"
+
+msgid "Reopen"
+msgstr "Réouverture"
+
+msgid "Replace this existing name with the observed name"
+msgstr "Remplacer ce nom existant par le nom observé"
+
+msgid "Replace this existing version when a version was observed"
+msgstr "Remplacer cette version existante lorsqu'une version a été observée"
+
+msgid "Replace this workspace?"
+msgstr "Remplacer cet espace de travail ?"
+
+msgid "Replicates to"
+msgstr "Réplique vers"
+
+msgid "Reporting is optional. Sends a random ID, versions, platform and update actions; never assets or credentials. Disabling clears unsent reports. Verified download, installer launch and new-version startup are counted separately."
+msgstr "La déclaration est facultative. Envoie un identifiant aléatoire, des versions, une plate-forme et des actions de mise à jour ; jamais d’actifs ou d’informations d’identification. La désactivation efface les rapports non envoyés. Le téléchargement vérifié, le lancement du programme d'installation et le démarrage d'une nouvelle version sont comptés séparément."
+
+msgid "Required"
+msgstr "Obligatoire"
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Reset demo"
+msgstr "Réinitialiser la démo"
+
+msgid "Reset ignored "
+msgstr "Réinitialisation ignorée "
+
+msgid "Reset view"
+msgstr "Réinitialiser la vue"
+
+msgid "Resize column "
+msgstr "Redimensionner la colonne "
+
+msgid "Resolves to"
+msgstr "Décide de"
+
+msgid "Resource environment"
+msgstr "Environnement de ressources"
+
+msgid "Responsibility & references"
+msgstr "Responsabilité & références"
+
+msgid "Responsibility & references (optional)"
+msgstr "Responsabilité et références (facultatif)"
+
+msgid "Restore"
+msgstr "Restaurer"
+
+msgid "Restore and close"
+msgstr "Restaurer et fermer"
+
+msgid "Restore backup"
+msgstr "Restaurer la sauvegarde"
+
+msgid "Restore branch"
+msgstr "Restaurer la branche"
+
+msgid "Restore business"
+msgstr "Restaurer l'activité"
+
+msgid "Restore hidden resource or expand branch"
+msgstr "Restaurer la ressource cachée ou développer la branche"
+
+msgid "Results: "
+msgstr "Résultats : "
+
+msgid "Resume"
+msgstr "Reprendre"
+
+msgid "Retired"
+msgstr "Retraité"
+
+msgid "Retry"
+msgstr "Réessayer"
+
+msgid "Retry URL"
+msgstr "Réessayer l'URL"
+
+msgid "Returned to your workspace"
+msgstr "Retourné à votre espace de travail"
+
+msgid "Reveal"
+msgstr "Révéler"
+
+msgid "Review"
+msgstr "Révision"
+
+msgid "Review "
+msgstr "Révision "
+
+msgid "Review again"
+msgstr "Revoir à nouveau"
+
+msgid "Review all handover gaps"
+msgstr "Examiner toutes les lacunes de transfert"
+
+msgid "Review recorded expiry"
+msgstr "Examen de l'expiration enregistrée"
+
+msgid "Review server collection"
+msgstr "Revoir la collection du serveur"
+
+msgid "Review the project, server, and resource scope below"
+msgstr "Examinez la portée du projet, du serveur et des ressources ci-dessous."
+
+msgid "Review your handover"
+msgstr "Révisez votre transfert"
+
+msgid "Reviewed"
+msgstr "Révisé"
+
+msgid "Roomy"
+msgstr "Spacieux"
+
+msgid "Row spacing"
+msgstr "Espacement des rangs"
+
+msgid "Row spacing: "
+msgstr "Espacement des rangs : "
+
+msgid "SERVERS"
+msgstr "SERVEURS"
+
+msgid "SERVICE RELATIONS · SOURCE → TARGET"
+msgstr "RELATIONS DE SERVICE · SOURCE → CIBLE"
+
+msgid "SERVICES"
+msgstr "PRESTATIONS"
+
+msgid "SETTINGS"
+msgstr "PARAMÈTRES"
+
+msgid "SSH command"
+msgstr "Commande SSH"
+
+msgid "START@"
+msgstr "DÉMARRER@"
+
+msgid "START@  ·  DESC  ·  PRIORITY  ·  LAUNCH@"
+msgstr "START@ · DESC · PRIORITÉ · LANCEMENT@"
+
+msgid "STATUS"
+msgstr "STATUT"
+
+msgid "STATUS *"
+msgstr "STATUT *"
+
+msgid "Sample workspace - explore without changing your data"
+msgstr "Exemple d'espace de travail - explorez sans modifier vos données"
+
+msgid "Sand"
+msgstr "Sable"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Save CSV template"
+msgstr "Enregistrer le modèle CSV"
+
+msgid "Save applies this check. Edits require a new check. This is not live monitoring."
+msgstr "Save applique cette vérification. Les modifications nécessitent une nouvelle vérification. Il ne s'agit pas d'une surveillance en direct."
+
+msgid "Save business"
+msgstr "Sauver les affaires"
+
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+msgid "Save full backup"
+msgstr "Sauvegarder la sauvegarde complète"
+
+msgid "Save link"
+msgstr "Enregistrer le lien"
+
+msgid "Save password"
+msgstr "Enregistrer le mot de passe"
+
+msgid "Save port"
+msgstr "Enregistrer le port"
+
+msgid "Save record"
+msgstr "Enregistrer l'enregistrement"
+
+msgid "Save reviewed document"
+msgstr "Enregistrer le document révisé"
+
+msgid "Save settings"
+msgstr "Enregistrer les paramètres"
+
+msgid "Save work"
+msgstr "Sauvegarder le travail"
+
+msgid "Saved"
+msgstr "Enregistré"
+
+msgid "Saved CSV template. Required columns: Name and URL."
+msgstr "Modèle CSV enregistré. Colonnes obligatoires : Nom et URL."
+
+msgid "Saved access account (protected)"
+msgstr "Compte d'accès enregistré (protégé)"
+
+msgid "Scanning..."
+msgstr "Numérisation..."
+
+msgid "Scope"
+msgstr "Portée"
+
+msgid "Scope: "
+msgstr "Portée : "
+
+msgid "Search"
+msgstr "Recherche"
+
+msgid "Search all assets"
+msgstr "Rechercher tous les actifs"
+
+msgid "Search assets"
+msgstr "Rechercher des actifs"
+
+msgid "Search businesses"
+msgstr "Rechercher des entreprises"
+
+msgid "Search businesses, contacts and references"
+msgstr "Rechercher des entreprises, des contacts et des références"
+
+msgid "Search discovery results"
+msgstr "Résultats de la découverte de la recherche"
+
+msgid "Search domains"
+msgstr "Domaines de recherche"
+
+msgid "Search every field"
+msgstr "Rechercher dans chaque champ"
+
+msgid "Search inventory"
+msgstr "Rechercher dans l'inventaire"
+
+msgid "Search name, tag, note, host, version…"
+msgstr "Rechercher nom, tag, note, hôte, version…"
+
+msgid "Search servers"
+msgstr "Serveurs de recherche"
+
+msgid "Search services"
+msgstr "Services de recherche"
+
+msgid "Search sites"
+msgstr "Sites de recherche"
+
+msgid "Search work"
+msgstr "Travaux de recherche"
+
+msgid "Search your IT environment"
+msgstr "Recherchez votre environnement informatique"
+
+msgid "Search..."
+msgstr "Rechercher..."
+
+msgid "See how ITGLA works"
+msgstr "Découvrez comment fonctionne ITGLA"
+
+msgid "Select "
+msgstr "Sélectionner "
+
+msgid "Select all"
+msgstr "Sélectionner tout"
+
+msgid "Select file"
+msgstr "Sélectionner un fichier"
+
+msgid "Select none"
+msgstr "Sélectionner aucun"
+
+msgid "Select projects, servers, or resources below"
+msgstr "Sélectionnez des projets, des serveurs ou des ressources ci-dessous"
+
+msgid "Selected path"
+msgstr "Chemin sélectionné"
+
+msgid "Selected resource view actions"
+msgstr "Actions d'affichage des ressources sélectionnées"
+
+msgid "Sends the domain to crt.sh. Historical names may be inactive. Optional proxy applies only to this lookup."
+msgstr "Envoie le domaine à crt.sh. Les noms historiques peuvent être inactifs. Le proxy facultatif s’applique uniquement à cette recherche."
+
+msgid "Server"
+msgstr "Serveur"
+
+msgid "Server / Environment / Status"
+msgstr "Serveur / Environnement / Statut"
+
+msgid "Server IP address"
+msgstr "Adresse IP du serveur"
+
+msgid "Server added. Review the pending SSH service in Services."
+msgstr "Serveur ajouté. Vérifiez le service SSH en attente dans Services."
+
+msgid "Server details"
+msgstr "Détails du serveur"
+
+msgid "Server environment"
+msgstr "Environnement serveur"
+
+msgid "Server fields"
+msgstr "Champs du serveur"
+
+msgid "Server fields: Name, IP Address, Ports, Environment, Status, Purpose, and Tags. Missing names use the IP address."
+msgstr "Champs du serveur : nom, adresse IP, ports, environnement, statut, objectif et balises. Les noms manquants utilisent l'adresse IP."
+
+msgid "Server hidden"
+msgstr "Serveur masqué"
+
+msgid "Server name"
+msgstr "Nom du serveur"
+
+msgid "Server purpose"
+msgstr "Objectif du serveur"
+
+msgid "Server restored"
+msgstr "Serveur restauré"
+
+msgid "Server status"
+msgstr "État du serveur"
+
+msgid "Server tags"
+msgstr "Balises du serveur"
+
+msgid "Servers"
+msgstr "Serveurs"
+
+msgid "Servers run your services. Domains point to them. Businesses group related assets. Web bookmarks only save links."
+msgstr "Les serveurs exécutent vos services. Les domaines les pointent. Actifs liés au groupe d’entreprises. Les signets Web enregistrent uniquement les liens."
+
+msgid "Servers tagged "
+msgstr "Serveurs tagués "
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Service confirmation"
+msgstr "Confirmation de service"
+
+msgid "Service details"
+msgstr "Détails des services"
+
+msgid "Service name or domain"
+msgstr "Nom ou domaine du service"
+
+msgid "Service password"
+msgstr "Mot de passe du service"
+
+msgid "Service ports"
+msgstr "Ports de service"
+
+msgid "Service protocol"
+msgstr "Protocole de service"
+
+msgid "Service relation notes"
+msgstr "Notes de relation de service"
+
+msgid "Service transport"
+msgstr "Transports de services"
+
+msgid "Service username"
+msgstr "Nom d'utilisateur du service"
+
+msgid "Service version"
+msgstr "Version de service"
+
+msgid "Services"
+msgstr "Prestations"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Settings saved"
+msgstr "Paramètres enregistrés"
+
+msgid "Share anonymous update and upgrade reports"
+msgstr "Partager des rapports anonymes de mise à jour et de mise à niveau"
+
+msgid "Show account fields"
+msgstr "Afficher les champs du compte"
+
+msgid "Show all"
+msgstr "Afficher tout"
+
+msgid "Show all resources"
+msgstr "Afficher toutes les ressources"
+
+msgid "Show examples"
+msgstr "Afficher des exemples"
+
+msgid "Show full cell text on hover"
+msgstr "Afficher le texte complet de la cellule au survol"
+
+msgid "Show hidden"
+msgstr "Afficher les éléments cachés"
+
+msgid "Show hidden businesses"
+msgstr "Afficher les entreprises masquées"
+
+msgid "Show history"
+msgstr "Afficher l'historique"
+
+msgid "Show saved account"
+msgstr "Afficher le compte enregistré"
+
+msgid "Showing "
+msgstr "Affichage "
+
+msgid "Showing all direct impact suggestions"
+msgstr "Affichage de toutes les suggestions d'impact direct"
+
+msgid "Site URL"
+msgstr "URL du site"
+
+msgid "Site details"
+msgstr "Détails du site"
+
+msgid "Site fields: Name, URL, Environment, Status, Purpose, and Tags. Empty environment/status values use the defaults above."
+msgstr "Champs du site : Nom, URL, Environnement, Statut, Objectif et Balises. Les valeurs d'environnement/statut vides utilisent les valeurs par défaut ci-dessus."
+
+msgid "Site hidden"
+msgstr "Site masqué"
+
+msgid "Site name"
+msgstr "Nom du site"
+
+msgid "Site restored"
+msgstr "Site restauré"
+
+msgid "Site saved"
+msgstr "Site enregistré"
+
+msgid "Sites"
+msgstr "Sites"
+
+msgid "Skip duplicates"
+msgstr "Ignorer les doublons"
+
+msgid "Skip existing"
+msgstr "Sauter les éléments existants"
+
+msgid "Slate"
+msgstr "Ardoise"
+
+msgid "Small"
+msgstr "Petit"
+
+msgid "Sort"
+msgstr "Trier"
+
+msgid "Sort by"
+msgstr "Trier par"
+
+msgid "Sort by "
+msgstr "Trier par "
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Staging"
+msgstr "Mise en scène"
+
+msgid "Stale"
+msgstr "Éventé"
+
+msgid "Start"
+msgstr "Démarrer"
+
+msgid "Start checks"
+msgstr "Commencer les vérifications"
+
+msgid "Start date"
+msgstr "Date de début"
+
+msgid "Start discovery"
+msgstr "Lancer la découverte"
+
+msgid "Start with a public URL"
+msgstr "Commencez par une URL publique"
+
+msgid "Start with your website"
+msgstr "Commencez par votre site Web"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Stop"
+msgstr "Arrêter"
+
+msgid "Subdomain"
+msgstr "Sous-domaine"
+
+msgid "Success"
+msgstr "Succès"
+
+msgid "Suggested tag"
+msgstr "Balise suggérée"
+
+msgid "System language"
+msgstr "Langue du système"
+
+msgid "TAGS"
+msgstr "ÉTIQUETTES"
+
+msgid "TAGS (COMMA-SEPARATED)"
+msgstr "Balises (séparées par des virgules)"
+
+msgid "TARGETS (comma-separated)"
+msgstr "CIBLES (séparées par des virgules)"
+
+msgid "TCP connection"
+msgstr "Connexion TCP"
+
+msgid "TITLE"
+msgstr "TITRE"
+
+msgid "TLS certificate"
+msgstr "Certificat TLS"
+
+msgid "TRANSPORT"
+msgstr "TRANSPORTS"
+
+msgid "TYPE / STATUS / PRIORITY"
+msgstr "TYPE / STATUT / PRIORITÉ"
+
+msgid "Table actions column"
+msgstr "Colonne Actions du tableau"
+
+msgid "Table view"
+msgstr "Vue tableau"
+
+msgid "Tag suggestion added"
+msgstr "Suggestion de balise ajoutée"
+
+msgid "Tags"
+msgstr "Balises"
+
+msgid "Tags separated by commas"
+msgstr "Balises séparées par des virgules"
+
+msgid "Task"
+msgstr "Tâche"
+
+msgid "Technical contact"
+msgstr "Contact technique"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Text size"
+msgstr "Taille du texte"
+
+msgid "Text size "
+msgstr "Taille du texte "
+
+msgid "Text size: "
+msgstr "Taille du texte : "
+
+msgid "The current service is the source. Reverse links appear on the target service too."
+msgstr "Le service actuel est la source. Des liens inverses apparaissent également sur le service cible."
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "To"
+msgstr "À"
+
+msgid "Tomorrow"
+msgstr "Demain"
+
+msgid "Top"
+msgstr "Haut"
+
+msgid "Transport"
+msgstr "Transports"
+
+msgid "Try a fictional workspace without changing your data."
+msgstr "Essayez un espace de travail fictif sans modifier vos données."
+
+msgid "Try sample data"
+msgstr "Essayez des exemples de données"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL *"
+msgstr "URL*"
+
+msgid "Unknown"
+msgstr "Inconnu"
+
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+msgid "Unlock saved account (30 sec)"
+msgstr "Déverrouiller le compte enregistré (30 sec)"
+
+msgid "Unspecified"
+msgstr "Non spécifié"
+
+msgid "Update"
+msgstr "Mise à jour"
+
+msgid "Update "
+msgstr "Mise à jour "
+
+msgid "Update ITGLA"
+msgstr "Mettre à jour ITGLA"
+
+msgid "Update download progress"
+msgstr "Progression du téléchargement de la mise à jour"
+
+msgid "Update existing"
+msgstr "Mise à jour existante"
+
+msgid "Update to "
+msgstr "Mise à jour vers "
+
+msgid "Updates"
+msgstr "Mises à jour"
+
+msgid "Updates and privacy"
+msgstr "Mises à jour et confidentialité"
+
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+msgid "VERSION"
+msgstr "VERSION"
+
+msgid "Verification"
+msgstr "Vérification"
+
+msgid "Verified"
+msgstr "Vérifié"
+
+msgid "Verified at"
+msgstr "Vérifié à"
+
+msgid "Verify the renewal outside ITGLA. Mark reviewed acknowledges this recorded expiry. It does not change the expiry date or confirm a successful renewal."
+msgstr "Vérifier le renouvellement en dehors d'ITGLA. Mark review reconnaît cette expiration enregistrée. Cela ne modifie pas la date d’expiration et ne confirme pas un renouvellement réussi."
+
+msgid "Version"
+msgstr "Version"
+
+msgid "View"
+msgstr "Vue"
+
+msgid "View "
+msgstr "Vue "
+
+msgid "View details"
+msgstr "Afficher les détails"
+
+msgid "View hosting servers for "
+msgstr "Afficher les serveurs d'hébergement pour "
+
+msgid "View on map"
+msgstr "Visualiser sur la carte"
+
+msgid "View server details"
+msgstr "Afficher les détails du serveur"
+
+msgid "Visible columns"
+msgstr "Colonnes visibles"
+
+msgid "Warning"
+msgstr "Avertissement"
+
+msgid "Web bookmarks"
+msgstr "Signets Web"
+
+msgid "Web page"
+msgstr "Page Internet"
+
+msgid "Website"
+msgstr "Site Internet"
+
+msgid "Websites"
+msgstr "Sites Internet"
+
+msgid "What must be true when this work is done?"
+msgstr "Qu'est-ce qui doit être vrai une fois ce travail effectué ?"
+
+msgid "What this site is for"
+msgstr "A quoi sert ce site"
+
+msgid "Who can cover for the maintainer?"
+msgstr "Qui peut remplacer le responsable ?"
+
+msgid "Wildcard certificate"
+msgstr "Certificat générique"
+
+msgid "Work"
+msgstr "Travail"
+
+msgid "Work archived"
+msgstr "Œuvres archivées"
+
+msgid "Work checklist"
+msgstr "Liste de contrôle des travaux"
+
+msgid "Work details"
+msgstr "Détails du travail"
+
+msgid "Work inbox"
+msgstr "Boîte de réception de travail"
+
+msgid "Work items"
+msgstr "Éléments de travail"
+
+msgid "Work saved"
+msgstr "Travail économisé"
+
+msgid "X, TikTok, and Media start as presets; custom values can be added or removed."
+msgstr "X, TikTok et Media démarrent en tant que préréglages ; des valeurs personnalisées peuvent être ajoutées ou supprimées."
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "You are exploring sample data. Use Search all assets to find PostgreSQL, then open its details or View on map."
+msgstr "Vous explorez des exemples de données. Utilisez Rechercher tous les actifs pour trouver PostgreSQL, puis ouvrez ses détails ou Afficher sur la carte."
+
+msgid "Your IT, at a glance"
+msgstr "Votre informatique, en un coup d'œil"
+
+msgid "Your workspace is kept. A backup is created before installation. ITGLA closes for installation; Windows restarts automatically when installation succeeds. Other systems may ask for installation confirmation."
+msgstr "Votre espace de travail est conservé. Une sauvegarde est créée avant l'installation. ITGLA se ferme pour l'installation ; Windows redémarre automatiquement lorsque l'installation réussit. D'autres systèmes peuvent demander une confirmation d'installation."
+
+msgid "Your workspace updates as you choose."
+msgstr "Votre espace de travail se met à jour selon vos choix."
+
+msgid "Zoom in"
+msgstr "Zoomer"
+
+msgid "Zoom out"
+msgstr "Zoom arrière"
+
+msgid "[Direct] "
+msgstr "[Directement] "
+
+msgid "[Manual] "
+msgstr "[Manuel] "
+
+msgid "e.g. SSH, HTTPS, PostgreSQL"
+msgstr "par ex. SSH, HTTPS, PostgreSQL"
+
+msgid "en"
+msgstr "fr"
+
+msgid "example.com (optional)"
+msgstr "exemple.com (facultatif)"
+
+msgid "expires in {} days"
+msgstr "expire dans {} jours"
+
+msgid "expires today"
+msgstr "expire aujourd'hui"
+
+msgid "recorded expiry {} days ago"
+msgstr "expiration enregistrée il y a {} jours"
+
+msgid "{} assets | {} technical | {} business groups"
+msgstr "{} actifs | {} technique | {} groupes d'entreprises"
+
+msgid "{} matching assets{}"
+msgstr "{}actifs correspondants{}"
+
+msgid "{} results{}"
+msgstr "{} résultats{}"
+
+msgid "⌕  Search every field"
+msgstr "⌕ Rechercher dans tous les champs"

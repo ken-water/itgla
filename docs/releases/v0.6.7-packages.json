@@ -1,0 +1,35 @@
+{
+  "version": "0.6.7",
+  "platforms": [
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "macos": "Not built for this release; 0.6.6 remains available",
+  "packages": [
+    {
+      "name": "itgla-v0.6.7-linux-x86_64.AppImage",
+      "bytes": 16869880,
+      "sha256": "775216730dfa09a9e97b1403661cb1e89462efaf8fdc4275eb266ea720effb3a"
+    },
+    {
+      "name": "itgla-v0.6.7-linux-x86_64.deb",
+      "bytes": 13469688,
+      "sha256": "769be9a105e639b02c01943335b2594febd48355e4580bfe5f629d4d089cf7db"
+    },
+    {
+      "name": "itgla-v0.6.7-linux-x86_64.rpm",
+      "bytes": 17729726,
+      "sha256": "71328520fcd740507651b27bdf24f28faa3e45f4a1306624ba4796819b4e4ebc"
+    },
+    {
+      "name": "itgla-v0.6.7-windows-x86_64-setup.exe",
+      "bytes": 10661172,
+      "sha256": "3057d72ac4d5515d8f836b495e025c5d05386d4b0a25ff95462b8b6a886e593a"
+    },
+    {
+      "name": "itgla-v0.6.7-windows-x86_64.zip",
+      "bytes": 15120579,
+      "sha256": "fb1ca0aa9070bf1e543311d784576a37334f2809f1e9144d6cc6b08da165954e"
+    }
+  ]
+}

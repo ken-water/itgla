@@ -1,10 +1,12 @@
+window.itglaText ||= text => text;
+window.itglaPage ||= path => path;
 const form = document.getElementById("feedback-form");
 const status = document.getElementById("feedback-status");
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = form.querySelector("button[type=submit]");
-  status.textContent = "Sending…";
+  status.textContent = window.itglaText("Sending…");
   button.disabled = true;
   try {
     const response = await fetch("/api/feedback", {
@@ -13,9 +15,9 @@ form?.addEventListener("submit", async (event) => {
       body: JSON.stringify(Object.fromEntries(new FormData(form))),
     });
     const body = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(body.message || "The feedback could not be sent.");
+    if (!response.ok) throw new Error(body.message || window.itglaText("The feedback could not be sent."));
     form.reset();
-    status.textContent = "Thanks — your feedback was received.";
+    status.textContent = window.itglaText("Thanks — your feedback was received.");
   } catch (error) {
     status.textContent = error.message;
   } finally {

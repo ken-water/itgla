@@ -1092,6 +1092,14 @@ pub fn setup(window: &AppWindow, repository: Rc<RefCell<Repository>>) {
             if browser {
                 webbrowser::open(&target)
                     .map_err(|_| invalid("Could not open the service in your browser"))?;
+            } else if details.protocol.eq_ignore_ascii_case("SSH") {
+                if !w.get_demo_mode() {
+                    crate::operations::open_ssh(&target).map_err(|_| {
+                        invalid(
+                            "Could not open SSH terminal. Install OpenSSH and a terminal emulator.",
+                        )
+                    })?;
+                }
             } else {
                 w.invoke_copy_value(target.into(), "Service connection".into());
             }

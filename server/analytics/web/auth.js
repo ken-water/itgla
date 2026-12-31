@@ -1,7 +1,17 @@
+window.itglaText ||= text => text;
+window.itglaPage ||= path => path;
 const emailForm = document.getElementById("email-signin-form");
 const authStatus = document.getElementById("auth-status");
 if (new URLSearchParams(location.search).get("google_error") === "1") {
   authStatus.textContent = "Google sign-in could not be completed. Try again or use an email link.";
+}
+const signupMode = new URLSearchParams(location.search).get("mode") === "signup";
+if (signupMode) {
+  document.title = window.itglaText("Create account - ITGLA");
+  document.getElementById("signin-title").textContent = "Create your ITGLA account";
+  document.querySelector(".auth-card > .eyebrow").textContent = "Create account";
+  document.querySelector(".auth-intro").textContent = "Use Google or get a one-time verification link by email to create your website account.";
+  emailForm.querySelector("button").textContent = "Continue with email";
 }
 const pendingKey = "itgla_login_attempt";
 let pollTimer;
@@ -15,7 +25,7 @@ function watchAttempt(requestId) {
     if (!body.authenticated) return;
     clearInterval(pollTimer);
     localStorage.removeItem(pendingKey);
-    location.replace("/account.html");
+    location.replace(window.itglaPage("/account.html"));
   }, 2000);
 }
 const existingAttempt = localStorage.getItem(pendingKey);

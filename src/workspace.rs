@@ -13,6 +13,42 @@ fn connection_actions(
     repo: &Repository,
     key: &str,
 ) -> Result<Vec<AssetDetailAction>, StorageError> {
+    if let Some(id) = key
+        .strip_prefix("server:")
+        .and_then(|id| id.parse::<i64>().ok())
+    {
+        let Some(server) = repo
+            .display_server_records(false)?
+            .into_iter()
+            .find(|server| server.id == id)
+        else {
+            return Ok(Vec::new());
+        };
+        let mut actions = Vec::new();
+        for entry in repo.inventory_entries()?.into_iter().filter(|entry| {
+            entry.kind == 0
+                && !entry.hidden
+                && !entry.details.pending_confirmation
+                && entry.details.protocol.eq_ignore_ascii_case("SSH")
+                && entry.hosts.contains(&id)
+        }) {
+            let mut details = entry.details.clone();
+            details.address = server.ip_address.clone();
+            if let Ok((_, target)) = crate::operational::connection_target(&details) {
+                actions.push(AssetDetailAction {
+                    label: format!(
+                        "{} ({})",
+                        crate::localization::text("Open SSH terminal"),
+                        details.ports
+                    )
+                    .into(),
+                    value: target.into(),
+                    browser: false,
+                });
+            }
+        }
+        return Ok(actions);
+    }
     let Some(id) = key
         .strip_prefix("service:")
         .and_then(|id| id.parse::<i64>().ok())
@@ -43,22 +79,23 @@ fn connection_actions(
     for (name, address) in hosts {
         let mut details = entry.details.clone();
         details.address = address;
-        // Reuse the same validation as the service page; no shell is executed.
+        // Reuse the same validation as the service page; never interpolate shell commands.
         let Ok((browser, value)) = crate::operational::connection_target(&details) else {
             continue;
         };
         let label = if browser {
             "Open in browser"
         } else if details.protocol.eq_ignore_ascii_case("SSH") {
-            "Copy SSH command"
+            "Open SSH terminal"
         } else {
             "Copy connection address"
         };
+        let label = crate::localization::text(label);
         actions.push(AssetDetailAction {
             label: if multiple {
                 format!("{label} - {name}")
             } else {
-                label.into()
+                label
             }
             .into(),
             value: value.into(),
@@ -270,20 +307,20 @@ pub(crate) fn handover_readiness(
             .unwrap_or_default();
         let mut reasons = Vec::new();
         if context.data.owner.trim().is_empty() {
-            reasons.push("Add a responsible contact");
+            reasons.push(crate::localization::text("Add a responsible contact"));
         }
         if asset.purpose.trim().is_empty() && context.data.documentation.trim().is_empty() {
-            reasons.push("Add purpose or a runbook link");
+            reasons.push(crate::localization::text("Add purpose or a runbook link"));
         }
         if asset.checked.trim().is_empty() || context.review_due {
-            reasons.push("Check recorded details");
+            reasons.push(crate::localization::text("Check recorded details"));
         }
         if asset.resource.kind == "service"
             && entries
                 .get(&asset.resource.id)
                 .is_some_and(|entry| entry.details.pending_confirmation)
         {
-            reasons.push("Confirm the proposed service");
+            reasons.push(crate::localization::text("Confirm the proposed service"));
         }
         if !reasons.is_empty() {
             incomplete.push(WorkspaceItem {
@@ -400,21 +437,27 @@ fn refresh_projection(
     let businesses = all.iter().filter(|a| a.resource.kind == "business").count();
     let managed = technical + businesses;
     w.set_workspace_count(
-        format!(
+        crate::localization::format(
             "{} assets | {} technical | {} business groups",
-            managed, technical, businesses
+            &[
+                managed.to_string(),
+                technical.to_string(),
+                businesses.to_string(),
+            ],
         )
         .into(),
     );
     w.set_workspace_result_status(
-        format!(
+        crate::localization::format(
             "{} matching assets{}",
-            found.len(),
-            if found.len() > 1000 {
-                " · showing first 1000; refine your search"
-            } else {
-                ""
-            }
+            &[
+                found.len().to_string(),
+                if found.len() > 1000 {
+                    crate::localization::text(" · showing first 1000; refine your search")
+                } else {
+                    String::new()
+                },
+            ],
         )
         .into(),
     );
@@ -423,14 +466,16 @@ fn refresh_projection(
         global.iter().take(50).map(|a| item(a)).collect::<Vec<_>>(),
     )));
     w.set_workspace_search_status(
-        format!(
+        crate::localization::format(
             "{} results{}",
-            global.len(),
-            if global.len() > 50 {
-                " · showing first 50; refine your search"
-            } else {
-                ""
-            }
+            &[
+                global.len().to_string(),
+                if global.len() > 50 {
+                    crate::localization::text(" · showing first 50; refine your search")
+                } else {
+                    String::new()
+                },
+            ],
         )
         .into(),
     );
@@ -449,17 +494,17 @@ pub fn details(w: &AppWindow, repo: &Repository, key: &str) -> Result<(), Storag
     let (_, gaps) = handover_readiness(repo, &all)?;
     let mut fields = vec![
         AssetDetailField {
-            label: "Address / host".into(),
+            label: crate::localization::text("Address / host").into(),
             value: recorded(&a.address).into(),
             copyable: a.resource.kind == "server" && !a.address.is_empty(),
         },
         AssetDetailField {
-            label: "Technical contact".into(),
+            label: crate::localization::text("Technical contact").into(),
             value: recorded(&a.owner).into(),
             copyable: false,
         },
         AssetDetailField {
-            label: "Environment".into(),
+            label: crate::localization::text("Environment").into(),
             value: recorded(&a.environment).into(),
             copyable: false,
         },
@@ -477,7 +522,7 @@ pub fn details(w: &AppWindow, repo: &Repository, key: &str) -> Result<(), Storag
             fields.insert(
                 1,
                 AssetDetailField {
-                    label: "Port".into(),
+                    label: crate::localization::text("Port").into(),
                     value: recorded(&entry.details.ports).into(),
                     copyable: !entry.details.ports.is_empty(),
                 },
@@ -485,7 +530,7 @@ pub fn details(w: &AppWindow, repo: &Repository, key: &str) -> Result<(), Storag
             fields.insert(
                 2,
                 AssetDetailField {
-                    label: "Version".into(),
+                    label: crate::localization::text("Version").into(),
                     value: recorded(&entry.details.version).into(),
                     copyable: false,
                 },
@@ -503,13 +548,13 @@ pub fn details(w: &AppWindow, repo: &Repository, key: &str) -> Result<(), Storag
             }
             if entry.details.pending_confirmation {
                 fields.push(AssetDetailField {
-                    label: "Service confirmation".into(),
+                    label: crate::localization::text("Service confirmation").into(),
                     value: "Review this proposed service in Edit record before connecting.".into(),
                     copyable: false,
                 });
             } else if actions.is_empty() {
                 fields.push(AssetDetailField {
-                    label: "Connection".into(),
+                    label: crate::localization::text("Connection").into(),
                     value:
                         "Add a valid access host and one service port to enable connection actions."
                             .into(),
@@ -518,18 +563,18 @@ pub fn details(w: &AppWindow, repo: &Repository, key: &str) -> Result<(), Storag
             }
         } else {
             fields.push(AssetDetailField {
-                label: "Domain".into(),
+                label: crate::localization::text("Domain").into(),
                 value: a.name.clone().into(),
                 copyable: true,
             });
             fields.push(AssetDetailField {
-                label: "Expiry".into(),
+                label: crate::localization::text("Expiry").into(),
                 value: recorded(&entry.details.expires).into(),
                 copyable: false,
             });
             if !entry.details.cdn.is_empty() {
                 fields.push(AssetDetailField {
-                    label: "CDN / proxy".into(),
+                    label: crate::localization::text("CDN / proxy").into(),
                     value: entry.details.cdn.into(),
                     copyable: false,
                 });
@@ -538,19 +583,19 @@ pub fn details(w: &AppWindow, repo: &Repository, key: &str) -> Result<(), Storag
     }
     if !c.data.backup_contact.is_empty() {
         fields.push(AssetDetailField {
-            label: "Backup contact".into(),
+            label: crate::localization::text("Backup contact").into(),
             value: c.data.backup_contact.clone().into(),
             copyable: false,
         });
     }
     fields.push(AssetDetailField {
-        label: "Verification".into(),
+        label: crate::localization::text("Verification").into(),
         value: c.verification().into(),
         copyable: false,
     });
     if let Some(gap) = gaps.iter().find(|gap| gap.key == key) {
         fields.push(AssetDetailField {
-            label: "Handover follow-up".into(),
+            label: crate::localization::text("Handover follow-up").into(),
             value: gap.subtitle.clone(),
             copyable: false,
         });
@@ -744,6 +789,12 @@ pub fn setup(window: &AppWindow, repo: Rc<RefCell<Repository>>) {
                     &w,
                     "Opened recorded service address; availability is not monitored.",
                 );
+            } else if action.value.starts_with("ssh -p ") {
+                if !w.get_demo_mode() {
+                    crate::operations::open_ssh(action.value.as_str()).map_err(|error| {
+                        StorageError::InvalidImport(format!("Could not open SSH terminal: {error}"))
+                    })?;
+                }
             } else {
                 w.invoke_copy_value(action.value.clone(), "Connection".into());
             }
@@ -1037,6 +1088,40 @@ mod tests {
         // Proposed records are persisted by migration/discovery, not the manual Save command.
         repo.connection.execute("UPDATE operational_inventory SET data=json_set(data,'$.pending_confirmation',json('true')) WHERE id=?1",[entry.id])?;
         assert!(connection_actions(&repo, &key)?.is_empty());
+        Ok(())
+    }
+    #[test]
+    fn server_connection_uses_only_selected_host() -> Result<(), StorageError> {
+        let mut repo = Repository::in_memory()?;
+        crate::topology::reset_demo(&mut repo)?;
+        let hosts = repo.display_server_records(false)?;
+        assert!(hosts.len() >= 2);
+        let mut entry = repo
+            .inventory_entries()?
+            .into_iter()
+            .find(|entry| entry.kind == 0)
+            .expect("fixture service");
+        entry.details.protocol = "SSH".into();
+        entry.details.ports = "2222".into();
+        entry.details.pending_confirmation = false;
+        entry.details.address.clear();
+        repo.save_inventory(
+            entry.id,
+            entry.kind,
+            entry.details,
+            &[hosts[0].id, hosts[1].id],
+            None,
+        )?;
+        for host in hosts.iter().take(2) {
+            let actions = connection_actions(&repo, &format!("server:{}", host.id))?;
+            let expected = format!("ssh -p 2222 {}", host.ip_address);
+            assert!(actions.iter().any(|action| action.value == expected));
+            assert!(
+                actions
+                    .iter()
+                    .all(|action| action.value.ends_with(host.ip_address.as_str()))
+            );
+        }
         Ok(())
     }
     #[test]

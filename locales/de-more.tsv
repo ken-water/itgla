@@ -1,0 +1,222 @@
+Origin servers	Ursprungsserver
+Overdue	Überfällig
+Ownership	Verantwortung
+P0–P3 are the defaults. Custom priorities use the same color system.	P0–P3 sind die Standardprioritäten. Eigene Prioritäten verwenden dasselbe Farbsystem.
+PARENT DOMAIN / REGISTRAR	ÜBERGEORDNETE DOMAIN / REGISTRAR
+PORT	PORT
+PORTS	PORTS
+POTENTIAL IMPACT · REVIEW BEFORE READY	MÖGLICHE AUSWIRKUNGEN · VOR FREIGABE PRÜFEN
+POTENTIAL IMPACT · SHOWING UP TO 50 · REVIEW BEFORE READY	MÖGLICHE AUSWIRKUNGEN · BIS ZU 50 · VOR FREIGABE PRÜFEN
+PRIORITY	PRIORITÄT
+PROJECT	PROJEKT
+PROJECTS	PROJEKTE
+PROTOCOL / APPLICATION	PROTOKOLL / ANWENDUNG
+PURPOSE	ZWECK
+Page down	Seite nach unten
+Page up	Seite nach oben
+Parent domain	Übergeordnete Domain
+Pending confirmation. Check the port, protocol and hosting server, then choose Confirm service.	Bestätigung ausstehend. Prüfen Sie Port, Protokoll und Hosting-Server und wählen Sie Dienst bestätigen.
+Pending confirmation. Choose Edit to check and confirm this service.	Bestätigung ausstehend. Wählen Sie Bearbeiten, um den Dienst zu prüfen und zu bestätigen.
+Person, team or contact reference	Person, Team oder Kontaktverweis
+Port *	Port *
+Port / protocol / transport	Port / Protokoll / Transport
+Port address	Portadresse
+Port number	Portnummer
+Port protocol	Portprotokoll
+Port purpose	Portzweck
+Port transport	Porttransport
+Postponed	Verschoben
+Potential impact: 	Mögliche Auswirkungen: 
+Prefer to start manually? Add a server or import your existing spreadsheet below.	Lieber manuell beginnen? Fügen Sie unten einen Server hinzu oder importieren Sie Ihre vorhandene Tabelle.
+Prepare for a handover	Übergabe vorbereiten
+Press Space to copy. Press Enter to edit.	Leertaste zum Kopieren. Eingabetaste zum Bearbeiten.
+Preview only · not saved yet.	Nur Vorschau · noch nicht gespeichert.
+Previous	Zurück
+Previous discovery page	Vorherige Ermittlungsseite
+Priority values	Prioritätswerte
+Production, staging, Unknown...	Produktion, Staging, Unbekannt...
+Projects	Projekte
+Protected for this Windows user. Device/profile changes require re-entering credentials. Metadata and notes are not encrypted.	Für diesen Windows-Benutzer geschützt. Bei Geräte- oder Profilwechsel müssen Zugangsdaten neu eingegeben werden. Metadaten und Notizen sind nicht verschlüsselt.
+Protocol / application	Protokoll / Anwendung
+Provider, Region, Owner…	Anbieter, Region, Verantwortlich…
+Public or private network. Select exact IPs, names or a small CIDR. Maximum 64 targets, 16 ports and 256 checks. Read-only TCP connections; no login or software identification.	Öffentliches oder privates Netzwerk. Wählen Sie genaue IPs, Namen oder einen kleinen CIDR-Bereich. Höchstens 64 Ziele, 16 Ports und 256 Prüfungen. Nur lesende TCP-Verbindungen; keine Anmeldung oder Softwareerkennung.
+Purpose & notes	Zweck und Notizen
+Purpose not recorded	Zweck nicht erfasst
+Purpose, e.g. administrator login or read replica	Zweck, z. B. Administratorzugang oder Lesereplikat
+Query certificate transparency	Zertifikatstransparenz abfragen
+REGISTERED / EXPIRES (YYYY-MM-DD)	REGISTRIERT / ABLAUF (JJJJ-MM-TT)
+REMINDERS	ERINNERUNGEN
+RESOURCES	RESSOURCEN
+Recently checked	Kürzlich geprüft
+Record a domain expiry date, or add a dated check in Work. Missing dates are never guessed.	Erfassen Sie ein Domain-Ablaufdatum oder eine terminierte Prüfung unter Aufgaben. Fehlende Termine werden nie geschätzt.
+Record visibility	Sichtbarkeit des Eintrags
+Recorded dates and manual checks. Reminders update while ITGLA is open; no alerts when closed.	Erfasste Termine und manuelle Prüfungen. Erinnerungen werden nur bei geöffnetem ITGLA aktualisiert; keine Warnungen bei geschlossenem Programm.
+Registered	Registriert
+Registrar	Registrar
+Registration date YYYY-MM-DD	Registrierungsdatum JJJJ-MM-TT
+Relation notes	Beziehungsnotizen
+Relationship	Beziehung
+Relationship notes	Beziehungsnotizen
+Relationship notes (optional)	Beziehungsnotizen (optional)
+Relationship source	Beziehungsquelle
+Relationship target	Beziehungsziel
+Relationship type	Beziehungstyp
+Reminder status filter	Erinnerungsstatus filtern
+Reminders	Erinnerungen
+Remove link	Verknüpfung entfernen
+Remove port: 	Port entfernen: 
+Remove relation	Beziehung entfernen
+Remove saved account on save	Gespeichertes Konto beim Speichern entfernen
+Reopen	Erneut öffnen
+Replace this existing name with the observed name	Bestehenden Namen durch den beobachteten Namen ersetzen
+Replace this existing version when a version was observed	Bestehende Version ersetzen, wenn eine Version beobachtet wurde
+Replace this workspace?	Diesen Arbeitsbereich ersetzen?
+Reporting is optional. Sends a random ID, versions, platform and update actions; never assets or credentials. Disabling clears unsent reports. Verified download, installer launch and new-version startup are counted separately.	Berichte sind freiwillig. Gesendet werden eine zufällige ID, Versionen, Plattform und Update-Aktionen; niemals Ressourcen oder Zugangsdaten. Deaktivieren löscht ungesendete Berichte. Geprüfter Download, Installationsstart und Start der neuen Version werden getrennt gezählt.
+Reset ignored 	Ignorierte zurücksetzen: 
+Resize column 	Spaltenbreite ändern: 
+Resource environment	Ressourcenumgebung
+Responsibility & references	Verantwortung und Verweise
+Responsibility & references (optional)	Verantwortung und Verweise (optional)
+Restore and close	Wiederherstellen und schließen
+Restore branch	Zweig wiederherstellen
+Restore business	Geschäftsbereich wiederherstellen
+Restore hidden resource or expand branch	Ausgeblendete Ressource wiederherstellen oder Zweig erweitern
+Results: 	Ergebnisse: 
+Resume	Fortsetzen
+Retired	Außer Betrieb
+Retry URL	URL erneut versuchen
+Review 	Prüfen: 
+Review again	Erneut prüfen
+Review all handover gaps	Alle Übergabelücken prüfen
+Review recorded expiry	Erfasstes Ablaufdatum prüfen
+Review server collection	Servererfassung prüfen
+Review your handover	Übergabe prüfen
+Reviewed	Geprüft
+SERVERS	SERVER
+SERVICE RELATIONS · SOURCE → TARGET	DIENSTBEZIEHUNGEN · QUELLE → ZIEL
+SERVICES	DIENSTE
+SETTINGS	EINSTELLUNGEN
+SSH command	SSH-Befehl
+STATUS	STATUS
+STATUS *	STATUS *
+Sample workspace - explore without changing your data	Beispiel-Arbeitsbereich - ohne Änderung Ihrer Daten erkunden
+Save CSV template	CSV-Vorlage speichern
+Save applies this check. Edits require a new check. This is not live monitoring.	Speichern übernimmt diese Prüfung. Änderungen erfordern eine neue Prüfung. Dies ist keine Live-Überwachung.
+Save business	Geschäftsbereich speichern
+Save full backup	Vollständige Sicherung speichern
+Save link	Verknüpfung speichern
+Save port	Port speichern
+Save reviewed document	Geprüftes Dokument speichern
+Save work	Aufgabe speichern
+Saved access account (protected)	Gespeichertes Zugangskonto (geschützt)
+Scanning...	Wird untersucht...
+Scope	Umfang
+Scope: 	Umfang: 
+Search businesses, contacts and references	Geschäftsbereiche, Kontakte und Verweise suchen
+Search discovery results	Ermittlungsergebnisse suchen
+Search every field	Alle Felder durchsuchen
+Search inventory	Bestand durchsuchen
+Search name, tag, note, host, version…	Name, Tag, Notiz, Host, Version suchen…
+Search work	Aufgaben suchen
+Search your IT environment	IT-Umgebung durchsuchen
+See how ITGLA works	ITGLA kennenlernen
+Select 	Auswählen: 
+Selected path	Ausgewählter Pfad
+Selected resource view actions	Ansichtsaktionen der ausgewählten Ressource
+Sends the domain to crt.sh. Historical names may be inactive. Optional proxy applies only to this lookup.	Sendet die Domain an crt.sh. Historische Namen können inaktiv sein. Der optionale Proxy gilt nur für diese Abfrage.
+Server IP address	Server-IP-Adresse
+Server environment	Serverumgebung
+Server fields	Serverfelder
+Server fields: Name, IP Address, Ports, Environment, Status, Purpose, and Tags. Missing names use the IP address.	Serverfelder: Name, IP-Adresse, Ports, Umgebung, Status, Zweck und Tags. Bei fehlendem Namen wird die IP-Adresse verwendet.
+Server name	Servername
+Server purpose	Serverzweck
+Server status	Serverstatus
+Server tags	Servertags
+Servers run your services. Domains point to them. Businesses group related assets. Web bookmarks only save links.	Server führen Dienste aus. Domains verweisen darauf. Geschäftsbereiche gruppieren Ressourcen. Web-Lesezeichen speichern nur Links.
+Servers tagged 	Server mit Tag 
+Service name or domain	Dienstname oder Domain
+Service password	Dienstpasswort
+Service ports	Dienstports
+Service protocol	Dienstprotokoll
+Service relation notes	Notizen zur Dienstbeziehung
+Service transport	Diensttransport
+Service username	Dienstbenutzername
+Service version	Dienstversion
+Share anonymous update and upgrade reports	Anonyme Update- und Upgrade-Berichte teilen
+Show account fields	Kontofelder anzeigen
+Show all resources	Alle Ressourcen anzeigen
+Show examples	Beispiele anzeigen
+Show hidden businesses	Ausgeblendete Geschäftsbereiche anzeigen
+Show history	Verlauf anzeigen
+Show saved account	Gespeichertes Konto anzeigen
+Showing 	Angezeigt: 
+Site URL	Website-URL
+Site fields: Name, URL, Environment, Status, Purpose, and Tags. Empty environment/status values use the defaults above.	Websitefelder: Name, URL, Umgebung, Status, Zweck und Tags. Bei leerer Umgebung oder leerem Status gelten die Vorgaben oben.
+Site name	Websitename
+Skip existing	Bestehende überspringen
+Sort by 	Sortieren nach 
+Stale	Veraltet
+Start checks	Prüfungen starten
+Start date	Startdatum
+Start discovery	Ermittlung starten
+Start with a public URL	Mit öffentlicher URL beginnen
+Start with your website	Mit Ihrer Website beginnen
+Stop	Stoppen
+Subdomain	Subdomain
+TAGS	TAGS
+TAGS (COMMA-SEPARATED)	TAGS (KOMMAGETRENNT)
+TARGETS (comma-separated)	ZIELE (kommagetrennt)
+TCP connection	TCP-Verbindung
+TITLE	TITEL
+TLS certificate	TLS-Zertifikat
+TRANSPORT	TRANSPORT
+TYPE / STATUS / PRIORITY	TYP / STATUS / PRIORITÄT
+Table actions column	Tabellenspalte für Aktionen
+Table view	Tabellenansicht
+Tags separated by commas	Tags durch Kommas getrennt
+The current service is the source. Reverse links appear on the target service too.	Der aktuelle Dienst ist die Quelle. Rückverknüpfungen erscheinen auch beim Zieldienst.
+To	Bis
+Tomorrow	Morgen
+Top	Nach oben
+Transport	Transport
+Try a fictional workspace without changing your data.	Erkunden Sie einen fiktiven Arbeitsbereich, ohne Ihre Daten zu ändern.
+Try sample data	Beispieldaten ausprobieren
+URL *	URL *
+Unlock saved account (30 sec)	Gespeichertes Konto entsperren (30 Sek.)
+Unspecified	Nicht angegeben
+Update 	Aktualisieren: 
+Update ITGLA	ITGLA aktualisieren
+Update download progress	Update-Downloadfortschritt
+Update to 	Aktualisieren auf 
+Updates and privacy	Updates und Datenschutz
+VERSION	VERSION
+Verification	Prüfung
+Verify the renewal outside ITGLA. Mark reviewed acknowledges this recorded expiry. It does not change the expiry date or confirm a successful renewal.	Prüfen Sie die Verlängerung außerhalb von ITGLA. Als geprüft markieren bestätigt nur die Kenntnis des erfassten Ablaufs. Es ändert kein Ablaufdatum und bestätigt keine erfolgreiche Verlängerung.
+View 	Anzeigen: 
+View details	Details anzeigen
+View hosting servers for 	Hosting-Server anzeigen für 
+View on map	Auf Karte anzeigen
+View server details	Serverdetails anzeigen
+Web bookmarks	Web-Lesezeichen
+Web page	Webseite
+Websites	Websites
+What must be true when this work is done?	Was muss nach Abschluss dieser Aufgabe erfüllt sein?
+What this site is for	Zweck dieser Website
+Who can cover for the maintainer?	Wer kann die Betreuung vertreten?
+Wildcard certificate	Wildcard-Zertifikat
+Work checklist	Aufgabencheckliste
+Work details	Aufgabendetails
+Work inbox	Aufgabeneingang
+Work items	Aufgaben
+X, TikTok, and Media start as presets; custom values can be added or removed.	X, TikTok und Media sind Vorgaben; eigene Werte können hinzugefügt oder entfernt werden.
+You are exploring sample data. Use Search all assets to find PostgreSQL, then open its details or View on map.	Sie erkunden Beispieldaten. Suchen Sie unter Alle Ressourcen durchsuchen nach PostgreSQL und öffnen Sie die Details oder die Karte.
+Your IT, at a glance	Ihre IT auf einen Blick
+Your workspace is kept. A backup is created before installation. ITGLA closes for installation; Windows restarts automatically when installation succeeds. Other systems may ask for installation confirmation.	Ihr Arbeitsbereich bleibt erhalten und wird vor der Installation gesichert. ITGLA wird für die Installation geschlossen und unter Windows nach Erfolg neu gestartet. Andere Systeme können eine Installationsbestätigung verlangen.
+Your workspace updates as you choose.	Ihr Arbeitsbereich wird nach Ihrer Auswahl aktualisiert.
+[Direct] 	[Direkt] 
+[Manual] 	[Manuell] 
+⌕  Search every field	⌕  Alle Felder durchsuchen
+Click to sort ascending · Numbers sort by value	Klicken für aufsteigende Sortierung · Zahlen nach Wert
+Activate to change sort direction. Use Fit columns to resize without a pointer.	Aktivieren zum Ändern der Sortierrichtung. Spalten einpassen funktioniert ohne Maus.
+Activate to open work details.	Aktivieren zum Öffnen der Aufgabendetails.
+Copy all displayed rows in this column. Does not change sorting.	Alle angezeigten Zeilen dieser Spalte kopieren. Die Sortierung bleibt unverändert.

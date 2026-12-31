@@ -1,3 +1,4 @@
+const adminBase = `http://127.0.0.1:${process.env.ITGLA_ADMIN_FIXTURE_PORT || "4174"}`;
 const { expect, test } = require("@playwright/test");
 
 for (const viewport of [
@@ -10,7 +11,7 @@ for (const viewport of [
       if (message.type() === "error") errors.push(message.text());
     });
     await page.setViewportSize(viewport);
-    await page.goto("http://127.0.0.1:4174/admin");
+    await page.goto(`${adminBase}/admin`);
     await expect(page.getByRole("heading", { name: "Site analytics" })).toBeVisible();
 
     await page.getByLabel("Username").fill("admin");
@@ -48,7 +49,7 @@ for (const viewport of [
 
 test("analytics API rejects unauthenticated metrics", async ({ request }) => {
   for (const name of ["overview", "download-summary", "download-events", "download-events-page"]) {
-    const response = await request.get(`http://127.0.0.1:4174/admin/api/${name}`);
+    const response = await request.get(`${adminBase}/admin/api/${name}`);
     expect(response.status()).toBe(401);
   }
 });
@@ -57,7 +58,7 @@ test("slow chart and feedback resources do not block document load or sign-in", 
   await page.clock.install();
   await page.route("**/admin/chart.umd.min.js", () => {});
   await page.route("**/admin/feedback.js", () => {});
-  await page.goto("http://127.0.0.1:4174/admin", { waitUntil: "load", timeout: 5000 });
+  await page.goto(`${adminBase}/admin`, { waitUntil: "load", timeout: 5000 });
   await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeEnabled();
   expect(await page.evaluate(() => document.readyState)).toBe("complete");
   expect(await page.evaluate(() => performance.getEntriesByType("resource").some((entry) => entry.name.includes("chart.umd")))).toBe(false);
@@ -78,7 +79,7 @@ test("a stalled section preserves other data and hidden tabs are fetched on dema
   await page.route("**/admin/api/events?*", () => {});
   const paths = [];
   page.on("request", (request) => paths.push(new URL(request.url()).pathname));
-  await page.goto("http://127.0.0.1:4174/admin");
+  await page.goto(`${adminBase}/admin`);
   await page.getByLabel("Username").fill("admin");
   await page.getByLabel("Password").fill("test-password");
   const events = page.waitForRequest("**/admin/api/events?*");
@@ -101,7 +102,7 @@ test("a stalled section preserves other data and hidden tabs are fetched on dema
 });
 
 async function signIn(page) {
-  await page.goto("http://127.0.0.1:4174/admin");
+  await page.goto(`${adminBase}/admin`);
   await page.getByLabel("Username").fill("admin");
   await page.getByLabel("Password").fill("test-password");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -164,7 +165,7 @@ test("expired session requires sign-in and sign-out failure stays visible", asyn
 test("stalled login request times out and restores the sign-in button", async ({ page }) => {
   await page.clock.install();
   await page.route("**/admin/api/login", () => {});
-  await page.goto("http://127.0.0.1:4174/admin");
+  await page.goto(`${adminBase}/admin`);
   await page.getByLabel("Username").fill("admin");
   await page.getByLabel("Password").fill("test-password");
   const request = page.waitForRequest("**/admin/api/login");
@@ -175,7 +176,7 @@ test("stalled login request times out and restores the sign-in button", async ({
   await expect(page.locator("#login-error")).toContainText("timed out");
   await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeEnabled();
   await expect(page.locator("#login-button")).not.toHaveAttribute("aria-busy");
-  await expect(page).toHaveURL("http://127.0.0.1:4174/admin");
+  await expect(page).toHaveURL(`${adminBase}/admin`);
 });
 
 for (const failure of ["JavaScript disabled", "login script unavailable"]) {
@@ -186,7 +187,7 @@ for (const failure of ["JavaScript disabled", "login script unavailable"]) {
       if (failure === "login script unavailable") {
         await page.route("**/admin/admin.js", (route) => route.abort());
       }
-      await page.goto("http://127.0.0.1:4174/admin");
+      await page.goto(`${adminBase}/admin`);
       await expect(page.locator("#login")).toBeHidden();
       await expect(page.locator("#login-button")).toBeDisabled();
       await expect(page.locator("#username")).not.toHaveAttribute("name");
@@ -200,7 +201,7 @@ for (const failure of ["JavaScript disabled", "login script unavailable"]) {
         document.querySelector("#password").value = "not-a-real-password";
         document.querySelector("#password").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
       });
-      await expect(page).toHaveURL("http://127.0.0.1:4174/admin");
+      await expect(page).toHaveURL(`${adminBase}/admin`);
       expect(submitted).toEqual([]);
     } finally {
       await context.close();
@@ -209,7 +210,7 @@ for (const failure of ["JavaScript disabled", "login script unavailable"]) {
 }
 
 test("legacy admin credential URLs redirect to a clean sign-in page", async ({ request }) => {
-  const response = await request.get("http://127.0.0.1:4174/admin?username=example&password=not-a-real-password", { maxRedirects: 0 });
+  const response = await request.get(`${adminBase}/admin?username=example&password=not-a-real-password`, { maxRedirects: 0 });
   expect(response.status()).toBe(303);
   expect(response.headers().location).toBe("/admin");
   expect(response.headers()["cache-control"]).toBe("no-store");

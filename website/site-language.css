@@ -1,0 +1,5 @@
+.language-picker { display: inline-flex; align-items: center; gap: .4rem; flex-shrink: 0; font: inherit; font-size: .8rem; }
+.language-picker select { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 4px; padding: .35rem; min-height: 32px; }
+.language-picker select:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+html[lang="de"] h1, html[lang="de"] h2, html[lang="de"] p { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 800px) { .site-header { flex-wrap: wrap; gap: .65rem; } .language-picker { margin-left: auto; } }

@@ -1,0 +1,18 @@
+CNAME or public address (not the origin)	CNAME oder öffentliche Adresse (nicht der Ursprung)
+Choose a table or enter its full path	Tabelle auswählen oder vollständigen Pfad eingeben
+Cloudflare proxied; zone/account reference	Cloudflare-Proxy; Zonen-/Kontoreferenz
+Connection column 	Verbindungsspalte 
+Customer platform	Kundenplattform
+Customer portal	Kundenportal
+Date reminders: 	Datumserinnerungen: 
+LAUNCH@	START@
+PUBLISH@	VERÖFFENTLICHUNG@
+PUBLISH@  ·  MEDIA  ·  CHANNEL	VERÖFFENTLICHUNG@  ·  MEDIUM  ·  KANAL
+Public API gateway	Öffentliches API-Gateway
+Renew production API certificate	API-Zertifikat für die Produktion erneuern
+START@	BEGINN@
+START@  ·  DESC  ·  PRIORITY  ·  LAUNCH@	BEGINN@  ·  BESCHREIBUNG  ·  PRIORITÄT  ·  START@
+e.g. SSH, HTTPS, PostgreSQL	z. B. SSH, HTTPS, PostgreSQL
+example.com (optional)	example.com (optional)
+Public or private network. Select exact IPs, names or a small CIDR. Maximum 64 targets, 16 ports and 256 checks. Read-only TCP connections; no login or software identification.	Öffentliches oder privates Netzwerk. Wählen Sie konkrete IPs, Namen oder ein kleines CIDR. Höchstens 64 Ziele, 16 Ports und 256 Prüfungen. Nur lesende TCP-Verbindungen; keine Anmeldung oder Softwareerkennung.
+1. Add or import your Servers.\n2. Open Services and confirm the proposed SSH service ports.\n3. Add Domains and connect the relevant servers.\n4. Use the asset map to review relationships.	1. Server hinzufügen oder importieren.\n2. Unter Dienste vorgeschlagene SSH-Ports bestätigen.\n3. Domains hinzufügen und passende Server verbinden.\n4. Beziehungen in der Ressourcenkarte prüfen.

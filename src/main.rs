@@ -10,7 +10,9 @@ mod free_workspace;
 mod host_collection;
 mod import_data;
 mod in_app_update;
+mod localization;
 mod operational;
+mod operations;
 mod relationships;
 mod reminders;
 mod secrets;
@@ -141,12 +143,12 @@ fn work_to_row(work: &WorkItem) -> WorkRow {
     WorkRow {
         id: i32::try_from(work.id).unwrap_or(i32::MAX),
         title: work.title.as_str().into(),
-        kind: work.kind.label().into(),
-        status: work.status.label().into(),
+        kind: localization::text(work.kind.label()).into(),
+        status: localization::text(work.status.label()).into(),
         priority: work.priority.as_str().into(),
         owner: work.owner.as_str().into(),
         due_at: work.due_at.as_str().into(),
-        due_state: work.due_state.label().into(),
+        due_state: localization::text(work.due_state.label()).into(),
         checklist: format!(
             "{}/{} checked",
             work.checklist_completed, work.checklist_total
@@ -1207,12 +1209,12 @@ fn import_column_rows(data: &TabularData, mappings: &[usize]) -> Vec<ImportColum
 }
 
 fn show_error(window: &AppWindow, error: &dyn std::fmt::Display) {
-    window.set_status_message(SharedString::from(error.to_string()));
+    window.set_status_message(localization::text(&error.to_string()).into());
     window.set_status_is_error(true);
 }
 
 fn show_status(window: &AppWindow, message: &str) {
-    window.set_status_message(message.into());
+    window.set_status_message(localization::text(message).into());
     window.set_status_is_error(false);
 }
 
@@ -1452,7 +1454,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let site_import_session = Rc::new(RefCell::new(SiteImportSession::default()));
     let work_list_state = Rc::new(RefCell::new(WorkListState::default()));
     let window = AppWindow::new()?;
+    localization::setup(&window, repository.clone(), real_repository.clone());
     operational::setup(&window, repository.clone());
+    operations::setup(&window, repository.clone());
     topology::setup(&window, repository.clone());
     tables::setup(&window);
     workspace::setup(&window, repository.clone());

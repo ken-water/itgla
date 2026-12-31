@@ -1,0 +1,204 @@
+ITGLA - Local-first IT Asset Inventory | IT in a glance	ITGLA - Lokale IT-Inventarisierung | IT auf einen Blick
+IT in a glance. Connect business, server, service and domain records for everyday work and handovers. Free local-first desktop app; download the current free desktop release.	IT auf einen Blick. Verknüpfen Sie Geschäftsbereiche, Server, Dienste und Domains für Alltag und Übergaben. Kostenlose Desktop-App mit lokaler Datenspeicherung.
+Skip to main content	Zum Hauptinhalt springen
+ITGLA home	ITGLA-Startseite
+Main navigation	Hauptnavigation
+Product	Produkt
+Inventory	Inventar
+Downloads	Downloads
+Free local desktop · version 0.6.6	Kostenlose lokale Desktop-App · Version 0.6.6
+IT in a glance.	IT auf einen Blick.
+Know what you have. See how it connects.	Wissen, was Sie haben. Verstehen, wie es zusammenhängt.
+Where does this service run? Find its server, port and access details in one place. Start with one server; add connections when you need them.	Wo läuft dieser Dienst? Finden Sie Server, Port und Zugangsinformationen an einem Ort. Beginnen Sie mit einem Server und ergänzen Sie Verbindungen nach Bedarf.
+Download current release	Aktuelle Version herunterladen
+All platforms & checksums	Alle Plattformen und Prüfsummen
+Shown with fictional sample data from ITGLA 0.6.6. Your real workspace stays separate.	Abgebildet mit fiktiven Beispieldaten aus ITGLA 0.6.6. Ihr echter Arbeitsbereich bleibt getrennt.
+Open full-size ITGLA product screenshot in a new tab	ITGLA-Bildschirmfoto in voller Größe in neuem Tab öffnen
+ITGLA desktop with date reminders and a compact handover review summary.	ITGLA-Desktop mit Terminerinnerungen und kompakter Übergabeprüfung.
+ITGLA 0.6.6 · fictional sample data	ITGLA 0.6.6 · fiktive Beispieldaten
+ITGLA 0.6.6 · fictional sample data ·	ITGLA 0.6.6 · fiktive Beispieldaten ·
+See the current desktop workflow	Aktuellen Desktop-Ablauf ansehen
+Open full size	In voller Größe öffnen
+in a new tab	in einem neuen Tab
+From question to answer	Von der Frage zur Antwort
+Find it. Check it. Copy it.	Finden. Prüfen. Kopieren.
+Example: a teammate asks where PostgreSQL runs. Find the service, check its host, then copy the address.	Beispiel: Ein Teammitglied fragt, wo PostgreSQL läuft. Finden Sie den Dienst, prüfen Sie den Host und kopieren Sie die Adresse.
+Open full-size service details screenshot in a new tab	Dienst-Bildschirmfoto in voller Größe in neuem Tab öffnen
+ITGLA desktop service details with the hosting server, related services, contact and recorded activity.	ITGLA-Dienstdetails mit Hosting-Server, verbundenen Diensten, Kontakt und erfassten Aktivitäten.
+Read-only service details · ITGLA 0.6.6 ·	Schreibgeschützte Dienstdetails · ITGLA 0.6.6 ·
+Find the service	Dienst finden
+Open Services and search by name, tag, host, or version. Each port has its own service record.	Öffnen Sie Dienste und suchen Sie nach Name, Tag, Host oder Version. Jeder Port hat einen eigenen Diensteintrag.
+Check the context	Kontext prüfen
+Choose View to read the port, protocol, version, contact and notes. Follow connected assets without entering an edit form. Choose Edit only when something needs changing.	Wählen Sie Anzeigen für Port, Protokoll, Version, Kontakt und Notizen. Folgen Sie verbundenen Ressourcen ohne Bearbeitungsformular. Wählen Sie Bearbeiten nur für Änderungen.
+Copy what you need	Benötigte Angaben kopieren
+Use the service record to copy a port or access address. For SSH, copy the SSH command; HTTP and HTTPS addresses open in your browser.	Kopieren Sie Port oder Zugriffsadresse aus dem Diensteintrag. Bei SSH kopieren Sie den Befehl; HTTP- und HTTPS-Adressen öffnen sich im Browser.
+Start with a URL, a spreadsheet or sample data. Review discovered information before adding it, then record the details only you know. ITGLA does not scan servers without your explicit scope and review.	Beginnen Sie mit einer URL, Tabelle oder Beispieldaten. Prüfen Sie ermittelte Angaben vor der Übernahme und ergänzen Sie eigenes Wissen. ITGLA untersucht Server nicht ohne ausdrücklich festgelegten Umfang und Ihre Prüfung.
+Free local desktop	Kostenlose lokale Desktop-App
+Start without an account.	Ohne Konto starten.
+Keep your inventory on your device. Add a server, confirm its services and connect a domain. Use the map to understand what runs where.	Behalten Sie Ihr Inventar auf Ihrem Gerät. Fügen Sie einen Server hinzu, bestätigen Sie Dienste und verknüpfen Sie eine Domain. Die Karte zeigt, was wo läuft.
+Follow the getting-started guide	Anleitung für den Einstieg
+Browse task guides	Aufgabenanleitungen durchsuchen
+What is free	Was kostenlos ist
+When you need the wider picture	Für den Gesamtüberblick
+Follow the connection.	Den Verbindungen folgen.
+Choose a business to see its domains, servers and services. Select one resource to trace its links. Hide unrelated resources from the diagram and restore them when needed.	Wählen Sie einen Geschäftsbereich für dessen Domains, Server und Dienste. Verfolgen Sie die Verbindungen einzelner Ressourcen. Blenden Sie Unwesentliches aus und bei Bedarf wieder ein.
+Open full-size connection diagram in a new tab	Verbindungsdiagramm in voller Größe in neuem Tab öffnen
+ITGLA connection diagram with color-coded business, domain, server and service nodes, plus a legend for relationship types and selected paths.	ITGLA-Verbindungsdiagramm mit farbigen Geschäftsbereichs-, Domain-, Server- und Dienstknoten sowie Legende für Beziehungstypen und ausgewählte Pfade.
+Explore services, domains and relationships	Dienste, Domains und Beziehungen erkunden
+From business to infrastructure	Vom Geschäftsbereich zur Infrastruktur
+See the resources.	Ressourcen überblicken.
+Understand the connections.	Zusammenhänge verstehen.
+Group resources by business, then follow the domains, servers and services behind it.	Gruppieren Sie Ressourcen nach Geschäftsbereich und verfolgen Sie zugehörige Domains, Server und Dienste.
+Recorded resource path	Erfasster Ressourcenpfad
+RELATIONSHIPS	BEZIEHUNGEN
+Know how to reach it.	Wissen, wie der Zugriff funktioniert.
+Record versions, ports, access addresses, tags, notes, and hosting servers. Keep the practical details beside the service they belong to.	Erfassen Sie Versionen, Ports, Zugriffsadressen, Tags, Notizen und Hosting-Server direkt beim zugehörigen Dienst.
+Know where it points.	Wissen, wohin es verweist.
+Track parent domains, subdomains, registrars, registration and expiry dates, CDN targets, and the servers behind each origin.	Verwalten Sie übergeordnete Domains, Subdomains, Registrare, Registrierungs- und Ablaufdaten, CDN-Ziele und Ursprungsserver.
+Know what depends on it.	Wissen, was davon abhängt.
+Document dependencies, replication, failover, and load balancing. Give each connection a meaning you can refer back to.	Dokumentieren Sie Abhängigkeiten, Replikation, Failover und Lastverteilung. Geben Sie jeder Verbindung eine nachvollziehbare Bedeutung.
+Preparing for a handover?	Eine Übergabe vorbereiten?
+Keep the context when IT changes.	Kontext erhalten, wenn sich IT verändert.
+Build useful records during everyday work, so the next person has a place to start.	Erstellen Sie nützliche Aufzeichnungen im Alltag, damit die nächste Person einen Einstieg findet.
+Staff changes	Personalwechsel
+Keep resource details and maintenance notes together for the next person taking over.	Bewahren Sie Ressourcendetails und Wartungsnotizen für die nächste verantwortliche Person gemeinsam auf.
+Server moves	Serverumzüge
+Review the recorded domains, services and dependencies around a server before planning a move.	Prüfen Sie erfasste Domains, Dienste und Abhängigkeiten eines Servers vor einem Umzug.
+Service handovers	Dienstübergaben
+Find the host, port, version and related services. Keep links to deployment and recovery instructions in notes.	Finden Sie Host, Port, Version und verbundene Dienste. Verlinken Sie Bereitstellungs- und Wiederherstellungsanleitungen in Notizen.
+Company sales	Unternehmensverkäufe
+Start an inventory review of the businesses and resources in scope, including shared infrastructure.	Beginnen Sie mit einer Bestandsprüfung der betroffenen Geschäftsbereiche und Ressourcen einschließlich gemeinsam genutzter Infrastruktur.
+Technology transfers	Technologietransfer
+Use business notes to record links to source code, build instructions and the infrastructure the software needs.	Halten Sie Quellcode-Links, Build-Anleitungen und benötigte Infrastruktur in den Geschäftsbereichsnotizen fest.
+Today, use local records, notes and relationships to prepare this context. A reviewed metadata handover export is available today. Formal acceptance and legal transfer workflows are not available.	Nutzen Sie lokale Einträge, Notizen und Beziehungen zur Vorbereitung. Ein prüfbarer Metadatenexport zur Übergabe ist verfügbar. Formale Abnahme- und rechtliche Übertragungsverfahren sind nicht enthalten.
+Prepare a handover	Übergabe vorbereiten
+Starting from a spreadsheet?	Mit einer Tabelle beginnen?
+Make it useful every day	Nützlich im Alltag
+Less hunting.	Weniger suchen.
+More getting things done.	Mehr erledigen.
+Import your table	Ihre Tabelle importieren
+Start with your existing server spreadsheet. Map Excel, OpenDocument, CSV, or TSV columns and keep additional fields.	Beginnen Sie mit Ihrer vorhandenen Servertabelle. Ordnen Sie Excel-, OpenDocument-, CSV- oder TSV-Spalten zu und behalten Sie zusätzliche Felder.
+Read the import guide	Importanleitung lesen
+Sort and filter	Sortieren und filtern
+Use tags to group server records. Search table values and sort columns to find the detail you need.	Gruppieren Sie Servereinträge mit Tags. Durchsuchen Sie Tabellenwerte und sortieren Sie Spalten für die benötigten Details.
+Copy exactly	Gezielt kopieren
+Copy individual server table cells without selecting a whole row. Keep custom values within reach, too.	Kopieren Sie einzelne Tabellenzellen ohne Auswahl der ganzen Zeile. Auch eigene Werte bleiben griffbereit.
+Your workspace, on your device	Ihr Arbeitsbereich auf Ihrem Gerät
+Infrastructure details	Infrastrukturinformationen
+are your business.	bleiben in Ihrer Hand.
+The desktop workspace uses a local SQLite database. Start without an account and keep your inventory on your own device.	Der Desktop-Arbeitsbereich nutzt eine lokale SQLite-Datenbank. Starten Sie ohne Konto und behalten Sie Ihr Inventar auf Ihrem Gerät.
+Read the privacy policy	Datenschutzerklärung lesen
+Desktop account	Desktop-Konto
+Not required	Nicht erforderlich
+Workspace storage	Arbeitsbereichsspeicher
+Local SQLite	Lokales SQLite
+Cloud sync	Cloud-Synchronisierung
+Not enabled	Nicht aktiviert
+A note on credentials	Hinweis zu Zugangsdaten
+Service credentials can be protected, revealed, and copied on Windows using user-profile encryption. Linux and macOS support metadata only. Keep secrets out of general notes.	Dienstzugangsdaten lassen sich unter Windows mit Benutzerprofil-Verschlüsselung schützen, anzeigen und kopieren. Linux und macOS unterstützen nur Metadaten. Speichern Sie keine Geheimnisse in allgemeinen Notizen.
+Already use a website account?	Haben Sie bereits ein Website-Konto?
+Website account (optional)	Website-Konto (optional)
+Sign in to the website	Bei der Website anmelden
+. The desktop app does not need an account.	. Die Desktop-App benötigt kein Konto.
+Common questions	Häufige Fragen
+A direct answer before you download.	Klare Antworten vor dem Download.
+What is ITGLA?	Was ist ITGLA?
+ITGLA means IT in a glance: a local-first desktop inventory that connects businesses, servers, services and domains. Use records, tags, notes and relationships to keep everyday details clear and prepare for handovers.	ITGLA bedeutet IT auf einen Blick: eine lokale Desktop-Inventarisierung, die Geschäftsbereiche, Server, Dienste und Domains verbindet. Einträge, Tags, Notizen und Beziehungen schaffen Überblick und erleichtern Übergaben.
+Does ITGLA upload server records?	Lädt ITGLA Serverdaten hoch?
+No. The current desktop app stores workspace data in a local SQLite database and does not require an account or cloud sync.	Nein. Die aktuelle Desktop-App speichert Arbeitsbereichsdaten in einer lokalen SQLite-Datenbank und benötigt weder Konto noch Cloud-Synchronisierung.
+Can I import an existing spreadsheet?	Kann ich vorhandene Tabellen importieren?
+Yes. ITGLA accepts Excel, OpenDocument, CSV, and TSV files and lets you map each source column to a built-in field, suggested field, existing custom field, or a new custom field.	Ja. ITGLA unterstützt Excel, OpenDocument, CSV und TSV. Jede Quellspalte lässt sich einem integrierten, vorgeschlagenen, bestehenden eigenen oder neuen eigenen Feld zuordnen.
+Is ITGLA a server control panel?	Ist ITGLA ein Server-Kontrollpanel?
+No. ITGLA keeps asset records and relationships. URL discovery can suggest public domains, pages and DNS information for your review. It does not scan servers without your explicit scope and review, automatically log in to servers, deploy services, or replace monitoring and access-control systems.	Nein. ITGLA verwaltet Ressourceneinträge und Beziehungen. Die URL-Ermittlung schlägt öffentliche Domains, Seiten und DNS-Angaben zur Prüfung vor. Es untersucht Server nicht ohne ausdrücklich festgelegten Umfang und Prüfung, meldet sich nicht automatisch an, stellt keine Dienste bereit und ersetzt keine Überwachung oder Zugriffskontrolle.
+Start with one server	Mit einem Server beginnen
+Start with the server you know.	Beginnen Sie mit einem vertrauten Server.
+Available for Windows and Linux x86_64, plus macOS on Apple silicon and Intel. Windows and macOS packages are not code-signed yet.	Verfügbar für Windows und Linux x86_64 sowie macOS mit Apple silicon und Intel. Windows- und macOS-Pakete sind noch nicht codesigniert.
+Download for Windows	Für Windows herunterladen
+Help shape ITGLA	ITGLA mitgestalten
+Tell us what would make your inventory easier.	Was würde Ihre Inventarverwaltung erleichtern?
+Share a suggestion with the ITGLA project.	Teilen Sie einen Vorschlag mit dem ITGLA-Projekt.
+Maintainer and support	Projektbetreuung und Support
+. Remove credentials, private keys, and real server secrets before sending.	. Entfernen Sie Zugangsdaten, private Schlüssel und echte Servergeheimnisse vor dem Senden.
+Share feedback	Feedback geben
+Feedback	Feedback
+What worked, what got in your way, or what should we build next?	Was hat funktioniert, was hat Sie behindert und was sollten wir als Nächstes entwickeln?
+Email (optional)	E-Mail (optional)
+Leave this field empty	Dieses Feld leer lassen
+Send feedback	Feedback senden
+Footer navigation	Fußzeilennavigation
+Server inventory	Serverinventar
+Import guide	Importanleitung
+Privacy	Datenschutz
+Terms	Nutzungsbedingungen
+Refunds	Erstattungen
+Cookies	Cookies
+Log in	Anmelden
+Sign up	Registrieren
+Sign out	Abmelden
+Personal center	Mein Konto
+Open account menu	Kontomenü öffnen
+Sending…	Wird gesendet…
+The feedback could not be sent.	Das Feedback konnte nicht gesendet werden.
+Thanks — your feedback was received.	Vielen Dank – Ihr Feedback ist eingegangen.
+Download ITGLA v0.6.6	ITGLA v0.6.6 herunterladen
+Download ITGLA for Windows, Linux, or macOS (Apple silicon and Intel) and verify SHA-256 checksums.	Laden Sie ITGLA für Windows, Linux oder macOS (Apple silicon und Intel) herunter und prüfen Sie die SHA-256-Prüfsummen.
+Optional website account; not required for the desktop app	Optionales Website-Konto; für die Desktop-App nicht erforderlich
+Account	Konto
+Desktop 0.6.6 / November 29, 2026	Desktop 0.6.6 / 29. November 2026
+A local infrastructure inventory for IT operators and independent developers. Choose your system below.	Lokales Infrastrukturinventar für IT-Verantwortliche und unabhängige Entwickler. Wählen Sie unten Ihr System.
+Free download · No desktop account · Local workspace	Kostenloser Download · Kein Desktop-Konto · Lokaler Arbeitsbereich
+Choose your operating system	Betriebssystem auswählen
+Platform downloads	Downloads nach Plattform
+Choose the standard installer or a portable archive.	Wählen Sie das Standard-Installationsprogramm oder ein portables Archiv.
+Installer	Installationsprogramm
+Download EXE	EXE herunterladen
+Portable	Portabel
+Download ZIP	ZIP herunterladen
+Unsigned package.	Nicht signiertes Paket.
+Windows may show an unrecognized-app warning. Verify the SHA-256 hash and source before deciding whether to run it.	Windows kann vor einer unbekannten App warnen. Prüfen Sie SHA-256-Prüfsumme und Quelle, bevor Sie die Ausführung entscheiden.
+Windows verification steps	Prüfschritte für Windows
+Debian / Ubuntu · RPM-based · portable	Debian / Ubuntu · RPM-basiert · portabel
+Requires glibc 2.35 or newer, such as Ubuntu 22.04+. Pick the format supported by your distribution.	Erfordert glibc 2.35 oder neuer, etwa Ubuntu 22.04+. Wählen Sie das Format Ihrer Distribution.
+Download DEB	DEB herunterladen
+RPM distributions	RPM-Distributionen
+Download RPM	RPM herunterladen
+Portable application	Portable Anwendung
+Download AppImage	AppImage herunterladen
+The AppImage may need executable permission. Protected service credentials are available on Windows only.	Das AppImage benötigt möglicherweise Ausführungsrechte. Geschützte Dienstzugangsdaten sind nur unter Windows verfügbar.
+Linux verification steps	Prüfschritte für Linux
+Choose the chip type shown in Apple menu > About This Mac.	Wählen Sie den Chiptyp unter Apple-Menü > Über diesen Mac.
+Unsigned and not notarized.	Nicht signiert und nicht notarisiert.
+macOS may block first launch. Verify the source and hash, then follow Apple's guidance if you choose to open it. Metadata only; no protected service credentials.	macOS kann den ersten Start blockieren. Prüfen Sie Quelle und Prüfsumme und befolgen Sie bei Bedarf Apples Anleitung. Nur Metadaten; keine geschützten Dienstzugangsdaten.
+Apple M1, M2, M3 and later	Apple M1, M2, M3 und neuer
+Download Apple silicon DMG	DMG für Apple silicon herunterladen
+Intel processor	Intel-Prozessor
+Download Intel DMG	DMG für Intel herunterladen
+macOS verification steps	Prüfschritte für macOS
+VERIFY YOUR DOWNLOAD	DOWNLOAD PRÜFEN
+Check before you run.	Vor dem Ausführen prüfen.
+Save the package and checksum file in the same folder. A matching hash confirms the file matches the published release; it does not replace code signing.	Speichern Sie Paket und Prüfsummendatei im selben Ordner. Eine passende Prüfsumme bestätigt die Übereinstimmung mit der Veröffentlichung, ersetzt aber keine Codesignierung.
+Download sha256sums	sha256sums herunterladen
+Calculate the hash of your downloaded EXE:	Berechnen Sie die Prüfsumme der heruntergeladenen EXE:
+Compare it with the line for the same filename in	Vergleichen Sie sie mit der Zeile desselben Dateinamens in
+. Use the ZIP filename instead if you chose the portable archive.	. Bei einem portablen Archiv verwenden Sie stattdessen den ZIP-Dateinamen.
+Run this in the download folder. Your downloaded package must report	Führen Sie dies im Downloadordner aus. Das heruntergeladene Paket muss Folgendes melden:
+; files you did not download are skipped.	; nicht heruntergeladene Dateien werden übersprungen.
+Compare with the same filename in	Vergleichen Sie mit demselben Dateinamen in
+. For Intel, replace	. Für Intel ersetzen Sie
+with	durch
+Free local desktop. No account required.	Kostenlose lokale Desktop-App. Kein Konto erforderlich.
+Plan boundaries	Funktionsumfang
+. Overview, global search, recorded-date reminders, backup recovery and metadata handover are included in these 0.6.6 packages.	. Übersicht, globale Suche, erfasste Terminerinnerungen, Sicherungswiederherstellung und Metadatenübergabe sind in diesen 0.6.6-Paketen enthalten.
+BEFORE UPGRADING	VOR DEM UPDATE
+Keep a full database backup.	Vollständige Datenbanksicherung aufbewahren.
+Use Settings > Save full backup. Legacy project JSON does not include the service/domain inventory. Windows-protected credentials may need to be re-entered when moving to another Windows user or device.	Nutzen Sie Einstellungen > Vollständige Sicherung speichern. Ältere Projekt-JSON-Dateien enthalten keine Dienst-/Domaininventare. Bei einem Wechsel des Windows-Benutzers oder Geräts müssen geschützte Zugangsdaten gegebenenfalls neu eingegeben werden.
+The desktop application works without a website account. Website sign-in is separate and does not enable desktop cloud sync.	Die Desktop-App funktioniert ohne Website-Konto. Die Website-Anmeldung ist unabhängig und aktiviert keine Cloud-Synchronisierung.
+What changed in 0.6.6	Neu in 0.6.6
+Less recording. More understanding.	Weniger erfassen. Mehr verstehen.
+Navigate five clear destinations and copy columns directly, without changing sorting.	Fünf klare Bereiche und direktes Spaltenkopieren ohne Änderung der Sortierung.
+Collapse the asset map, scope checks to authorized targets and review host collection before importing.	Ressourcenkarte einklappen, Prüfungen auf autorisierte Ziele begrenzen und Hosterfassung vor dem Import prüfen.
+Download updates inside the client with progress and verification; Windows supports install and restart.	Updates direkt in der App mit Fortschritt und Prüfung herunterladen; Windows unterstützt Installation und Neustart.
+Review dated domain reminders and keep a record of reminder actions.	Terminerinnerungen für Domains prüfen und Erinnerungsaktionen festhalten.
+Back up and restore the full local database, or export a metadata-only handover summary.	Die gesamte lokale Datenbank sichern und wiederherstellen oder eine reine Metadatenübergabe exportieren.
+Filter the relationship map and follow only the resources relevant to your task.	Die Beziehungskarte filtern und nur den für Ihre Aufgabe relevanten Ressourcen folgen.
+View full release notes	Vollständige Versionshinweise ansehen

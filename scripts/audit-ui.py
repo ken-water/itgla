@@ -31,6 +31,8 @@ def contrast(foreground: str, background: str) -> float:
 
 def main() -> int:
     source = UI.read_text(encoding="utf-8")
+    # Contracts describe source English labels; @tr keeps those labels intact.
+    source = re.sub(r'@tr\(("(?:[^"\\]|\\.)*")\)', r'\1', source)
     controls = (ROOT / "ui" / "controls.slint").read_text(encoding="utf-8")
     rust_source = MAIN.read_text(encoding="utf-8")
     failures: list[str] = []

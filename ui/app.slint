@@ -188,7 +188,7 @@ component HeaderCell inherits Rectangle {
     sort-touch := TouchArea {
         width: parent.width - (root.copy-enabled ? 50px : 14px); enabled: root.ascending-mode >= 0; mouse-cursor: pointer;
         clicked => { root.sort(root.current-mode == root.ascending-mode ? root.descending-mode : root.ascending-mode); }
-        Tooltip { text: root.current-mode == root.ascending-mode ? @markdown("Ascending · Click for descending") : root.current-mode == root.descending-mode ? @markdown("Descending · Click for ascending") : @markdown("Click to sort ascending · Numbers sort by value"); }
+        Tooltip { text: @markdown("\\{root.current-mode == root.ascending-mode ? @tr(\"Ascending · Click for descending\") : root.current-mode == root.descending-mode ? @tr(\"Descending · Click for ascending\") : @tr(\"Click to sort ascending · Numbers sort by value\")}"); }
     }
     if root.copy-enabled: ColumnCopyButton { x: parent.width - 46px; y: (parent.height - self.height) / 2; title: root.title; copy => { root.copy(); } }
     header-focus := FocusScope {
@@ -229,19 +229,19 @@ component ServerTableRow inherits Rectangle {
     HorizontalLayout {
         x: 0px; y: 0px; width: parent.width; height: parent.height;
         spacing: 0px; padding: 0px; alignment: start;
-        DataCell { width: root.column-widths[0]; server-id: root.item.id; column-index: 0; value: root.item.name; copy-label: "Name"; cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; show-tooltip: root.show-tooltips; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[1]; server-id: root.item.id; column-index: 1; value: root.item.ip-address; copy-label: "IP address"; copy-enabled: true; cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[3]; server-id: root.item.id; column-index: 3; value: root.item.environment; copy-label: "Environment"; cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[4]; server-id: root.item.id; column-index: 4; value: root.item.status; copy-label: "Status"; cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[5]; server-id: root.item.id; column-index: 5; value: root.item.purpose; copy-label: "Purpose"; cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[6]; server-id: root.item.id; column-index: 6; value: root.item.tags; copy-label: "Tags"; cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[0]; server-id: root.item.id; column-index: 0; value: root.item.name; copy-label: @tr("Name"); cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; show-tooltip: root.show-tooltips; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[1]; server-id: root.item.id; column-index: 1; value: root.item.ip-address; copy-label: @tr("IP address"); copy-enabled: true; cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[3]; server-id: root.item.id; column-index: 3; value: root.item.environment; copy-label: @tr("Environment"); cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[4]; server-id: root.item.id; column-index: 4; value: root.item.status; copy-label: @tr("Status"); cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[5]; server-id: root.item.id; column-index: 5; value: root.item.purpose; copy-label: @tr("Purpose"); cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[6]; server-id: root.item.id; column-index: 6; value: root.item.tags; copy-label: @tr("Tags"); cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
         for value[index] in root.item.custom-values: DataCell { width: root.column-widths[7 + index]; server-id: root.item.id; column-index: 7 + index; value: value; copy-label: root.custom-headers[index]; cell-font-size: root.cell-font-size; hover-font-size: root.hover-font-size; copy(cell-value, label) => { root.copy(cell-value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
         Rectangle {
             width: 188px; horizontal-stretch: 0; background: transparent;
-            if !root.hidden: Button { x: 5px; y: (parent.height - 28px) / 2; width: 44px; height: 28px; text: "Edit"; clicked => { root.edit(); } }
-            if !root.hidden: Button { x: 53px; y: (parent.height - 28px) / 2; width: 58px; height: 28px; text: "Hide"; clicked => { root.hide(); } }
-            if root.hidden: Button { x: 9px; y: (parent.height - 28px) / 2; width: 98px; height: 28px; text: "Restore"; clicked => { root.restore(); } }
-            Button { x: 116px; y: (parent.height - 28px) / 2; width: 66px; height: 28px; compact: true; quiet: true; text: "Copy row"; clicked => { root.copy-row(); } }
+            if !root.hidden: Button { x: 5px; y: (parent.height - 28px) / 2; width: 44px; height: 28px; text: @tr("Edit"); clicked => { root.edit(); } }
+            if !root.hidden: Button { x: 53px; y: (parent.height - 28px) / 2; width: 58px; height: 28px; text: @tr("Hide"); clicked => { root.hide(); } }
+            if root.hidden: Button { x: 9px; y: (parent.height - 28px) / 2; width: 98px; height: 28px; text: @tr("Restore"); clicked => { root.restore(); } }
+            Button { x: 116px; y: (parent.height - 28px) / 2; width: 66px; height: 28px; compact: true; quiet: true; text: @tr("Copy row"); clicked => { root.copy-row(); } }
         }
         Rectangle { width: root.table-width > root.data-width + 188px ? root.table-width - root.data-width - 188px : 0px; background: transparent; }
     }
@@ -261,14 +261,14 @@ component TableHeader inherits Rectangle {
     HorizontalLayout {
         x: 0px; y: 0px; width: parent.width; height: parent.height;
         spacing: 0px; padding: 0px; alignment: start;
-        HeaderCell { width: root.column-widths[0]; title: "NAME"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 0; descending-mode: 1; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(0); } resize(value) => { root.resize(0, value); } }
-        HeaderCell { width: root.column-widths[1]; title: "IP ADDRESS"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 2; descending-mode: 3; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(1); } resize(value) => { root.resize(1, value); } }
-        HeaderCell { width: root.column-widths[3]; title: "ENVIRONMENT"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 6; descending-mode: 7; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(2); } resize(value) => { root.resize(3, value); } }
-        HeaderCell { width: root.column-widths[4]; title: "STATUS"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 8; descending-mode: 9; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(3); } resize(value) => { root.resize(4, value); } }
-        HeaderCell { width: root.column-widths[5]; title: "PURPOSE"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 10; descending-mode: 11; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(4); } resize(value) => { root.resize(5, value); } }
-        HeaderCell { width: root.column-widths[6]; title: "TAGS"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 12; descending-mode: 13; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(5); } resize(value) => { root.resize(6, value); } }
+        HeaderCell { width: root.column-widths[0]; title: @tr("NAME"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 0; descending-mode: 1; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(0); } resize(value) => { root.resize(0, value); } }
+        HeaderCell { width: root.column-widths[1]; title: @tr("IP ADDRESS"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 2; descending-mode: 3; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(1); } resize(value) => { root.resize(1, value); } }
+        HeaderCell { width: root.column-widths[3]; title: @tr("ENVIRONMENT"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 6; descending-mode: 7; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(2); } resize(value) => { root.resize(3, value); } }
+        HeaderCell { width: root.column-widths[4]; title: @tr("STATUS"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 8; descending-mode: 9; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(3); } resize(value) => { root.resize(4, value); } }
+        HeaderCell { width: root.column-widths[5]; title: @tr("PURPOSE"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 10; descending-mode: 11; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(4); } resize(value) => { root.resize(5, value); } }
+        HeaderCell { width: root.column-widths[6]; title: @tr("TAGS"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 12; descending-mode: 13; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(5); } resize(value) => { root.resize(6, value); } }
         for header[index] in root.custom-headers: HeaderCell { width: root.column-widths[7 + index]; title: header; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 14 + index * 2; descending-mode: 15 + index * 2; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(6 + index); } resize(value) => { root.resize(7 + index, value); } }
-        HeaderCell { width: 188px; horizontal-stretch: 0; title: "ACTIONS"; header-font-size: root.header-font-size; }
+        HeaderCell { width: 188px; horizontal-stretch: 0; title: @tr("ACTIONS"); header-font-size: root.header-font-size; }
         Rectangle { width: root.table-width > root.data-width + 188px ? root.table-width - root.data-width - 188px : 0px; background: UiColors.grid-line; }
     }
 }
@@ -285,13 +285,13 @@ component SiteTableHeader inherits Rectangle {
     HorizontalLayout {
         x: 0px; y: 0px; width: parent.width; height: parent.height;
         spacing: 0px; padding: 0px; alignment: start;
-        HeaderCell { width: root.column-widths[0]; title: "NAME"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 0; descending-mode: 1; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(0); } resize(value) => { root.resize(0, value); } }
-        HeaderCell { width: root.column-widths[1]; title: "URL"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 2; descending-mode: 3; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(1); } resize(value) => { root.resize(1, value); } }
-        HeaderCell { width: root.column-widths[2]; title: "ENVIRONMENT"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 4; descending-mode: 5; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(2); } resize(value) => { root.resize(2, value); } }
-        HeaderCell { width: root.column-widths[3]; title: "STATUS"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 6; descending-mode: 7; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(3); } resize(value) => { root.resize(3, value); } }
-        HeaderCell { width: root.column-widths[4]; title: "PURPOSE"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 8; descending-mode: 9; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(4); } resize(value) => { root.resize(4, value); } }
-        HeaderCell { width: root.column-widths[5]; title: "TAGS"; copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 10; descending-mode: 11; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(5); } resize(value) => { root.resize(5, value); } }
-        HeaderCell { width: 188px; horizontal-stretch: 0; title: "ACTIONS"; header-font-size: root.header-font-size; }
+        HeaderCell { width: root.column-widths[0]; title: @tr("NAME"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 0; descending-mode: 1; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(0); } resize(value) => { root.resize(0, value); } }
+        HeaderCell { width: root.column-widths[1]; title: @tr("URL"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 2; descending-mode: 3; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(1); } resize(value) => { root.resize(1, value); } }
+        HeaderCell { width: root.column-widths[2]; title: @tr("ENVIRONMENT"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 4; descending-mode: 5; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(2); } resize(value) => { root.resize(2, value); } }
+        HeaderCell { width: root.column-widths[3]; title: @tr("STATUS"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 6; descending-mode: 7; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(3); } resize(value) => { root.resize(3, value); } }
+        HeaderCell { width: root.column-widths[4]; title: @tr("PURPOSE"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 8; descending-mode: 9; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(4); } resize(value) => { root.resize(4, value); } }
+        HeaderCell { width: root.column-widths[5]; title: @tr("TAGS"); copy-enabled: true; header-font-size: root.header-font-size; ascending-mode: 10; descending-mode: 11; current-mode: root.sort-mode-index; sort(mode) => { root.sort(mode); } copy => { root.copy-column(5); } resize(value) => { root.resize(5, value); } }
+        HeaderCell { width: 188px; horizontal-stretch: 0; title: @tr("ACTIONS"); header-font-size: root.header-font-size; }
     }
 }
 
@@ -309,18 +309,18 @@ component SiteTableRow inherits Rectangle {
     HorizontalLayout {
         x: 0px; y: 0px; width: parent.width; height: parent.height;
         spacing: 0px; padding: 0px; alignment: start;
-        DataCell { width: root.column-widths[0]; server-id: root.item.id; column-index: 0; value: root.item.name; copy-label: "Name"; cell-font-size: root.cell-font-size; show-tooltip: root.show-tooltips; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[1]; server-id: root.item.id; column-index: 1; value: root.item.url; copy-label: "URL"; copy-enabled: true; cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[2]; server-id: root.item.id; column-index: 2; value: root.item.environment; copy-label: "Environment"; cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[3]; server-id: root.item.id; column-index: 3; value: root.item.status; copy-label: "Status"; cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[4]; server-id: root.item.id; column-index: 4; value: root.item.purpose; copy-label: "Purpose"; cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
-        DataCell { width: root.column-widths[5]; server-id: root.item.id; column-index: 5; value: root.item.tags; copy-label: "Tags"; cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[0]; server-id: root.item.id; column-index: 0; value: root.item.name; copy-label: @tr("Name"); cell-font-size: root.cell-font-size; show-tooltip: root.show-tooltips; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[1]; server-id: root.item.id; column-index: 1; value: root.item.url; copy-label: @tr("URL"); copy-enabled: true; cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[2]; server-id: root.item.id; column-index: 2; value: root.item.environment; copy-label: @tr("Environment"); cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[3]; server-id: root.item.id; column-index: 3; value: root.item.status; copy-label: @tr("Status"); cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[4]; server-id: root.item.id; column-index: 4; value: root.item.purpose; copy-label: @tr("Purpose"); cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
+        DataCell { width: root.column-widths[5]; server-id: root.item.id; column-index: 5; value: root.item.tags; copy-label: @tr("Tags"); cell-font-size: root.cell-font-size; copy(value, label) => { root.copy(value, label); } edit(id, column, value) => { root.edit-cell(id, column, value); } }
         Rectangle {
             width: 188px; horizontal-stretch: 0;
-            if !root.hidden: Button { x: 5px; y: (parent.height - 28px) / 2; width: 44px; height: 28px; text: "Edit"; clicked => { root.edit(); } }
-            if !root.hidden: Button { x: 53px; y: (parent.height - 28px) / 2; width: 58px; height: 28px; text: "Hide"; clicked => { root.hide(); } }
-            if root.hidden: Button { x: 9px; y: (parent.height - 28px) / 2; width: 98px; height: 28px; text: "Restore"; clicked => { root.restore(); } }
-            Button { x: 116px; y: (parent.height - 28px) / 2; width: 66px; height: 28px; compact: true; quiet: true; text: "Copy row"; clicked => { root.copy-row(); } }
+            if !root.hidden: Button { x: 5px; y: (parent.height - 28px) / 2; width: 44px; height: 28px; text: @tr("Edit"); clicked => { root.edit(); } }
+            if !root.hidden: Button { x: 53px; y: (parent.height - 28px) / 2; width: 58px; height: 28px; text: @tr("Hide"); clicked => { root.hide(); } }
+            if root.hidden: Button { x: 9px; y: (parent.height - 28px) / 2; width: 98px; height: 28px; text: @tr("Restore"); clicked => { root.restore(); } }
+            Button { x: 116px; y: (parent.height - 28px) / 2; width: 66px; height: 28px; compact: true; quiet: true; text: @tr("Copy row"); clicked => { root.copy-row(); } }
         }
     }
 }
@@ -331,7 +331,7 @@ component TagChoice inherits Rectangle {
     border-width: tag-focus.has-focus ? 2px : 0px; border-color: UiColors.focus;
     forward-focus: tag-focus;
     accessible-role: button;
-    accessible-label: "Filter by " + root.label;
+    accessible-label: @tr("Filter by ") + root.label;
     accessible-action-default => { root.chosen(); }
     Text { x: 10px; width: parent.width - 20px; height: parent.height; text: root.label; color: root.selected ? UiColors.success : UiColors.muted; font-size: root.label-font-size; font-weight: root.selected ? 700 : 500; vertical-alignment: center; overflow: elide; }
     tag-touch := TouchArea { mouse-cursor: pointer; clicked => { root.chosen(); } }
@@ -347,7 +347,7 @@ component ImportMappingRow inherits Rectangle {
     height: 62px; background: UiColors.surface;
     Rectangle { y: parent.height - 1px; width: parent.width; height: 1px; background: UiColors.raised; }
     Text { x: 8px; y: 8px; width: 210px; text: root.column.source-name; color: UiColors.text; font-size: root.label-font-size; font-weight: 700; overflow: elide; }
-    Text { x: 8px; y: 31px; width: 300px; text: root.column.sample == "" ? "No sample value" : root.column.sample; color: UiColors.muted; font-size: root.sample-font-size; overflow: elide; }
+    Text { x: 8px; y: 31px; width: 300px; text: root.column.sample == "" ? @tr("No sample value") : root.column.sample; color: UiColors.muted; font-size: root.sample-font-size; overflow: elide; }
     mapping-box := ComboBox {
         x: parent.width - 250px; y: 13px; width: 242px; height: 36px;
         model: root.mapping-options; current-index: root.column.mapping-index;
@@ -372,14 +372,18 @@ component WorkListRow inherits Rectangle {
     Text { x: 14px; y: 8px; width: parent.width - 170px; height: 24px; text: root.item.title; color: UiColors.text; font-size: root.title-font-size; font-weight: 700; overflow: elide; }
     Text { x: 14px; y: 36px; width: 180px; height: 20px; text: root.item.kind + "  ·  " + root.item.checklist; color: UiColors.muted; font-size: root.metadata-font-size; overflow: elide; }
     Text { x: parent.width - 226px; y: 8px; width: 116px; height: 20px; text: root.item.status; color: root.item.status == "Done" ? UiColors.muted : root.item.status == "Blocked" ? UiColors.error : UiColors.success; font-size: root.metadata-font-size; font-weight: 700; horizontal-alignment: right; }
-    Button { x: parent.width - 102px; y: 5px; width: 92px; height: 28px; text: root.item.status == "In progress" ? "Done" : root.item.status == "Blocked" ? "Resume" : root.item.status == "Done" || root.item.status == "Cancelled" ? "Reopen" : "Start"; clicked => { root.quick-status(root.item.id, root.item.status == "In progress" ? "done" : root.item.status == "Blocked" ? "in_progress" : root.item.status == "Done" || root.item.status == "Cancelled" ? "planned" : "in_progress"); } }
-    if root.item.status == "In progress" || root.item.status == "Ready": Button { x: parent.width - 102px; y: 39px; width: 92px; height: 28px; text: "Block"; clicked => { root.quick-status(root.item.id, "blocked"); } }
+    Button { x: parent.width - 102px; y: 5px; width: 92px; height: 28px; text: root.item.status == @tr("In progress") ? @tr("Done") : root.item.status == @tr("Blocked") ? @tr("Resume") : root.item.status == @tr("Done") || root.item.status == @tr("Cancelled") ? @tr("Reopen") : @tr("Start"); clicked => { root.quick-status(root.item.id, root.item.status == "In progress" ? "done" : root.item.status == "Blocked" ? "in_progress" : root.item.status == "Done" || root.item.status == "Cancelled" ? "planned" : "in_progress"); } }
+    if root.item.status == "In progress" || root.item.status == "Ready": Button { x: parent.width - 102px; y: 39px; width: 92px; height: 28px; text: @tr("Block"); clicked => { root.quick-status(root.item.id, "blocked"); } }
     Text { x: parent.width - 330px; y: 50px; width: 218px; height: 20px; text: root.item.priority + " · " + root.item.due-state + (root.item.due-at == "" ? "" : " " + root.item.due-at) + " · " + root.item.scope; color: root.item.due-state == "Overdue" ? UiColors.error : root.item.due-state == "Due today" || root.item.due-state == "Due soon" ? UiColors.warning : UiColors.muted; font-size: root.metadata-font-size; font-weight: root.item.due-state == "Overdue" || root.item.due-state == "Due today" ? 700 : 400; horizontal-alignment: right; overflow: elide; }
     row-touch := TouchArea { x: 0; y: 0; width: parent.width - 108px; height: parent.height; mouse-cursor: pointer; clicked => { root.selected(root.item.id); } }
     row-focus := FocusScope { width: 0px; key-pressed(event) => { if event.text == Key.Space || event.text == Key.Return { root.selected(root.item.id); return accept; } return reject; } }
 }
 
 export component AppWindow inherits Window {
+    out property <string> language-marker: @tr("en");
+    in-out property <int> language-index: 0;
+    callback language-changed(int);
+    callback open-operations();
     in-out property <bool> server-editor-open: false;
     in-out property <bool> site-editor-open: false;
     in-out property <bool> endpoints-open: false;
@@ -399,7 +403,7 @@ export component AppWindow inherits Window {
     callback endpoint-new;
     endpoint-new => { root.endpoint-id = 0; root.endpoint-port = ""; root.endpoint-transport = 0; root.endpoint-protocol = ""; root.endpoint-purpose = ""; }
     changed endpoints-open => { if root.endpoints-open { ports-popup.show(); } else { ports-popup.close(); overview-tab.focus(); } }
-    title: "ITGLA - IT Resource Workspace";
+    title: @tr("ITGLA - IT Resource Workspace");
     icon: @image-url("../assets/itgla.png");
     preferred-width: 1240px; preferred-height: 800px; min-width: 1000px; min-height: 640px; background: UiColors.canvas;
     in property <[ServerRow]> servers;
@@ -763,7 +767,7 @@ export component AppWindow inherits Window {
     in-out property <[string]> inventory-target-labels;
     in-out property <[InventoryRow]> inventory-relations;
     in-out property <string> inventory-query;
-    in-out property <string> inventory-filter-label: "All servers";
+    in-out property <string> inventory-filter-label: @tr("All servers");
     in-out property <int> inventory-server-filter: 0;
     in-out property <bool> inventory-show-hidden: false;
     in-out property <bool> inventory-credentials-available: false;
@@ -958,29 +962,30 @@ export component AppWindow inherits Window {
         x: 0; y: 0; width: parent.width; height: 56px; background: UiColors.header;
         Rectangle { x: 0; y: parent.height - 1px; width: parent.width; height: 1px; background: UiColors.success; }
         Text { x: 28px; y: 12px; text: "ITGLA"; color: #d7ee9d; font-size: UiColors.body-size + 7px; font-weight: 800; letter-spacing: 1px; }
-        workspace-search-trigger := Button { x: 140px; y: 10px; width: max(180px, parent.width - 540px); height: 36px; text: "Search all assets"; clicked => { root.open-workspace-search(); } }
-        if root.demo-mode: Text { x: 24px; y: 42px; width: 110px; text: "DEMO"; color: #dceee8; font-size: root.caption-font-size; font-weight: 800; horizontal-alignment: center; }
-        Text { x: parent.width - 370px; y: 22px; width: 114px; text: root.active-tab == 0 ? root.server-count + (root.server-count == 1 ? " SERVER" : " SERVERS") : root.active-tab == 1 ? root.site-count + (root.site-count == 1 ? " SITE" : " SITES") : root.active-tab == 4 ? "SERVICES" : root.active-tab == 5 ? "DOMAINS" : root.active-tab == 6 ? "BUSINESSES" : root.active-tab == 7 ? "CONNECTIONS" : root.active-tab == 8 ? "OVERVIEW" : root.active-tab == 9 ? "ASSETS" : root.active-tab == 13 ? "REMINDERS" : "SETTINGS"; color: #dceee8; font-size: root.caption-font-size; font-weight: 700; horizontal-alignment: right; }
-        guide-trigger := Button { x: parent.width - 246px; y: 10px; width: 76px; height: 36px; text: "Guide"; clicked => { root.onboarding-open = true; } }
-        appearance-trigger := Button { x: parent.width - 150px; y: 10px; width: 122px; height: 36px; text: "Appearance"; clicked => { root.open-appearance(); } }
+        workspace-search-trigger := Button { x: 140px; y: 10px; width: max(180px, parent.width - 540px); height: 36px; text: @tr("Search all assets"); clicked => { root.open-workspace-search(); } }
+        if root.demo-mode: Text { x: 24px; y: 42px; width: 110px; text: @tr("DEMO"); color: #dceee8; font-size: root.caption-font-size; font-weight: 800; horizontal-alignment: center; }
+        Text { x: parent.width - 370px; y: 22px; width: 114px; text: root.active-tab == 0 ? root.server-count + (root.server-count == 1 ? " SERVER" : " SERVERS") : root.active-tab == 1 ? root.site-count + (root.site-count == 1 ? " SITE" : " SITES") : root.active-tab == 4 ? @tr("SERVICES") : root.active-tab == 5 ? @tr("DOMAINS") : root.active-tab == 6 ? @tr("BUSINESSES") : root.active-tab == 7 ? @tr("CONNECTIONS") : root.active-tab == 8 ? @tr("OVERVIEW") : root.active-tab == 9 ? @tr("ASSETS") : root.active-tab == 13 ? @tr("REMINDERS") : @tr("SETTINGS"); color: #dceee8; font-size: root.caption-font-size; font-weight: 700; horizontal-alignment: right; }
+        guide-trigger := Button { x: parent.width - 246px; y: 10px; width: 76px; height: 36px; text: @tr("Guide"); clicked => { root.onboarding-open = true; } }
+        appearance-trigger := Button { x: parent.width - 150px; y: 10px; width: 122px; height: 36px; text: @tr("Appearance"); clicked => { root.open-appearance(); } }
     }
 
     Rectangle {
         x: 12px; y: 72px; width: 152px; height: parent.height - 88px;
         background: UiColors.surface; border-radius: 8px;
-        overview-tab := NavigationTab { x: 6px; y: 12px; width: parent.width - 12px; height: 40px; label: "Overview"; selected: root.active-tab == 8; activated => { root.request-tab(8); } }
-        NavigationTab { x: 6px; y: 56px; width: parent.width - 12px; height: 40px; label: "Assets"; selected: root.active-tab == 9 || root.active-tab == 0 || root.active-tab == 4 || root.active-tab == 5 || root.active-tab == 6 || root.active-tab == 1; activated => { if !root.update-dialog-open && !root.collector-open && !root.active-checks-open && !root.handover-preview-open && !root.restore-confirm-open && !root.onboarding-open && !root.endpoints-open && !root.appearance-open && !root.workspace-search-open && root.workspace-reminder-key == "" { root.asset-shortcuts-open = !root.asset-shortcuts-open; root.request-tab(9); } } }
+        overview-tab := NavigationTab { x: 6px; y: 12px; width: parent.width - 12px; height: 40px; label: @tr("Overview"); selected: root.active-tab == 8; activated => { root.request-tab(8); } }
+        NavigationTab { x: 6px; y: 56px; width: parent.width - 12px; height: 40px; label: @tr("Assets"); selected: root.active-tab == 9 || root.active-tab == 0 || root.active-tab == 4 || root.active-tab == 5 || root.active-tab == 6 || root.active-tab == 1; activated => { if !root.update-dialog-open && !root.collector-open && !root.active-checks-open && !root.handover-preview-open && !root.restore-confirm-open && !root.onboarding-open && !root.endpoints-open && !root.appearance-open && !root.workspace-search-open && root.workspace-reminder-key == "" { root.asset-shortcuts-open = !root.asset-shortcuts-open; root.request-tab(9); } } }
         if root.asset-shortcuts-open: Rectangle { x: 0; y: 100px; width: parent.width; height: 196px; background: transparent;
-            servers-tab := NavigationTab { x: 16px; y: 0px; width: parent.width - 22px; height: 34px; label: "Servers"; selected: root.active-tab == 0; activated => { root.request-tab(0); } }
-            NavigationTab { x: 16px; y: 38px; width: parent.width - 22px; height: 34px; label: "Services"; selected: root.active-tab == 4; activated => { root.request-tab(4); } }
-            NavigationTab { x: 16px; y: 76px; width: parent.width - 22px; height: 34px; label: "Domains"; selected: root.active-tab == 5; activated => { root.request-tab(5); } }
-            NavigationTab { x: 16px; y: 114px; width: parent.width - 22px; height: 34px; label: "Businesses"; selected: root.active-tab == 6; activated => { root.request-tab(6); } }
-            sites-tab := NavigationTab { x: 16px; y: 152px; width: parent.width - 22px; height: 34px; label: "Bookmarks"; selected: root.active-tab == 1; activated => { root.request-tab(1); } }
+            servers-tab := NavigationTab { x: 16px; y: 0px; width: parent.width - 22px; height: 34px; label: @tr("Servers"); selected: root.active-tab == 0; activated => { root.request-tab(0); } }
+            NavigationTab { x: 16px; y: 38px; width: parent.width - 22px; height: 34px; label: @tr("Services"); selected: root.active-tab == 4; activated => { root.request-tab(4); } }
+            NavigationTab { x: 16px; y: 76px; width: parent.width - 22px; height: 34px; label: @tr("Domains"); selected: root.active-tab == 5; activated => { root.request-tab(5); } }
+            NavigationTab { x: 16px; y: 114px; width: parent.width - 22px; height: 34px; label: @tr("Businesses"); selected: root.active-tab == 6; activated => { root.request-tab(6); } }
+            sites-tab := NavigationTab { x: 16px; y: 152px; width: parent.width - 22px; height: 34px; label: @tr("Bookmarks"); selected: root.active-tab == 1; activated => { root.request-tab(1); } }
         }
-        NavigationTab { x: 6px; y: root.asset-shortcuts-open ? 308px : 100px; width: parent.width - 12px; height: 40px; label: "Asset map"; selected: root.active-tab == 7; activated => { root.request-tab(7); } }
-        NavigationTab { x: 6px; y: root.asset-shortcuts-open ? 352px : 144px; width: parent.width - 12px; height: 40px; label: "Reminders"; selected: root.active-tab == 13; activated => { root.request-tab(13); } }
-        if root.available-version != "": Button { x: 6px; y: parent.height - 100px; width: parent.width - 12px; height: 36px; text: "Update " + root.available-version; primary: true; clicked => { root.open-update-download(); } }
-        settings-tab := NavigationTab { x: 6px; y: parent.height - 54px; width: parent.width - 12px; height: 42px; label: "Settings"; selected: root.active-tab == 2; activated => { root.request-tab(2); } }
+        NavigationTab { x: 6px; y: root.asset-shortcuts-open ? 308px : 100px; width: parent.width - 12px; height: 40px; label: @tr("Asset map"); selected: root.active-tab == 7; activated => { root.request-tab(7); } }
+        NavigationTab { x: 6px; y: root.asset-shortcuts-open ? 352px : 144px; width: parent.width - 12px; height: 40px; label: @tr("Reminders"); selected: root.active-tab == 13; activated => { root.request-tab(13); } }
+        Button { x: 6px; y: root.asset-shortcuts-open ? 398px : 190px; width: parent.width - 12px; height: 40px; text: @tr("Operations"); enabled: !root.demo-mode; clicked => { root.open-operations(); } }
+        if root.available-version != "": Button { x: 6px; y: parent.height - 100px; width: parent.width - 12px; height: 36px; text: @tr("Update ") + root.available-version; primary: true; clicked => { root.open-update-download(); } }
+        settings-tab := NavigationTab { x: 6px; y: parent.height - 54px; width: parent.width - 12px; height: 42px; label: @tr("Settings"); selected: root.active-tab == 2; activated => { root.request-tab(2); } }
     }
 
     if root.active-tab == 8 || root.active-tab == 9 || root.active-tab == 13: WorkspacePanel {
@@ -1080,27 +1085,27 @@ export component AppWindow inherits Window {
 
     if root.active-tab == 0: Rectangle {
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - (root.server-editor-open ? 468px : 24px); height: parent.height - 104px; background: transparent;
-        Text { x: 0; y: 0; text: root.show-hidden ? "Hidden servers" : root.active-tag == "" ? "Servers" : "Servers tagged " + root.active-tag; color: UiColors.text; font-size: root.large-font-size; font-weight: 750; }
-        Button { x: 0; y: 40px; width: 126px; height: 32px; compact: true; primary: true; text: "New server"; clicked => { root.server-context-load(0); root.editing-id = 0; root.editing-name = ""; root.editing-ip-address = ""; root.editing-ports = ""; root.editing-environment = root.environment-options[0]; root.editing-status = root.status-options[0]; root.editing-purpose = ""; root.editing-tags = ""; root.status-message = ""; root.server-editor-open = true; } }
-        Button { x: 134px; y: 40px; width: 160px; height: 32px; compact: true; quiet: true; text: root.active-tag == "" ? "Filter tags" : root.active-tag; clicked => { server-tags-popup.show(); } }
+        Text { x: 0; y: 0; text: root.show-hidden ? @tr("Hidden servers") : root.active-tag == "" ? @tr("Servers") : @tr("Servers tagged ") + root.active-tag; color: UiColors.text; font-size: root.large-font-size; font-weight: 750; }
+        Button { x: 0; y: 40px; width: 126px; height: 32px; compact: true; primary: true; text: @tr("New server"); clicked => { root.server-context-load(0); root.editing-id = 0; root.editing-name = ""; root.editing-ip-address = ""; root.editing-ports = ""; root.editing-environment = root.environment-options[0]; root.editing-status = root.status-options[0]; root.editing-purpose = ""; root.editing-tags = ""; root.status-message = ""; root.server-editor-open = true; } }
+        Button { x: 134px; y: 40px; width: 160px; height: 32px; compact: true; quiet: true; text: root.active-tag == "" ? @tr("Filter tags") : root.active-tag; clicked => { server-tags-popup.show(); } }
         server-tags-popup := PopupWindow {
             x: 134px; y: 76px; width: 240px; height: min(360px, 52px + root.available-tags.length * 40px); close-policy: close-on-click-outside;
             Rectangle { background: UiColors.surface; border-width: 1px; border-color: UiColors.border;
                 ScrollView { VerticalLayout { padding: 8px; spacing: 4px;
-                    Button { text: "All servers"; clicked => { root.tag-selected(""); server-tags-popup.close(); } }
+                    Button { text: @tr("All servers"); clicked => { root.tag-selected(""); server-tags-popup.close(); } }
                     for tag in root.available-tags: Button { text: tag; clicked => { root.tag-selected(tag); server-tags-popup.close(); } }
                 } }
             }
         }
-        Button { x: parent.width - 132px; y: -4px; width: 132px; height: 32px; text: root.show-hidden ? "Back to active" : "Hidden (" + root.hidden-count + ")"; clicked => { root.show-hidden-changed(!root.show-hidden); } }
+        Button { x: parent.width - 132px; y: -4px; width: 132px; height: 32px; text: root.show-hidden ? @tr("Back to active") : @tr("Hidden (") + root.hidden-count + ")"; clicked => { root.show-hidden-changed(!root.show-hidden); } }
         HorizontalLayout {
             x: 0; y: 82px; width: parent.width; height: 36px; spacing: 8px;
-            Button { compact: true; text: "Import servers"; clicked => { root.request-table-import(false); } }
-            Button { compact: true; quiet: true; text: "Fit columns"; clicked => { root.auto-fit-columns(); root.server-table-scroll-x = 0px; } }
-            CheckBox { text: "Auto-fit on open"; checked <=> root.fit-columns-on-open; toggled => { root.table-fit-changed(root.fit-columns-on-open, root.site-fit-columns-on-open); if self.checked { root.auto-fit-columns(); root.server-table-scroll-x = 0px; } } }
+            Button { compact: true; text: @tr("Import servers"); clicked => { root.request-table-import(false); } }
+            Button { compact: true; quiet: true; text: @tr("Fit columns"); clicked => { root.auto-fit-columns(); root.server-table-scroll-x = 0px; } }
+            CheckBox { text: @tr("Auto-fit on open"); checked <=> root.fit-columns-on-open; toggled => { root.table-fit-changed(root.fit-columns-on-open, root.site-fit-columns-on-open); if self.checked { root.auto-fit-columns(); root.server-table-scroll-x = 0px; } } }
             Rectangle { horizontal-stretch: 1; background: transparent; }
         }
-        LineEdit { x: 0; y: 126px; width: parent.width; height: 32px; placeholder-text: "Search every field"; edited(value) => { root.search-changed(value); } }
+        LineEdit { x: 0; y: 126px; width: parent.width; height: 32px; placeholder-text: @tr("Search every field"); edited(value) => { root.search-changed(value); } }
         Rectangle {
             x: 0; y: 162px; width: parent.width; height: parent.height - 162px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border;
             // ScrollView content offsets are signed; headers follow the same horizontal offset.
@@ -1126,7 +1131,7 @@ export component AppWindow inherits Window {
                     }
                 }
             }
-            if root.server-count == 0: Text { x: 40px; y: 130px; width: parent.width - 80px; text: root.show-hidden ? "No hidden servers." : !root.has-server-records ? "No servers yet. Choose New server or import an Excel/CSV table." : "No servers match the current filters."; color: UiColors.muted; font-size: root.small-font-size; horizontal-alignment: center; wrap: word-wrap; }
+            if root.server-count == 0: Text { x: 40px; y: 130px; width: parent.width - 80px; text: root.show-hidden ? @tr("No hidden servers.") : !root.has-server-records ? @tr("No servers yet. Choose New server or import an Excel/CSV table.") : @tr("No servers match the current filters."); color: UiColors.muted; font-size: root.small-font-size; horizontal-alignment: center; wrap: word-wrap; }
         }
     }
 
@@ -1139,47 +1144,47 @@ export component AppWindow inherits Window {
             VerticalLayout {
                 padding: 18px; spacing: 10px;
                 HorizontalLayout {
-                    PanelTitle { text: root.editing-id == 0 ? "Add server" : "Edit server"; token-size: root.panel-title-font-size; }
-                    Button { compact: true; quiet: true; text: "Close"; clicked => { root.server-editor-open = false; } }
+                    PanelTitle { text: root.editing-id == 0 ? @tr("Add server") : @tr("Edit server"); token-size: root.panel-title-font-size; }
+                    Button { compact: true; quiet: true; text: @tr("Close"); clicked => { root.server-editor-open = false; } }
                 }
                 if root.editing-id != 0: HorizontalLayout {
                     spacing: 8px;
-                    Button { text: "Services"; clicked => { root.open-server-inventory(root.editing-id); } }
-                    Button { text: "New"; clicked => { root.server-context-load(0); root.editing-id = 0; root.editing-name = ""; root.editing-ip-address = ""; root.editing-ports = ""; root.editing-environment = root.environment-options[0]; root.editing-status = root.status-options[0]; root.editing-purpose = ""; root.editing-tags = ""; root.status-message = ""; } }
+                    Button { text: @tr("Services"); clicked => { root.open-server-inventory(root.editing-id); } }
+                    Button { text: @tr("New"); clicked => { root.server-context-load(0); root.editing-id = 0; root.editing-name = ""; root.editing-ip-address = ""; root.editing-ports = ""; root.editing-environment = root.environment-options[0]; root.editing-status = root.status-options[0]; root.editing-purpose = ""; root.editing-tags = ""; root.status-message = ""; } }
                 }
-                FieldLabel { text: "NAME *"; token-size: root.caption-font-size; }
-                LineEdit { accessible-label: "Server name"; min-height: root.server-control-height; placeholder-text: "api-gateway-01"; text <=> root.editing-name; }
-                FieldLabel { text: "IP ADDRESS *"; token-size: root.caption-font-size; }
-                server-ip-edit := LineEdit { accessible-label: "Server IP address"; min-height: root.server-control-height; placeholder-text: "203.0.113.10"; text <=> root.editing-ip-address; }
-                FieldLabel { text: "ENVIRONMENT *"; token-size: root.caption-font-size; }
-                ComboBox { accessible-label: "Server environment"; min-height: root.server-control-height; model: root.environment-options; current-value <=> root.editing-environment; }
-                FieldLabel { text: "STATUS *"; token-size: root.caption-font-size; }
-                ComboBox { accessible-label: "Server status"; min-height: root.server-control-height; model: root.status-options; current-value <=> root.editing-status; }
-                FieldLabel { text: "PURPOSE"; token-size: root.caption-font-size; }
-                LineEdit { accessible-label: "Server purpose"; min-height: root.server-control-height; placeholder-text: "Public API gateway"; text <=> root.editing-purpose; }
-                FieldLabel { text: "TAGS"; token-size: root.caption-font-size; }
-                server-tags-edit := LineEdit { accessible-label: "Server tags"; min-height: root.server-control-height; placeholder-text: "api, customer-facing"; text <=> root.editing-tags; }
+                FieldLabel { text: @tr("NAME *"); token-size: root.caption-font-size; }
+                LineEdit { accessible-label: @tr("Server name"); min-height: root.server-control-height; placeholder-text: "api-gateway-01"; text <=> root.editing-name; }
+                FieldLabel { text: @tr("IP ADDRESS *"); token-size: root.caption-font-size; }
+                server-ip-edit := LineEdit { accessible-label: @tr("Server IP address"); min-height: root.server-control-height; placeholder-text: "203.0.113.10"; text <=> root.editing-ip-address; }
+                FieldLabel { text: @tr("ENVIRONMENT *"); token-size: root.caption-font-size; }
+                ComboBox { accessible-label: @tr("Server environment"); min-height: root.server-control-height; model: root.environment-options; current-value <=> root.editing-environment; }
+                FieldLabel { text: @tr("STATUS *"); token-size: root.caption-font-size; }
+                ComboBox { accessible-label: @tr("Server status"); min-height: root.server-control-height; model: root.status-options; current-value <=> root.editing-status; }
+                FieldLabel { text: @tr("PURPOSE"); token-size: root.caption-font-size; }
+                LineEdit { accessible-label: @tr("Server purpose"); min-height: root.server-control-height; placeholder-text: @tr("Public API gateway"); text <=> root.editing-purpose; }
+                FieldLabel { text: @tr("TAGS"); token-size: root.caption-font-size; }
+                server-tags-edit := LineEdit { accessible-label: @tr("Server tags"); min-height: root.server-control-height; placeholder-text: "api, customer-facing"; text <=> root.editing-tags; }
                 AssetContextEditor { form <=> root.server-context; show-environment: false; open-link(url) => { root.open-documentation(url); } }
-                HelperText { text: root.editing-id == 0 ? "A pending SSH service on port 22 will be created in Services. Review it there before confirming." : "Manage ports, versions and access accounts in Services."; token-size: root.body-font-size; }
+                HelperText { text: root.editing-id == 0 ? @tr("A pending SSH service on port 22 will be created in Services. Review it there before confirming.") : @tr("Manage ports, versions and access accounts in Services."); token-size: root.body-font-size; }
                 if root.status-message != "": Text { text: root.status-message; color: root.status-is-error ? UiColors.error : UiColors.success; font-size: root.body-font-size; font-weight: 650; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
             }
         }
-        Button { x: parent.width - self.width - 18px; y: parent.height - root.server-control-height - 14px; width: 160px; height: root.server-control-height; text: root.editing-id == 0 ? "Add server" : "Save changes"; primary: true; clicked => { root.save-server(root.editing-id, root.editing-name, root.editing-ip-address, root.editing-ports, root.editing-environment, root.editing-status, root.editing-purpose, root.editing-tags); } }
+        Button { x: parent.width - self.width - 18px; y: parent.height - root.server-control-height - 14px; width: 160px; height: root.server-control-height; text: root.editing-id == 0 ? @tr("Add server") : @tr("Save changes"); primary: true; clicked => { root.save-server(root.editing-id, root.editing-name, root.editing-ip-address, root.editing-ports, root.editing-environment, root.editing-status, root.editing-purpose, root.editing-tags); } }
     }
 
     if root.active-tab == 1: Rectangle {
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - (root.site-editor-open ? 384px : 24px); height: parent.height - 104px; background: transparent;
-        PageHeader { x: 0; y: 0; text: root.show-hidden-sites ? "Hidden bookmarks" : "Web bookmarks"; token-size: root.page-title-font-size; }
-        Button { x: parent.width - 254px; y: -4px; width: 112px; height: 32px; primary: true; text: "New site"; clicked => { root.editing-site-id = 0; root.editing-site-name = ""; root.editing-site-url = ""; root.editing-site-environment = root.environment-options[0]; root.editing-site-status = root.status-options[0]; root.editing-site-purpose = ""; root.editing-site-tags = ""; root.status-message = ""; root.site-editor-open = true; } }
-        Button { x: parent.width - 132px; y: -4px; width: 132px; height: 32px; text: root.show-hidden-sites ? "Back to active" : "Hidden (" + root.hidden-site-count + ")"; clicked => { root.show-hidden-sites-changed(!root.show-hidden-sites); } }
+        PageHeader { x: 0; y: 0; text: root.show-hidden-sites ? @tr("Hidden bookmarks") : @tr("Web bookmarks"); token-size: root.page-title-font-size; }
+        Button { x: parent.width - 254px; y: -4px; width: 112px; height: 32px; primary: true; text: @tr("New site"); clicked => { root.editing-site-id = 0; root.editing-site-name = ""; root.editing-site-url = ""; root.editing-site-environment = root.environment-options[0]; root.editing-site-status = root.status-options[0]; root.editing-site-purpose = ""; root.editing-site-tags = ""; root.status-message = ""; root.site-editor-open = true; } }
+        Button { x: parent.width - 132px; y: -4px; width: 132px; height: 32px; text: root.show-hidden-sites ? @tr("Back to active") : @tr("Hidden (") + root.hidden-site-count + ")"; clicked => { root.show-hidden-sites-changed(!root.show-hidden-sites); } }
         HorizontalLayout {
             x: 0; y: 62px; width: parent.width; height: 36px; spacing: 12px;
-            Button { compact: true; text: "Import sites"; clicked => { root.request-table-import(true); } }
-            Button { compact: true; quiet: true; text: "Fit columns"; clicked => { root.auto-fit-site-columns(); root.site-table-scroll-x = 0px; } }
-            CheckBox { text: "Auto-fit on open"; checked <=> root.site-fit-columns-on-open; toggled => { root.table-fit-changed(root.fit-columns-on-open, root.site-fit-columns-on-open); if self.checked { root.auto-fit-site-columns(); root.site-table-scroll-x = 0px; } } }
+            Button { compact: true; text: @tr("Import sites"); clicked => { root.request-table-import(true); } }
+            Button { compact: true; quiet: true; text: @tr("Fit columns"); clicked => { root.auto-fit-site-columns(); root.site-table-scroll-x = 0px; } }
+            CheckBox { text: @tr("Auto-fit on open"); checked <=> root.site-fit-columns-on-open; toggled => { root.table-fit-changed(root.fit-columns-on-open, root.site-fit-columns-on-open); if self.checked { root.auto-fit-site-columns(); root.site-table-scroll-x = 0px; } } }
             Rectangle { horizontal-stretch: 1; background: transparent; }
         }
-        LineEdit { x: 0; y: 110px; width: parent.width; height: 38px; placeholder-text: "⌕  Search every field"; text <=> root.site-query; edited(value) => { root.site-search-changed(value); } }
+        LineEdit { x: 0; y: 110px; width: parent.width; height: 38px; placeholder-text: @tr("⌕  Search every field"); text <=> root.site-query; edited(value) => { root.site-search-changed(value); } }
         Rectangle {
             x: 0; y: 162px; width: parent.width; height: parent.height - 162px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border;
             Rectangle {
@@ -1202,7 +1207,7 @@ export component AppWindow inherits Window {
                     }
                 }
             }
-            if root.site-count == 0: Text { x: 40px; y: 94px; width: parent.width - 80px; text: root.show-hidden-sites ? "No hidden sites." : "No sites yet. Add one in the panel on the right, or import an Excel/CSV table."; color: UiColors.muted; font-size: root.small-font-size; horizontal-alignment: center; wrap: word-wrap; }
+            if root.site-count == 0: Text { x: 40px; y: 94px; width: parent.width - 80px; text: root.show-hidden-sites ? @tr("No hidden sites.") : @tr("No sites yet. Add one in the panel on the right, or import an Excel/CSV table."); color: UiColors.muted; font-size: root.small-font-size; horizontal-alignment: center; wrap: word-wrap; }
         }
     }
 
@@ -1212,31 +1217,36 @@ export component AppWindow inherits Window {
             x: 1px; y: 1px; width: parent.width - 2px; height: parent.height - root.server-control-height - 28px;
             VerticalLayout { padding: 18px; spacing: 10px;
                 HorizontalLayout {
-                    PanelTitle { text: root.editing-site-id == 0 ? "Add site" : "Edit site"; token-size: root.panel-title-font-size; }
-                    Button { compact: true; quiet: true; text: "Close"; clicked => { root.site-editor-open = false; } }
+                    PanelTitle { text: root.editing-site-id == 0 ? @tr("Add site") : @tr("Edit site"); token-size: root.panel-title-font-size; }
+                    Button { compact: true; quiet: true; text: @tr("Close"); clicked => { root.site-editor-open = false; } }
                 }
-                FieldLabel { text: "Name *"; token-size: root.caption-font-size; }
-                LineEdit { accessible-label: "Site name"; min-height: root.server-control-height; placeholder-text: "Customer portal"; text <=> root.editing-site-name; }
-                FieldLabel { text: "URL *"; token-size: root.caption-font-size; }
-                LineEdit { accessible-label: "Site URL"; min-height: root.server-control-height; placeholder-text: "https://example.com"; text <=> root.editing-site-url; }
-                FieldLabel { text: "Environment"; token-size: root.caption-font-size; }
+                FieldLabel { text: @tr("Name *"); token-size: root.caption-font-size; }
+                LineEdit { accessible-label: @tr("Site name"); min-height: root.server-control-height; placeholder-text: @tr("Customer portal"); text <=> root.editing-site-name; }
+                FieldLabel { text: @tr("URL *"); token-size: root.caption-font-size; }
+                LineEdit { accessible-label: @tr("Site URL"); min-height: root.server-control-height; placeholder-text: "https://example.com"; text <=> root.editing-site-url; }
+                FieldLabel { text: @tr("Environment"); token-size: root.caption-font-size; }
                 ComboBox { min-height: root.server-control-height; model: root.environment-options; current-value <=> root.editing-site-environment; }
-                FieldLabel { text: "Status"; token-size: root.caption-font-size; }
+                FieldLabel { text: @tr("Status"); token-size: root.caption-font-size; }
                 ComboBox { min-height: root.server-control-height; model: root.status-options; current-value <=> root.editing-site-status; }
-                FieldLabel { text: "Purpose"; token-size: root.caption-font-size; }
-                LineEdit { min-height: root.server-control-height; placeholder-text: "What this site is for"; text <=> root.editing-site-purpose; }
-                FieldLabel { text: "Tags"; token-size: root.caption-font-size; }
+                FieldLabel { text: @tr("Purpose"); token-size: root.caption-font-size; }
+                LineEdit { min-height: root.server-control-height; placeholder-text: @tr("What this site is for"); text <=> root.editing-site-purpose; }
+                FieldLabel { text: @tr("Tags"); token-size: root.caption-font-size; }
                 LineEdit { min-height: root.server-control-height; placeholder-text: "customer-facing, billing"; text <=> root.editing-site-tags; }
                 if root.status-message != "": Text { text: root.status-message; color: root.status-is-error ? UiColors.error : UiColors.success; font-size: root.body-font-size; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
             }
         }
-        Button { x: parent.width - 178px; y: parent.height - root.server-control-height - 14px; width: 160px; height: root.server-control-height; text: root.editing-site-id == 0 ? "Add site" : "Save changes"; primary: true; clicked => { root.save-site(root.editing-site-id, root.editing-site-name, root.editing-site-url, root.editing-site-environment, root.editing-site-status, root.editing-site-purpose, root.editing-site-tags); } }
+        Button { x: parent.width - 178px; y: parent.height - root.server-control-height - 14px; width: 160px; height: root.server-control-height; text: root.editing-site-id == 0 ? @tr("Add site") : @tr("Save changes"); primary: true; clicked => { root.save-site(root.editing-site-id, root.editing-site-name, root.editing-site-url, root.editing-site-environment, root.editing-site-status, root.editing-site-purpose, root.editing-site-tags); } }
     }
 
     if root.active-tab == 2: Rectangle {
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - 24px; height: parent.height - 104px; background: transparent;
-        PageHeader { x: 0; y: 0; text: "Settings"; token-size: root.page-title-font-size; }
-        SectionLabel { x: 0; y: 40px; text: "DISPLAY / CUSTOM FIELDS / BACKUPS"; token-size: root.caption-font-size; }
+        PageHeader { x: 0; y: 0; text: @tr("Settings"); token-size: root.page-title-font-size; }
+        ComboBox { x: parent.width - 180px; y: 0; width: 180px; height: 36px;
+            model: ["English", "Deutsch", "Français"]; current-index: root.language-index;
+            accessible-label: @tr("Language");
+            selected(value) => { root.language-changed(value == "Deutsch" ? 1 : value == "Français" ? 2 : 0); }
+        }
+        SectionLabel { x: 0; y: 40px; text: @tr("DISPLAY / CUSTOM FIELDS / BACKUPS"); token-size: root.caption-font-size; }
         ScrollView {
             content-y <=> root.settings-scroll-y;
             x: 0; y: 74px; width: parent.width; height: parent.height - 144px;
@@ -1246,8 +1256,8 @@ export component AppWindow inherits Window {
                 Rectangle { x: 0; y: 0; width: parent.width; height: 396px + (UiColors.body-size - 11px) * 10; background: UiColors.surface;
                     VerticalLayout {
                         padding: 20px; spacing: 12px;
-                        PanelTitle { height: root.panel-title-font-size + 10px; text: "Appearance"; token-size: root.panel-title-font-size; }
-                        Text { height: UiColors.body-size * 2 + 12px; text: "Choose an option and see it here immediately. You can also open Appearance from any tab."; color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
+                        PanelTitle { height: root.panel-title-font-size + 10px; text: @tr("Appearance"); token-size: root.panel-title-font-size; }
+                        Text { height: UiColors.body-size * 2 + 12px; text: @tr("Choose an option and see it here immediately. You can also open Appearance from any tab."); color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
                         AppearanceControls {
                             height: 220px + (UiColors.body-size - 11px) * 10;
                             theme-index <=> root.theme-index; font-size-step <=> root.font-size-step; table-density <=> root.table-density;
@@ -1256,58 +1266,58 @@ export component AppWindow inherits Window {
                         HorizontalLayout {
                             height: 36px;
                             spacing: 24px;
-                            CheckBox { height: 32px; text: "Show full cell text on hover"; checked <=> root.show-cell-tooltips; }
+                            CheckBox { height: 32px; text: @tr("Show full cell text on hover"); checked <=> root.show-cell-tooltips; }
                         }
                     }
                 }
                 Rectangle { x: 0; y: 412px + (UiColors.body-size - 11px) * 10; width: (parent.width - 16px) / 2; height: 224px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
-                    PanelTitle { x: 20px; y: 16px; text: "Managed choices"; token-size: root.panel-title-font-size; }
-                    HelperText { x: 20px; y: 48px; width: parent.width - 40px; text: "Environment and Status stay consistent in editors and imports. Tags remain flexible suggestions."; token-size: root.body-font-size; }
-                    LineEdit { x: 20px; y: 86px; width: parent.width - 146px; height: 34px; placeholder-text: "New environment"; accessible-label: "New environment"; text <=> root.settings-option-input; }
-                    Button { x: parent.width - 116px; y: 86px; width: 96px; height: 34px; text: "Add env"; clicked => { root.add-managed-option("environment", root.settings-option-input); } }
-                    LineEdit { x: 20px; y: 128px; width: parent.width - 146px; height: 34px; placeholder-text: "New status"; accessible-label: "New status"; text <=> root.settings-status-input; }
-                    Button { x: parent.width - 116px; y: 128px; width: 96px; height: 34px; text: "Add status"; clicked => { root.add-managed-option("status", root.settings-status-input); } }
-                    LineEdit { x: 20px; y: 172px; width: parent.width - 146px; height: 34px; placeholder-text: "Suggested tag"; text <=> root.settings-tag-input; }
-                    Button { x: parent.width - 116px; y: 172px; width: 96px; height: 34px; text: "Add tag"; clicked => { root.add-managed-tag(root.settings-tag-input); } }
+                    PanelTitle { x: 20px; y: 16px; text: @tr("Managed choices"); token-size: root.panel-title-font-size; }
+                    HelperText { x: 20px; y: 48px; width: parent.width - 40px; text: @tr("Environment and Status stay consistent in editors and imports. Tags remain flexible suggestions."); token-size: root.body-font-size; }
+                    LineEdit { x: 20px; y: 86px; width: parent.width - 146px; height: 34px; placeholder-text: @tr("New environment"); accessible-label: @tr("New environment"); text <=> root.settings-option-input; }
+                    Button { x: parent.width - 116px; y: 86px; width: 96px; height: 34px; text: @tr("Add env"); clicked => { root.add-managed-option("environment", root.settings-option-input); } }
+                    LineEdit { x: 20px; y: 128px; width: parent.width - 146px; height: 34px; placeholder-text: @tr("New status"); accessible-label: @tr("New status"); text <=> root.settings-status-input; }
+                    Button { x: parent.width - 116px; y: 128px; width: 96px; height: 34px; text: @tr("Add status"); clicked => { root.add-managed-option("status", root.settings-status-input); } }
+                    LineEdit { x: 20px; y: 172px; width: parent.width - 146px; height: 34px; placeholder-text: @tr("Suggested tag"); text <=> root.settings-tag-input; }
+                    Button { x: parent.width - 116px; y: 172px; width: 96px; height: 34px; text: @tr("Add tag"); clicked => { root.add-managed-tag(root.settings-tag-input); } }
                 }
                 Rectangle { x: (parent.width - 16px) / 2 + 16px; y: 412px + (UiColors.body-size - 11px) * 10; width: (parent.width - 16px) / 2; height: 224px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
-                    PanelTitle { x: 20px; y: 16px; text: "Server fields"; token-size: root.panel-title-font-size; }
-                    HelperText { x: 20px; y: 48px; width: parent.width - 40px; text: root.custom-field-labels.length == 0 ? "Add a field only when a fact deserves its own sortable column." : root.custom-field-labels.length + " active custom fields. Existing values stay available when fields are hidden."; token-size: root.body-font-size; }
-                    LineEdit { x: 20px; y: 104px; width: parent.width - 210px; height: 34px; placeholder-text: "Provider, Region, Owner…"; text <=> root.settings-field-input; }
-                    field-type := ComboBox { x: parent.width - 180px; y: 104px; width: 160px; height: 34px; model: ["Text", "Number", "Date", "URL", "Boolean"]; current-index <=> root.settings-field-type; }
-                    Button { x: 20px; y: 152px; width: 184px; height: 36px; text: "Add custom field"; clicked => { root.add-custom-field(root.settings-field-input, root.settings-field-type); } }
+                    PanelTitle { x: 20px; y: 16px; text: @tr("Server fields"); token-size: root.panel-title-font-size; }
+                    HelperText { x: 20px; y: 48px; width: parent.width - 40px; text: root.custom-field-labels.length == 0 ? @tr("Add a field only when a fact deserves its own sortable column.") : root.custom-field-labels.length + " active custom fields. Existing values stay available when fields are hidden."; token-size: root.body-font-size; }
+                    LineEdit { x: 20px; y: 104px; width: parent.width - 210px; height: 34px; placeholder-text: @tr("Provider, Region, Owner…"); text <=> root.settings-field-input; }
+                    field-type := ComboBox { x: parent.width - 180px; y: 104px; width: 160px; height: 34px; model: [@tr("Text"), @tr("Number"), @tr("Date"), @tr("URL"), @tr("Boolean")]; current-index <=> root.settings-field-type; }
+                    Button { x: 20px; y: 152px; width: 184px; height: 36px; text: @tr("Add custom field"); clicked => { root.add-custom-field(root.settings-field-input, root.settings-field-type); } }
                 }
                 Rectangle { x: 0; y: 652px + (UiColors.body-size - 11px) * 10; width: parent.width; height: 360px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
-                    PanelTitle { x: 20px; y: 16px; text: "Import, backup, and demo"; token-size: root.panel-title-font-size; }
-                    FieldLabel { x: 20px; y: 58px; text: "DUPLICATE IMPORTS"; token-size: root.caption-font-size; }
-                    duplicate-box := ComboBox { x: 20px; y: 78px; width: 200px; height: 34px; model: ["Create new", "Skip existing", "Update existing"]; current-index <=> root.import-duplicate-policy; }
-                    FieldLabel { x: 244px; y: 58px; text: "BACKUPS TO KEEP"; token-size: root.caption-font-size; }
+                    PanelTitle { x: 20px; y: 16px; text: @tr("Import, backup, and demo"); token-size: root.panel-title-font-size; }
+                    FieldLabel { x: 20px; y: 58px; text: @tr("DUPLICATE IMPORTS"); token-size: root.caption-font-size; }
+                    duplicate-box := ComboBox { x: 20px; y: 78px; width: 200px; height: 34px; model: [@tr("Create new"), @tr("Skip existing"), @tr("Update existing")]; current-index <=> root.import-duplicate-policy; }
+                    FieldLabel { x: 244px; y: 58px; text: @tr("BACKUPS TO KEEP"); token-size: root.caption-font-size; }
                     retention-box := ComboBox { x: 244px; y: 78px; width: 140px; height: 34px; model: ["1", "3", "7", "14", "30"]; current-index: root.backup-retention == 1 ? 0 : root.backup-retention == 3 ? 1 : root.backup-retention == 7 ? 2 : root.backup-retention == 14 ? 3 : 4; selected(value) => { root.backup-retention = retention-box.current-index == 0 ? 1 : retention-box.current-index == 1 ? 3 : retention-box.current-index == 2 ? 7 : retention-box.current-index == 3 ? 14 : 30; } }
-                    Button { x: 408px; y: 78px; width: 174px; height: 34px; text: "Create backup now"; enabled: !root.demo-mode; clicked => { root.create-managed-backup(); } }
+                    Button { x: 408px; y: 78px; width: 174px; height: 34px; text: @tr("Create backup now"); enabled: !root.demo-mode; clicked => { root.create-managed-backup(); } }
                     Rectangle { x: 20px; y: 132px; width: parent.width - 40px; height: 1px; background: UiColors.raised; }
-                    Text { x: 20px; y: 148px; width: parent.width - (root.demo-mode ? 390px : 220px); height: 42px; text: root.demo-mode ? "Fictional demo. Your real data is unchanged." : "Try a fictional workspace without changing your data."; color: root.demo-mode ? UiColors.warning : UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
-                    if !root.demo-mode: Button { x: parent.width - 180px; y: 146px; width: 160px; height: 36px; text: "Open demo"; clicked => { root.enter-demo(); } }
-                    if root.demo-mode: Button { x: parent.width - 350px; y: 146px; width: 160px; height: 36px; text: "Reset demo"; clicked => { root.reset-demo(); } }
-                    if root.demo-mode: Button { x: parent.width - 180px; y: 146px; width: 160px; height: 36px; text: "Exit demo"; clicked => { root.exit-demo(); } }
+                    Text { x: 20px; y: 148px; width: parent.width - (root.demo-mode ? 390px : 220px); height: 42px; text: root.demo-mode ? @tr("Fictional demo. Your real data is unchanged.") : @tr("Try a fictional workspace without changing your data."); color: root.demo-mode ? UiColors.warning : UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
+                    if !root.demo-mode: Button { x: parent.width - 180px; y: 146px; width: 160px; height: 36px; text: @tr("Open demo"); clicked => { root.enter-demo(); } }
+                    if root.demo-mode: Button { x: parent.width - 350px; y: 146px; width: 160px; height: 36px; text: @tr("Reset demo"); clicked => { root.reset-demo(); } }
+                    if root.demo-mode: Button { x: parent.width - 180px; y: 146px; width: 160px; height: 36px; text: @tr("Exit demo"); clicked => { root.exit-demo(); } }
                     HorizontalLayout { x: 20px; y: 204px; width: parent.width - 40px; height: 36px; spacing: 12px;
-                        Button { compact: true; text: "Save full backup"; enabled: !root.demo-mode; clicked => { root.save-full-backup(); } }
-                        Button { compact: true; text: "Restore backup"; enabled: !root.demo-mode; clicked => { root.choose-restore(); } }
-                        Button { compact: true; text: "Export handover"; clicked => { root.export-handover(); } }
+                        Button { compact: true; text: @tr("Save full backup"); enabled: !root.demo-mode; clicked => { root.save-full-backup(); } }
+                        Button { compact: true; text: @tr("Restore backup"); enabled: !root.demo-mode; clicked => { root.choose-restore(); } }
+                        Button { compact: true; text: @tr("Export handover"); clicked => { root.export-handover(); } }
                         Rectangle { horizontal-stretch: 1; background: transparent; }
                     }
-                    Text { x: 20px; y: 256px; width: parent.width - 40px; height: 84px; text: "Full backups include sensitive data; store them securely. Windows credentials remain tied to your Windows profile. Preview handover documents before saving. Notes and document links are optional; saved credential fields are excluded."; color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
+                    Text { x: 20px; y: 256px; width: parent.width - 40px; height: 84px; text: @tr("Full backups include sensitive data; store them securely. Windows credentials remain tied to your Windows profile. Preview handover documents before saving. Notes and document links are optional; saved credential fields are excluded."); color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
                 }
                 Rectangle { x: 0; y: 1030px + (UiColors.body-size - 11px) * 10; width: parent.width; height: 340px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
                     VerticalLayout { padding: 20px; spacing: 12px;
-                        PanelTitle { text: "Updates and privacy"; token-size: root.panel-title-font-size; }
-                        Text { text: "Installed: ITGLA " + root.installed-version; color: UiColors.text; font-size: root.body-font-size; }
-                        CheckBox { text: "Check itgla.com for updates once a day"; enabled: !root.demo-mode; checked <=> root.auto-update-check; toggled => { root.update-preferences(); } }
-                        CheckBox { text: "Share anonymous update and upgrade reports"; enabled: !root.demo-mode; checked <=> root.update-reports; toggled => { root.update-preferences(); } }
-                        Text { text: "Reporting is optional. Sends a random ID, versions, platform and update actions; never assets or credentials. Disabling clears unsent reports. Verified download, installer launch and new-version startup are counted separately."; color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
+                        PanelTitle { text: @tr("Updates and privacy"); token-size: root.panel-title-font-size; }
+                        Text { text: @tr("Installed: ITGLA ") + root.installed-version; color: UiColors.text; font-size: root.body-font-size; }
+                        CheckBox { text: @tr("Check itgla.com for updates once a day"); enabled: !root.demo-mode; checked <=> root.auto-update-check; toggled => { root.update-preferences(); } }
+                        CheckBox { text: @tr("Share anonymous update and upgrade reports"); enabled: !root.demo-mode; checked <=> root.update-reports; toggled => { root.update-preferences(); } }
+                        Text { text: @tr("Reporting is optional. Sends a random ID, versions, platform and update actions; never assets or credentials. Disabling clears unsent reports. Verified download, installer launch and new-version startup are counted separately."); color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
                         Text { text: root.update-status; color: UiColors.text; font-size: root.body-font-size; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
                         HorizontalLayout { spacing: 12px;
-                            Button { compact: true; text: root.update-busy ? "Checking..." : "Check for updates"; enabled: !root.update-busy && !root.demo-mode; clicked => { root.check-update(); } }
-                            if root.available-version != "": Button { compact: true; primary: true; text: "Update to " + root.available-version; clicked => { root.open-update-download(); } }
+                            Button { compact: true; text: root.update-busy ? @tr("Checking...") : @tr("Check for updates"); enabled: !root.update-busy && !root.demo-mode; clicked => { root.check-update(); } }
+                            if root.available-version != "": Button { compact: true; primary: true; text: @tr("Update to ") + root.available-version; clicked => { root.open-update-download(); } }
 
                             Rectangle { horizontal-stretch: 1; background: transparent; }
                         }
@@ -1316,61 +1326,61 @@ export component AppWindow inherits Window {
             }
         }
         Rectangle { x: 0; y: parent.height - 64px; width: parent.width; height: 64px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
-            Text { x: 16px; y: 10px; width: parent.width - 220px; height: 44px; text: root.status-is-error && root.status-message != "" ? root.status-message : root.appearance-dirty ? "Preview only · save settings to keep your choices." : root.status-message != "" ? root.status-message : "Appearance, import and backup preferences are saved together."; color: root.status-is-error ? UiColors.error : UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
-            Button { x: parent.width - 184px; y: 12px; width: 168px; height: 40px; text: "Save settings"; primary: true; clicked => { root.save-settings(); } }
+            Text { x: 16px; y: 10px; width: parent.width - 220px; height: 44px; text: root.status-is-error && root.status-message != "" ? root.status-message : root.appearance-dirty ? @tr("Preview only · save settings to keep your choices.") : root.status-message != "" ? root.status-message : @tr("Appearance, import and backup preferences are saved together."); color: root.status-is-error ? UiColors.error : UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+            Button { x: parent.width - 184px; y: 12px; width: 168px; height: 40px; text: @tr("Save settings"); primary: true; clicked => { root.save-settings(); } }
         }
     }
 
     if root.active-tab == 10: Rectangle {
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - 24px; height: parent.height - 104px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
-        PageHeader { x: 24px; y: 22px; text: "Projects"; token-size: root.page-title-font-size; }
-        SectionLabel { x: 24px; y: 58px; text: "START@  ·  DESC  ·  PRIORITY  ·  LAUNCH@"; token-size: root.caption-font-size; }
+        PageHeader { x: 24px; y: 22px; text: @tr("Projects"); token-size: root.page-title-font-size; }
+        SectionLabel { x: 24px; y: 58px; text: @tr("START@  ·  DESC  ·  PRIORITY  ·  LAUNCH@"); token-size: root.caption-font-size; }
         Rectangle {
             x: 24px; y: 88px; width: parent.width - 48px; height: 34px; background: UiColors.raised;
-            FieldLabel { x: 12px; width: 170px; height: parent.height; text: "PROJECT"; token-size: root.caption-font-size; vertical-alignment: center; }
-            FieldLabel { x: 182px; width: 260px; height: parent.height; text: "DESC"; token-size: root.caption-font-size; vertical-alignment: center; }
-            FieldLabel { x: 442px; width: 120px; height: parent.height; text: "START@"; token-size: root.caption-font-size; vertical-alignment: center; }
-            FieldLabel { x: 562px; width: 120px; height: parent.height; text: "PRIORITY"; token-size: root.caption-font-size; vertical-alignment: center; }
-            FieldLabel { x: 682px; width: 140px; height: parent.height; text: "LAUNCH@"; token-size: root.caption-font-size; vertical-alignment: center; }
+            FieldLabel { x: 12px; width: 170px; height: parent.height; text: @tr("PROJECT"); token-size: root.caption-font-size; vertical-alignment: center; }
+            FieldLabel { x: 182px; width: 260px; height: parent.height; text: @tr("DESC"); token-size: root.caption-font-size; vertical-alignment: center; }
+            FieldLabel { x: 442px; width: 120px; height: parent.height; text: @tr("START@"); token-size: root.caption-font-size; vertical-alignment: center; }
+            FieldLabel { x: 562px; width: 120px; height: parent.height; text: @tr("PRIORITY"); token-size: root.caption-font-size; vertical-alignment: center; }
+            FieldLabel { x: 682px; width: 140px; height: parent.height; text: @tr("LAUNCH@"); token-size: root.caption-font-size; vertical-alignment: center; }
         }
         VerticalLayout { x: 24px; y: 122px; width: parent.width - 48px; spacing: 0px; for project in root.projects: Rectangle { height: 56px; background: UiColors.surface; Rectangle { y: parent.height - 1px; width: parent.width; height: 1px; background: UiColors.raised; } Text { x: 12px; width: 170px; height: parent.height; text: project.name; color: UiColors.text; font-size: root.body-font-size; vertical-alignment: center; } Text { x: 182px; width: 260px; height: parent.height; text: project.description; color: UiColors.muted; font-size: root.body-font-size; vertical-alignment: center; overflow: elide; } Text { x: 442px; width: 120px; height: parent.height; text: project.start-at; color: UiColors.text; font-size: root.body-font-size; vertical-alignment: center; } Text { x: 562px; width: 120px; height: parent.height; text: project.priority; color: project.priority == "P0" ? UiColors.error : project.priority == "P1" ? UiColors.warning : project.priority == "P2" ? #1f5d99 : UiColors.success; font-size: root.body-font-size; font-weight: 700; vertical-alignment: center; } Text { x: 682px; width: 140px; height: parent.height; text: project.launch-at; color: UiColors.text; font-size: root.body-font-size; vertical-alignment: center; } } }
-        FieldLabel { x: 24px; y: parent.height - 76px; text: "Priority values"; token-size: root.body-font-size; }
+        FieldLabel { x: 24px; y: parent.height - 76px; text: @tr("Priority values"); token-size: root.body-font-size; }
         priority-box := ComboBox { x: 120px; y: parent.height - 84px; width: 110px; height: 32px; model: root.priority-options; current-index: root.priority-index; selected(value) => { root.priority-index = priority-box.current-index; } }
-        LineEdit { x: 242px; y: parent.height - 84px; width: 180px; height: 32px; placeholder-text: "Add custom priority"; text <=> root.priority-input; }
-        Button { x: 430px; y: parent.height - 84px; width: 90px; height: 32px; text: "Add"; clicked => { root.add-priority(root.priority-input); } }
-        Button { x: 526px; y: parent.height - 84px; width: 90px; height: 32px; text: "Remove"; clicked => { root.remove-priority(root.priority-index); } }
-        HelperText { x: 24px; y: parent.height - 42px; text: "P0–P3 are the defaults. Custom priorities use the same color system."; token-size: root.body-font-size; }
+        LineEdit { x: 242px; y: parent.height - 84px; width: 180px; height: 32px; placeholder-text: @tr("Add custom priority"); text <=> root.priority-input; }
+        Button { x: 430px; y: parent.height - 84px; width: 90px; height: 32px; text: @tr("Add"); clicked => { root.add-priority(root.priority-input); } }
+        Button { x: 526px; y: parent.height - 84px; width: 90px; height: 32px; text: @tr("Remove"); clicked => { root.remove-priority(root.priority-index); } }
+        HelperText { x: 24px; y: parent.height - 42px; text: @tr("P0–P3 are the defaults. Custom priorities use the same color system."); token-size: root.body-font-size; }
     }
 
     if root.active-tab == 11: Rectangle {
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - 24px; height: parent.height - 104px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px;
-        PageHeader { x: 24px; y: 22px; text: "Operations"; token-size: root.page-title-font-size; }
-        SectionLabel { x: 24px; y: 58px; text: "PUBLISH@  ·  MEDIA  ·  CHANNEL"; token-size: root.caption-font-size; }
+        PageHeader { x: 24px; y: 22px; text: @tr("Operations"); token-size: root.page-title-font-size; }
+        SectionLabel { x: 24px; y: 58px; text: @tr("PUBLISH@  ·  MEDIA  ·  CHANNEL"); token-size: root.caption-font-size; }
         Rectangle {
             x: 24px; y: 88px; width: parent.width - 48px; height: 34px; background: UiColors.raised;
-            FieldLabel { x: 12px; width: 250px; height: parent.height; text: "PUBLISH@"; token-size: root.caption-font-size; vertical-alignment: center; }
-            FieldLabel { x: 262px; width: 180px; height: parent.height; text: "MEDIA"; token-size: root.caption-font-size; vertical-alignment: center; }
-            FieldLabel { x: 442px; width: 320px; height: parent.height; text: "CHANNEL"; token-size: root.caption-font-size; vertical-alignment: center; }
+            FieldLabel { x: 12px; width: 250px; height: parent.height; text: @tr("PUBLISH@"); token-size: root.caption-font-size; vertical-alignment: center; }
+            FieldLabel { x: 262px; width: 180px; height: parent.height; text: @tr("MEDIA"); token-size: root.caption-font-size; vertical-alignment: center; }
+            FieldLabel { x: 442px; width: 320px; height: parent.height; text: @tr("CHANNEL"); token-size: root.caption-font-size; vertical-alignment: center; }
         }
         VerticalLayout { x: 24px; y: 122px; width: parent.width - 48px; spacing: 0px; for operation in root.operations: Rectangle { height: 56px; background: UiColors.surface; Rectangle { y: parent.height - 1px; width: parent.width; height: 1px; background: UiColors.raised; } Text { x: 12px; width: 250px; height: parent.height; text: operation.publish-at; color: UiColors.text; font-size: root.body-font-size; vertical-alignment: center; } Text { x: 262px; width: 180px; height: parent.height; text: operation.media; color: UiColors.text; font-size: root.body-font-size; vertical-alignment: center; } Text { x: 442px; width: 320px; height: parent.height; text: operation.channel; color: UiColors.muted; font-size: root.body-font-size; vertical-alignment: center; } } }
-        FieldLabel { x: 24px; y: parent.height - 76px; text: "Media values"; token-size: root.body-font-size; }
+        FieldLabel { x: 24px; y: parent.height - 76px; text: @tr("Media values"); token-size: root.body-font-size; }
         media-box := ComboBox { x: 120px; y: parent.height - 84px; width: 130px; height: 32px; model: root.media-options; current-index: root.media-index; selected(value) => { root.media-index = media-box.current-index; } }
-        LineEdit { x: 262px; y: parent.height - 84px; width: 180px; height: 32px; placeholder-text: "Add custom media"; text <=> root.media-input; }
-        Button { x: 450px; y: parent.height - 84px; width: 90px; height: 32px; text: "Add"; clicked => { root.add-media(root.media-input); } }
-        Button { x: 546px; y: parent.height - 84px; width: 90px; height: 32px; text: "Remove"; clicked => { root.remove-media(root.media-index); } }
-        HelperText { x: 24px; y: parent.height - 42px; text: "X, TikTok, and Media start as presets; custom values can be added or removed."; token-size: root.body-font-size; }
+        LineEdit { x: 262px; y: parent.height - 84px; width: 180px; height: 32px; placeholder-text: @tr("Add custom media"); text <=> root.media-input; }
+        Button { x: 450px; y: parent.height - 84px; width: 90px; height: 32px; text: @tr("Add"); clicked => { root.add-media(root.media-input); } }
+        Button { x: 546px; y: parent.height - 84px; width: 90px; height: 32px; text: @tr("Remove"); clicked => { root.remove-media(root.media-index); } }
+        HelperText { x: 24px; y: parent.height - 42px; text: @tr("X, TikTok, and Media start as presets; custom values can be added or removed."); token-size: root.body-font-size; }
     }
 
     if root.active-tab == 12: Rectangle {
         x: root.workspace-left; y: 80px; width: parent.width - root.workspace-left - 24px; height: parent.height - 104px; background: transparent;
-        PageHeader { x: 0; y: 0; text: "Work inbox"; token-size: root.page-title-font-size; }
-        CheckBox { x: 0; y: 34px; text: "Table view"; checked <=> root.work-table-mode; }
+        PageHeader { x: 0; y: 0; text: @tr("Work inbox"); token-size: root.page-title-font-size; }
+        CheckBox { x: 0; y: 34px; text: @tr("Table view"); checked <=> root.work-table-mode; }
         if root.work-table-mode: DataTable { copy-kind: 3; copy-grid(kind,row-id,column) => { root.copy-grid(kind,row-id,column); } x: 0; y: 108px; width: parent.width; height: parent.height - 108px; headers: ["Title", "Type", "Owner", "Status", "Priority", "Due date"]; rows: root.work-grid; selected-id: root.selected-work-id; sort-mode: root.work-grid-sort; sort(mode) => { root.grid-sort(3,mode); } open(id) => { root.work-selected(id); root.work-table-mode = false; } }
-        Button { x: parent.width - 132px; y: -4px; width: 132px; height: 32px; text: "+  New work"; clicked => { root.work-table-mode = false; root.new-work(); } }
-        work-search := LineEdit { x: 10px; y: 68px; width: max(110px, parent.width - 330px); height: 32px; placeholder-text: "Search work"; text <=> root.work-list-query; edited => { root.work-list-filter-changed(root.work-list-query, root.work-list-kind-filter, root.work-list-status-filter, root.work-list-sort-mode); } }
-        kind-filter := ComboBox { x: parent.width - 300px; y: 68px; width: 90px; height: 32px; model: ["All types", "Change", "Task", "Renewal", "Incident", "Migration", "Launch", "Maintenance"]; current-index <=> root.work-list-kind-filter; selected(value) => { root.work-list-filter-changed(root.work-list-query, root.work-list-kind-filter, root.work-list-status-filter, root.work-list-sort-mode); } }
-        status-filter := ComboBox { x: parent.width - 204px; y: 68px; width: 90px; height: 32px; model: ["All status", "Inbox", "Planned", "Ready", "In progress", "Blocked", "Done", "Cancelled"]; current-index <=> root.work-list-status-filter; selected(value) => { root.work-list-filter-changed(root.work-list-query, root.work-list-kind-filter, root.work-list-status-filter, root.work-list-sort-mode); } }
-        work-sort := ComboBox { x: parent.width - 108px; y: 68px; width: 92px; height: 32px; model: ["Default", "Priority", "Due date", "Status", "Title"]; current-index <=> root.work-list-sort-mode; selected(value) => { root.work-list-filter-changed(root.work-list-query, root.work-list-kind-filter, root.work-list-status-filter, root.work-list-sort-mode); } }
+        Button { x: parent.width - 132px; y: -4px; width: 132px; height: 32px; text: @tr("+  New work"); clicked => { root.work-table-mode = false; root.new-work(); } }
+        work-search := LineEdit { x: 10px; y: 68px; width: max(110px, parent.width - 330px); height: 32px; placeholder-text: @tr("Search work"); text <=> root.work-list-query; edited => { root.work-list-filter-changed(root.work-list-query, root.work-list-kind-filter, root.work-list-status-filter, root.work-list-sort-mode); } }
+        kind-filter := ComboBox { x: parent.width - 300px; y: 68px; width: 90px; height: 32px; model: [@tr("All types"), @tr("Change"), @tr("Task"), @tr("Renewal"), @tr("Incident"), @tr("Migration"), @tr("Launch"), @tr("Maintenance")]; current-index <=> root.work-list-kind-filter; selected(value) => { root.work-list-filter-changed(root.work-list-query, root.work-list-kind-filter, root.work-list-status-filter, root.work-list-sort-mode); } }
+        status-filter := ComboBox { x: parent.width - 204px; y: 68px; width: 90px; height: 32px; model: [@tr("All status"), @tr("Inbox"), @tr("Planned"), @tr("Ready"), @tr("In progress"), @tr("Blocked"), @tr("Done"), @tr("Cancelled")]; current-index <=> root.work-list-status-filter; selected(value) => { root.work-list-filter-changed(root.work-list-query, root.work-list-kind-filter, root.work-list-status-filter, root.work-list-sort-mode); } }
+        work-sort := ComboBox { x: parent.width - 108px; y: 68px; width: 92px; height: 32px; model: [@tr("Default"), @tr("Priority"), @tr("Due date"), @tr("Status"), @tr("Title")]; current-index <=> root.work-list-sort-mode; selected(value) => { root.work-list-filter-changed(root.work-list-query, root.work-list-kind-filter, root.work-list-status-filter, root.work-list-sort-mode); } }
         if !root.work-table-mode: work-page-scroll := ScrollView {
         y: 108px; width: parent.width; height: parent.height - 108px;
         content-y <=> root.work-page-scroll-y;
@@ -1382,41 +1392,41 @@ export component AppWindow inherits Window {
             triggered => { overview-tab.focus(); work-page-scroll.content-y = 0px; root.work-page-scroll-y = 0px; root.work-view-reset-pending = false; }
         }
         Rectangle { x: 0; y: 0; width: parent.width * 0.46; height: parent.height; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; }
-        ScrollView { x: 1px; y: 52px; width: parent.width * 0.46 - 2px; height: parent.height - 53px; accessible-role: list; accessible-label: "Work items"; VerticalLayout { width: parent.width; spacing: 0px; for item in root.work-items: WorkListRow { item: item; title-font-size: root.body-font-size; metadata-font-size: root.caption-font-size; selected(id) => { root.work-selected(id); } quick-status(id, status) => { root.work-quick-status(id, status); } } } }
-        if root.work-items.length == 0: Text { x: 28px; y: 86px; width: parent.width * 0.38; text: root.work-list-query == "" && root.work-list-kind-filter == 0 && root.work-list-status-filter == 0 ? "No work yet. Create a change, task, or renewal to keep the next action visible." : "No work matches the current filters."; color: UiColors.muted; font-size: root.small-font-size; wrap: word-wrap; }
+        ScrollView { x: 1px; y: 52px; width: parent.width * 0.46 - 2px; height: parent.height - 53px; accessible-role: list; accessible-label: @tr("Work items"); VerticalLayout { width: parent.width; spacing: 0px; for item in root.work-items: WorkListRow { item: item; title-font-size: root.body-font-size; metadata-font-size: root.caption-font-size; selected(id) => { root.work-selected(id); } quick-status(id, status) => { root.work-quick-status(id, status); } } } }
+        if root.work-items.length == 0: Text { x: 28px; y: 86px; width: parent.width * 0.38; text: root.work-list-query == "" && root.work-list-kind-filter == 0 && root.work-list-status-filter == 0 ? @tr("No work yet. Create a change, task, or renewal to keep the next action visible.") : @tr("No work matches the current filters."); color: UiColors.muted; font-size: root.small-font-size; wrap: word-wrap; }
         Rectangle { x: parent.width * 0.46 + 18px; y: 0; width: parent.width * 0.54 - 18px; height: parent.height; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 6px; }
-        PanelTitle { x: parent.width * 0.46 + 42px; y: 22px; text: root.selected-work-id == 0 ? "New work" : "Work details"; token-size: root.panel-title-font-size; }
-        Button { x: parent.width - 132px; y: 14px; width: 100px; height: 30px; text: "Archive"; enabled: root.selected-work-id != 0; clicked => { root.archive-work(root.selected-work-id); } }
-        Button { x: parent.width - 244px; y: 14px; width: 104px; height: 30px; text: "Checklist"; enabled: root.selected-work-id != 0; clicked => { root.checklist-dialog-open = true; } }
-        FieldLabel { x: parent.width * 0.46 + 42px; y: 62px; text: "TITLE"; token-size: root.caption-font-size; }
-        LineEdit { x: parent.width * 0.46 + 42px; y: 80px; width: parent.width * 0.54 - 84px; height: 36px; placeholder-text: "Renew production API certificate"; text <=> root.work-title; }
-        FieldLabel { x: parent.width * 0.46 + 42px; y: 130px; text: "TYPE / STATUS / PRIORITY"; token-size: root.caption-font-size; }
-        kind-box := ComboBox { x: parent.width * 0.46 + 42px; y: 148px; width: 118px; height: 34px; model: ["Change", "Task", "Renewal", "Incident", "Migration", "Launch", "Maintenance"]; current-index <=> root.work-kind-index; selected(value) => { root.work-kind = root.work-kind-index == 0 ? "change" : root.work-kind-index == 1 ? "task" : root.work-kind-index == 2 ? "renewal" : root.work-kind-index == 3 ? "incident" : root.work-kind-index == 4 ? "migration" : root.work-kind-index == 5 ? "launch" : "maintenance"; } }
-        status-box := ComboBox { x: parent.width * 0.46 + 168px; y: 148px; width: 136px; height: 34px; model: ["Inbox", "Planned", "Ready", "In progress", "Blocked", "Done", "Cancelled"]; current-index <=> root.work-status-index; selected(value) => { root.work-status = root.work-status-index == 0 ? "inbox" : root.work-status-index == 1 ? "planned" : root.work-status-index == 2 ? "ready" : root.work-status-index == 3 ? "in_progress" : root.work-status-index == 4 ? "blocked" : root.work-status-index == 5 ? "done" : "cancelled"; } }
+        PanelTitle { x: parent.width * 0.46 + 42px; y: 22px; text: root.selected-work-id == 0 ? @tr("New work") : @tr("Work details"); token-size: root.panel-title-font-size; }
+        Button { x: parent.width - 132px; y: 14px; width: 100px; height: 30px; text: @tr("Archive"); enabled: root.selected-work-id != 0; clicked => { root.archive-work(root.selected-work-id); } }
+        Button { x: parent.width - 244px; y: 14px; width: 104px; height: 30px; text: @tr("Checklist"); enabled: root.selected-work-id != 0; clicked => { root.checklist-dialog-open = true; } }
+        FieldLabel { x: parent.width * 0.46 + 42px; y: 62px; text: @tr("TITLE"); token-size: root.caption-font-size; }
+        LineEdit { x: parent.width * 0.46 + 42px; y: 80px; width: parent.width * 0.54 - 84px; height: 36px; placeholder-text: @tr("Renew production API certificate"); text <=> root.work-title; }
+        FieldLabel { x: parent.width * 0.46 + 42px; y: 130px; text: @tr("TYPE / STATUS / PRIORITY"); token-size: root.caption-font-size; }
+        kind-box := ComboBox { x: parent.width * 0.46 + 42px; y: 148px; width: 118px; height: 34px; model: [@tr("Change"), @tr("Task"), @tr("Renewal"), @tr("Incident"), @tr("Migration"), @tr("Launch"), @tr("Maintenance")]; current-index <=> root.work-kind-index; selected(value) => { root.work-kind = root.work-kind-index == 0 ? "change" : root.work-kind-index == 1 ? "task" : root.work-kind-index == 2 ? "renewal" : root.work-kind-index == 3 ? "incident" : root.work-kind-index == 4 ? "migration" : root.work-kind-index == 5 ? "launch" : "maintenance"; } }
+        status-box := ComboBox { x: parent.width * 0.46 + 168px; y: 148px; width: 136px; height: 34px; model: [@tr("Inbox"), @tr("Planned"), @tr("Ready"), @tr("In progress"), @tr("Blocked"), @tr("Done"), @tr("Cancelled")]; current-index <=> root.work-status-index; selected(value) => { root.work-status = root.work-status-index == 0 ? "inbox" : root.work-status-index == 1 ? "planned" : root.work-status-index == 2 ? "ready" : root.work-status-index == 3 ? "in_progress" : root.work-status-index == 4 ? "blocked" : root.work-status-index == 5 ? "done" : "cancelled"; } }
         LineEdit { x: parent.width * 0.46 + 312px; y: 148px; width: 92px; height: 34px; placeholder-text: "P2"; text <=> root.work-priority; }
-        FieldLabel { x: parent.width * 0.46 + 42px; y: 196px; text: "OWNER / DATES"; token-size: root.caption-font-size; }
-        owner-edit := LineEdit { x: parent.width * 0.46 + 42px; y: 214px; width: 150px; height: 34px; placeholder-text: "Owner"; text <=> root.work-owner; }
-        due-edit := LineEdit { x: parent.width * 0.46 + 204px; y: 214px; width: 150px; height: 34px; placeholder-text: "Due date or window"; text <=> root.work-due-at; }
-        LineEdit { x: parent.width * 0.46 + 366px; y: 214px; width: 150px; height: 34px; placeholder-text: "Start date"; text <=> root.work-start-at; }
-        FieldLabel { x: parent.width * 0.46 + 42px; y: 262px; text: "NOTES"; token-size: root.caption-font-size; }
-        LineEdit { x: parent.width * 0.46 + 42px; y: 280px; width: parent.width * 0.54 - 84px; height: 70px; placeholder-text: "What must be true when this work is done?"; text <=> root.work-notes; }
-        Button { x: parent.width * 0.46 + 42px; y: 368px; width: 160px; height: 36px; text: root.selected-work-id == 0 ? "Create work" : "Save work"; clicked => { root.save-work(root.selected-work-id, root.work-title, root.work-kind, root.work-status, root.work-priority, root.work-owner, root.work-start-at, root.work-due-at, root.work-notes); } }
-        Text { x: parent.width * 0.46 + 220px; y: 378px; width: parent.width * 0.54 - 262px; text: "Scope: " + root.work-project-count + " projects · " + root.work-server-count + " servers · " + root.work-asset-count + " resources"; color: UiColors.success; font-size: root.tiny-font-size; wrap: word-wrap; }
-        FieldLabel { x: parent.width * 0.46 + 42px; y: 422px; text: "PROJECTS"; token-size: root.caption-font-size; }
+        FieldLabel { x: parent.width * 0.46 + 42px; y: 196px; text: @tr("OWNER / DATES"); token-size: root.caption-font-size; }
+        owner-edit := LineEdit { x: parent.width * 0.46 + 42px; y: 214px; width: 150px; height: 34px; placeholder-text: @tr("Owner"); text <=> root.work-owner; }
+        due-edit := LineEdit { x: parent.width * 0.46 + 204px; y: 214px; width: 150px; height: 34px; placeholder-text: @tr("Due date or window"); text <=> root.work-due-at; }
+        LineEdit { x: parent.width * 0.46 + 366px; y: 214px; width: 150px; height: 34px; placeholder-text: @tr("Start date"); text <=> root.work-start-at; }
+        FieldLabel { x: parent.width * 0.46 + 42px; y: 262px; text: @tr("NOTES"); token-size: root.caption-font-size; }
+        LineEdit { x: parent.width * 0.46 + 42px; y: 280px; width: parent.width * 0.54 - 84px; height: 70px; placeholder-text: @tr("What must be true when this work is done?"); text <=> root.work-notes; }
+        Button { x: parent.width * 0.46 + 42px; y: 368px; width: 160px; height: 36px; text: root.selected-work-id == 0 ? @tr("Create work") : @tr("Save work"); clicked => { root.save-work(root.selected-work-id, root.work-title, root.work-kind, root.work-status, root.work-priority, root.work-owner, root.work-start-at, root.work-due-at, root.work-notes); } }
+        Text { x: parent.width * 0.46 + 220px; y: 378px; width: parent.width * 0.54 - 262px; text: @tr("Scope: ") + root.work-project-count + " projects · " + root.work-server-count + " servers · " + root.work-asset-count + " resources"; color: UiColors.success; font-size: root.tiny-font-size; wrap: word-wrap; }
+        FieldLabel { x: parent.width * 0.46 + 42px; y: 422px; text: @tr("PROJECTS"); token-size: root.caption-font-size; }
         ScrollView { x: parent.width * 0.46 + 42px; y: 440px; width: (parent.width * 0.54 - 100px) / 2; height: 112px; VerticalLayout { spacing: 2px; for project in root.work-projects: ChoiceRow { height: 30px; label: project.name; selected: project.selected; label-font-size: root.caption-font-size; toggled => { root.work-project-toggled(project.id, !project.selected); } } } }
-        FieldLabel { x: parent.width * 0.46 + 54px + (parent.width * 0.54 - 100px) / 2; y: 422px; text: "SERVERS"; token-size: root.caption-font-size; }
+        FieldLabel { x: parent.width * 0.46 + 54px + (parent.width * 0.54 - 100px) / 2; y: 422px; text: @tr("SERVERS"); token-size: root.caption-font-size; }
         ScrollView { x: parent.width * 0.46 + 54px + (parent.width * 0.54 - 100px) / 2; y: 440px; width: (parent.width * 0.54 - 100px) / 2; height: 112px; VerticalLayout { spacing: 2px; for server in root.work-servers: ChoiceRow { height: 30px; label: server.label; selected: server.selected; label-font-size: root.caption-font-size; toggled => { root.work-server-toggled(server.id, !server.selected); } } } }
-        FieldLabel { x: parent.width * 0.46 + 42px; y: 562px; text: "RESOURCES"; token-size: root.caption-font-size; }
-        ScrollView { x: parent.width * 0.46 + 42px; y: 580px; width: parent.width * 0.54 - 84px; height: 74px; HorizontalLayout { spacing: 4px; for asset in root.work-assets: ChoiceRow { width: 250px; height: 32px; label: (asset.selected ? asset.origin == "manual" ? "[Manual] " : "[Direct] " : "") + asset.label; selected: asset.selected; label-font-size: root.caption-font-size; toggled => { root.work-asset-toggled(asset.id, !asset.selected); } } } }
+        FieldLabel { x: parent.width * 0.46 + 42px; y: 562px; text: @tr("RESOURCES"); token-size: root.caption-font-size; }
+        ScrollView { x: parent.width * 0.46 + 42px; y: 580px; width: parent.width * 0.54 - 84px; height: 74px; HorizontalLayout { spacing: 4px; for asset in root.work-assets: ChoiceRow { width: 250px; height: 32px; label: (asset.selected ? asset.origin == "manual" ? @tr("[Manual] ") : @tr("[Direct] ") : "") + asset.label; selected: asset.selected; label-font-size: root.caption-font-size; toggled => { root.work-asset-toggled(asset.id, !asset.selected); } } } }
         Text { x: parent.width * 0.46 + 42px; y: 612px; width: parent.width * 0.54 - 210px; text: root.work-health-message; color: root.work-health-has-warnings ? UiColors.error : UiColors.success; font-size: root.caption-font-size; font-weight: 700; overflow: elide; accessible-role: text; accessible-label: self.text; }
         if root.work-health-action > 0: Button { x: parent.width - 168px; y: 604px; width: 126px; height: 26px; text: root.work-health-action-label; clicked => { if root.work-health-action == 3 { owner-edit.focus(); } else if root.work-health-action == 4 { due-edit.focus(); } else { root.work-health-action-requested(root.work-health-action); } } }
-        Text { x: parent.width * 0.46 + 42px; y: 636px; width: parent.width - 560px; text: root.work-impact-total == 0 ? "No inferred neighbors" : root.work-impacts-capped ? "Showing " + root.work-impact-shown + " of " + root.work-impact-total + " potential impacts · " + root.work-impact-domains + " domains · " + root.work-impact-certificates + " certificates · " + root.work-impact-websites + " websites · " + root.work-impact-services + " services · " + root.work-impact-servers + " servers" : "Potential impact: " + root.work-impact-total + " · " + root.work-impact-domains + " domains · " + root.work-impact-certificates + " certificates · " + root.work-impact-websites + " websites · " + root.work-impact-services + " services · " + root.work-impact-servers + " servers"; color: root.work-impact-total == 0 ? UiColors.muted : UiColors.warning; font-size: root.caption-font-size; font-weight: 700; overflow: elide; }
-        if root.work-impact-ignored > 0: Button { x: parent.width - 154px; y: 632px; width: 112px; height: 24px; text: "Reset ignored " + root.work-impact-ignored; clicked => { root.work-impact-exclusions-reset(); } }
-        SectionLabel { x: parent.width * 0.46 + 42px; y: 666px; text: root.work-impacts.length == 0 ? "No inferred neighbors" : root.work-impacts-capped ? "POTENTIAL IMPACT · SHOWING UP TO 50 · REVIEW BEFORE READY" : "POTENTIAL IMPACT · REVIEW BEFORE READY"; color: root.work-impacts.length == 0 ? UiColors.muted : UiColors.warning; token-size: root.caption-font-size; }
-        Button { x: parent.width - 150px; y: 660px; width: 112px; height: 26px; text: root.work-impact-depth == 1 ? "Depth 1" : "Depth 2"; clicked => { root.work-impact-depth = root.work-impact-depth == 1 ? 2 : 1; root.work-impact-depth-changed(root.work-impact-depth); } }
-        Button { x: parent.width - 410px; y: 660px; width: 112px; height: 26px; text: root.work-impact-filter-index == 0 ? "All types" : root.work-impact-filter-index == 1 ? "Domains" : root.work-impact-filter-index == 2 ? "Certificates" : root.work-impact-filter-index == 3 ? "Websites" : root.work-impact-filter-index == 4 ? "Services" : "Servers"; clicked => { root.work-impact-filter-index = root.work-impact-filter-index == 5 ? 0 : root.work-impact-filter-index + 1; root.work-impact-filter-changed(root.work-impact-filter-index); } }
-        if root.work-impacts.length > 0: Button { x: parent.width - 154px; y: 660px; width: 112px; height: 26px; text: root.work-impacts-capped ? "Add shown" : "Add all"; clicked => { root.work-all-impacts-promoted(root.work-impact-depth, root.work-impact-filter-index); } }
-        ScrollView { x: parent.width * 0.46 + 42px; y: 684px; width: parent.width * 0.54 - 84px; height: 48px; HorizontalLayout { spacing: 2px; for impact in root.work-impacts: Rectangle { visible: root.work-impact-filter-index == 0 || (root.work-impact-filter-index == 1 && impact.category == "Domain") || (root.work-impact-filter-index == 2 && impact.category == "Certificate") || (root.work-impact-filter-index == 3 && impact.category == "Website") || (root.work-impact-filter-index == 4 && impact.category == "Service") || (root.work-impact-filter-index == 5 && impact.category == "Server"); width: 390px; height: 40px; background: UiColors.warning-surface; border-width: 1px; border-color: UiColors.warning-surface; Text { x: 8px; y: 2px; width: 72px; height: 18px; text: impact.category; color: UiColors.warning; font-size: root.caption-font-size; font-weight: 700; overflow: elide; } Text { x: 82px; y: 2px; width: parent.width - 212px; height: 18px; text: impact.label; color: UiColors.warning; font-size: root.caption-font-size; overflow: elide; } Text { x: 82px; y: 20px; width: parent.width - 212px; height: 16px; text: impact.reason; color: UiColors.warning; font-size: root.caption-font-size; overflow: elide; } Button { x: parent.width - 122px; y: 6px; width: 54px; height: 28px; text: "Ignore"; clicked => { root.work-impact-excluded(impact.id); } } Button { x: parent.width - 62px; y: 6px; width: 54px; height: 28px; text: "Add"; clicked => { root.work-impact-promoted(impact.id); } } } } }
+        Text { x: parent.width * 0.46 + 42px; y: 636px; width: parent.width - 560px; text: root.work-impact-total == 0 ? @tr("No inferred neighbors") : root.work-impacts-capped ? @tr("Showing ") + root.work-impact-shown + " of " + root.work-impact-total + " potential impacts · " + root.work-impact-domains + " domains · " + root.work-impact-certificates + " certificates · " + root.work-impact-websites + " websites · " + root.work-impact-services + " services · " + root.work-impact-servers + " servers" : @tr("Potential impact: ") + root.work-impact-total + " · " + root.work-impact-domains + " domains · " + root.work-impact-certificates + " certificates · " + root.work-impact-websites + " websites · " + root.work-impact-services + " services · " + root.work-impact-servers + " servers"; color: root.work-impact-total == 0 ? UiColors.muted : UiColors.warning; font-size: root.caption-font-size; font-weight: 700; overflow: elide; }
+        if root.work-impact-ignored > 0: Button { x: parent.width - 154px; y: 632px; width: 112px; height: 24px; text: @tr("Reset ignored ") + root.work-impact-ignored; clicked => { root.work-impact-exclusions-reset(); } }
+        SectionLabel { x: parent.width * 0.46 + 42px; y: 666px; text: root.work-impacts.length == 0 ? @tr("No inferred neighbors") : root.work-impacts-capped ? @tr("POTENTIAL IMPACT · SHOWING UP TO 50 · REVIEW BEFORE READY") : @tr("POTENTIAL IMPACT · REVIEW BEFORE READY"); color: root.work-impacts.length == 0 ? UiColors.muted : UiColors.warning; token-size: root.caption-font-size; }
+        Button { x: parent.width - 150px; y: 660px; width: 112px; height: 26px; text: root.work-impact-depth == 1 ? @tr("Depth 1") : @tr("Depth 2"); clicked => { root.work-impact-depth = root.work-impact-depth == 1 ? 2 : 1; root.work-impact-depth-changed(root.work-impact-depth); } }
+        Button { x: parent.width - 410px; y: 660px; width: 112px; height: 26px; text: root.work-impact-filter-index == 0 ? @tr("All types") : root.work-impact-filter-index == 1 ? @tr("Domains") : root.work-impact-filter-index == 2 ? @tr("Certificates") : root.work-impact-filter-index == 3 ? @tr("Websites") : root.work-impact-filter-index == 4 ? @tr("Services") : @tr("Servers"); clicked => { root.work-impact-filter-index = root.work-impact-filter-index == 5 ? 0 : root.work-impact-filter-index + 1; root.work-impact-filter-changed(root.work-impact-filter-index); } }
+        if root.work-impacts.length > 0: Button { x: parent.width - 154px; y: 660px; width: 112px; height: 26px; text: root.work-impacts-capped ? @tr("Add shown") : @tr("Add all"); clicked => { root.work-all-impacts-promoted(root.work-impact-depth, root.work-impact-filter-index); } }
+        ScrollView { x: parent.width * 0.46 + 42px; y: 684px; width: parent.width * 0.54 - 84px; height: 48px; HorizontalLayout { spacing: 2px; for impact in root.work-impacts: Rectangle { visible: root.work-impact-filter-index == 0 || (root.work-impact-filter-index == 1 && impact.category == "Domain") || (root.work-impact-filter-index == 2 && impact.category == "Certificate") || (root.work-impact-filter-index == 3 && impact.category == "Website") || (root.work-impact-filter-index == 4 && impact.category == "Service") || (root.work-impact-filter-index == 5 && impact.category == "Server"); width: 390px; height: 40px; background: UiColors.warning-surface; border-width: 1px; border-color: UiColors.warning-surface; Text { x: 8px; y: 2px; width: 72px; height: 18px; text: impact.category; color: UiColors.warning; font-size: root.caption-font-size; font-weight: 700; overflow: elide; } Text { x: 82px; y: 2px; width: parent.width - 212px; height: 18px; text: impact.label; color: UiColors.warning; font-size: root.caption-font-size; overflow: elide; } Text { x: 82px; y: 20px; width: parent.width - 212px; height: 16px; text: impact.reason; color: UiColors.warning; font-size: root.caption-font-size; overflow: elide; } Button { x: parent.width - 122px; y: 6px; width: 54px; height: 28px; text: @tr("Ignore"); clicked => { root.work-impact-excluded(impact.id); } } Button { x: parent.width - 62px; y: 6px; width: 54px; height: 28px; text: @tr("Add"); clicked => { root.work-impact-promoted(impact.id); } } } } }
         }
         }
     }
@@ -1435,9 +1445,9 @@ export component AppWindow inherits Window {
                     VerticalLayout { padding: 24px; spacing: 12px;
                         HorizontalLayout { spacing: 12px;
                             Text { text: root.endpoint-title; color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; overflow: elide; }
-                            ports-close := Button { width: 90px; horizontal-stretch: 0; height: 38px; text: "Close"; accessible-label: "Close ports"; clicked => { root.endpoints-open = false; } }
+                            ports-close := Button { width: 90px; horizontal-stretch: 0; height: 38px; text: @tr("Close"); accessible-label: @tr("Close ports"); clicked => { root.endpoints-open = false; } }
                         }
-                        Text { text: "One row per access point. Copy an address or describe its protocol and purpose."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+                        Text { text: @tr("One row per access point. Copy an address or describe its protocol and purpose."); color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
                         ScrollView { vertical-stretch: 1; min-height: 110px;
                             VerticalLayout { spacing: 10px;
                                 for entry in root.endpoint-rows: Rectangle {
@@ -1446,39 +1456,39 @@ export component AppWindow inherits Window {
                                     VerticalLayout { padding: 12px; spacing: 8px;
                                         HorizontalLayout { spacing: 10px;
                                             Text { text: entry.port + " / " + entry.transport + (entry.protocol == "" ? " · protocol unspecified" : " · " + entry.protocol); color: UiColors.text; font-size: UiColors.body-size + 1px; font-weight: 700; overflow: elide; }
-                                            Button { width: 126px; horizontal-stretch: 0; text: "Copy address"; accessible-label: "Copy address: " + entry.port + " " + entry.transport; clicked => { root.copy-value(entry.address, "Address"); } }
-                                            if entry.protocol == "HTTP" || entry.protocol == "HTTPS": Button { width: 86px; horizontal-stretch: 0; text: "Browser"; accessible-label: "Open in browser: " + entry.protocol + " " + entry.port; clicked => { root.open-endpoint(entry.protocol, entry.address); } }
-                                            if entry.protocol == "SSH": Button { width: 94px; horizontal-stretch: 0; text: "Copy SSH"; accessible-label: "Copy SSH command: " + entry.port; clicked => { root.copy-value(entry.connect-command, "SSH command"); } }
-                                            if entry.protocol != "HTTP" && entry.protocol != "HTTPS" && entry.protocol != "SSH": Button { width: 106px; horizontal-stretch: 0; text: "Copy address"; accessible-label: "Copy address: " + entry.port; clicked => { root.copy-value(entry.address, "Port address"); } }
-                                            Button { width: 68px; horizontal-stretch: 0; text: "Edit"; accessible-label: "Edit port: " + entry.port + " " + entry.transport; clicked => { root.endpoint-id = entry.id; root.endpoint-port = entry.port; root.endpoint-transport = entry.transport == "TCP" ? 1 : entry.transport == "UDP" ? 2 : 0; root.endpoint-protocol = entry.protocol; root.endpoint-purpose = entry.purpose; } }
-                                            Button { width: 86px; horizontal-stretch: 0; text: "Remove"; accessible-label: "Remove port: " + entry.port + " " + entry.transport; clicked => { root.endpoint-delete(entry.id); } }
+                                            Button { width: 126px; horizontal-stretch: 0; text: @tr("Copy address"); accessible-label: @tr("Copy address: ") + entry.port + " " + entry.transport; clicked => { root.copy-value(entry.address, "Address"); } }
+                                            if entry.protocol == "HTTP" || entry.protocol == "HTTPS": Button { width: 86px; horizontal-stretch: 0; text: @tr("Browser"); accessible-label: @tr("Open in browser: ") + entry.protocol + " " + entry.port; clicked => { root.open-endpoint(entry.protocol, entry.address); } }
+                                            if entry.protocol == "SSH": Button { width: 94px; horizontal-stretch: 0; text: @tr("Copy SSH"); accessible-label: @tr("Copy SSH command: ") + entry.port; clicked => { root.copy-value(entry.connect-command, "SSH command"); } }
+                                            if entry.protocol != "HTTP" && entry.protocol != "HTTPS" && entry.protocol != "SSH": Button { width: 106px; horizontal-stretch: 0; text: @tr("Copy address"); accessible-label: @tr("Copy address: ") + entry.port; clicked => { root.copy-value(entry.address, "Port address"); } }
+                                            Button { width: 68px; horizontal-stretch: 0; text: @tr("Edit"); accessible-label: @tr("Edit port: ") + entry.port + " " + entry.transport; clicked => { root.endpoint-id = entry.id; root.endpoint-port = entry.port; root.endpoint-transport = entry.transport == "TCP" ? 1 : entry.transport == "UDP" ? 2 : 0; root.endpoint-protocol = entry.protocol; root.endpoint-purpose = entry.purpose; } }
+                                            Button { width: 86px; horizontal-stretch: 0; text: @tr("Remove"); accessible-label: @tr("Remove port: ") + entry.port + " " + entry.transport; clicked => { root.endpoint-delete(entry.id); } }
                                         }
-                                        Text { text: entry.purpose == "" ? "Purpose not recorded" : entry.purpose; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+                                        Text { text: entry.purpose == "" ? @tr("Purpose not recorded") : entry.purpose; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
                                         Text { text: entry.address; color: UiColors.muted; font-size: UiColors.body-size; }
                                     }
                                 }
                             }
                         }
-                        Text { text: root.endpoint-id == 0 ? "Add port" : "Edit port"; color: UiColors.text; font-size: UiColors.body-size + 2px; font-weight: 700; }
+                        Text { text: root.endpoint-id == 0 ? @tr("Add port") : @tr("Edit port"); color: UiColors.text; font-size: UiColors.body-size + 2px; font-weight: 700; }
                         HorizontalLayout { spacing: 12px;
                             VerticalLayout { spacing: 6px; width: 108px; horizontal-stretch: 0;
-                                Text { text: "Port *"; color: UiColors.muted; font-size: UiColors.body-size; }
-                                LineEdit { height: 36px; text <=> root.endpoint-port; accessible-label: "Port number"; placeholder-text: "1–65535"; }
+                                Text { text: @tr("Port *"); color: UiColors.muted; font-size: UiColors.body-size; }
+                                LineEdit { height: 36px; text <=> root.endpoint-port; accessible-label: @tr("Port number"); placeholder-text: "1–65535"; }
                             }
                             VerticalLayout { spacing: 6px; width: 170px; horizontal-stretch: 0;
-                                Text { text: "Transport"; color: UiColors.muted; font-size: UiColors.body-size; }
-                                ComboBox { height: 36px; model: ["Unspecified", "TCP", "UDP"]; current-index <=> root.endpoint-transport; accessible-label: "Port transport"; }
+                                Text { text: @tr("Transport"); color: UiColors.muted; font-size: UiColors.body-size; }
+                                ComboBox { height: 36px; model: [@tr("Unspecified"), "TCP", "UDP"]; current-index <=> root.endpoint-transport; accessible-label: @tr("Port transport"); }
                             }
                             VerticalLayout { spacing: 6px;
-                                Text { text: "Protocol / application"; color: UiColors.muted; font-size: UiColors.body-size; }
-                                LineEdit { height: 36px; text <=> root.endpoint-protocol; accessible-label: "Port protocol"; placeholder-text: "e.g. SSH, HTTPS, PostgreSQL"; }
+                                Text { text: @tr("Protocol / application"); color: UiColors.muted; font-size: UiColors.body-size; }
+                                LineEdit { height: 36px; text <=> root.endpoint-protocol; accessible-label: @tr("Port protocol"); placeholder-text: @tr("e.g. SSH, HTTPS, PostgreSQL"); }
                             }
                         }
-                        LineEdit { height: 36px; text <=> root.endpoint-purpose; accessible-label: "Port purpose"; placeholder-text: "Purpose, e.g. administrator login or read replica"; }
-                        Text { min-height: 36px; text: root.endpoint-error == "" ? "Changes save immediately. Unknown legacy protocols are left unspecified." : root.endpoint-error; color: root.endpoint-error == "" ? UiColors.muted : UiColors.error; font-size: UiColors.body-size; wrap: word-wrap; }
+                        LineEdit { height: 36px; text <=> root.endpoint-purpose; accessible-label: @tr("Port purpose"); placeholder-text: @tr("Purpose, e.g. administrator login or read replica"); }
+                        Text { min-height: 36px; text: root.endpoint-error == "" ? @tr("Changes save immediately. Unknown legacy protocols are left unspecified.") : root.endpoint-error; color: root.endpoint-error == "" ? UiColors.muted : UiColors.error; font-size: UiColors.body-size; wrap: word-wrap; }
                         HorizontalLayout { spacing: 12px;
-                            Button { height: 40px; primary: true; text: root.endpoint-id == 0 ? "Add port" : "Save port"; clicked => { root.endpoint-save(); } }
-                            Button { height: 40px; text: "Clear form"; clicked => { root.endpoint-new(); root.endpoint-error = ""; } }
+                            Button { height: 40px; primary: true; text: root.endpoint-id == 0 ? @tr("Add port") : @tr("Save port"); clicked => { root.endpoint-save(); } }
+                            Button { height: 40px; text: @tr("Clear form"); clicked => { root.endpoint-new(); root.endpoint-error = ""; } }
                         }
                     }
                 }
@@ -1497,12 +1507,12 @@ export component AppWindow inherits Window {
             Rectangle { width: parent.width; height: parent.height; background: #00000066; TouchArea { }
                 Rectangle { x: 60px; y: 72px; width: parent.width - 120px; height: parent.height - 144px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border; border-radius: 8px;
                     VerticalLayout { padding: 22px; spacing: 14px;
-                        HorizontalLayout { Text { text: "Search your IT environment"; color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; } Button { compact: true; text: "Close search"; clicked => { root.workspace-search-open = false; } } }
+                        HorizontalLayout { Text { text: @tr("Search your IT environment"); color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; } Button { compact: true; text: @tr("Close search"); clicked => { root.workspace-search-open = false; } } }
                         workspace-search-input := LineEdit { key-pressed(event) => {
                             if event.text == Key.DownArrow { root.workspace-search-index = min(root.workspace-search-results.length - 1, root.workspace-search-index + 1); return accept; }
                             if event.text == Key.UpArrow { root.workspace-search-index = max(0, root.workspace-search-index - 1); return accept; }
                             return reject;
-                        } accessible-label: "Search all assets"; placeholder-text: "Name, IP, domain, purpose or contact"; text <=> root.workspace-search-query; edited => { root.workspace-search-index = 0; root.workspace-query-pending = true; } accepted => { root.workspace-refresh(); if root.workspace-search-results.length > 0 { root.workspace-search-open = false; root.workspace-open(root.workspace-search-results[max(0, min(root.workspace-search-results.length - 1, root.workspace-search-index))].key); } } }
+                        } accessible-label: @tr("Search all assets"); placeholder-text: @tr("Name, IP, domain, purpose or contact"); text <=> root.workspace-search-query; edited => { root.workspace-search-index = 0; root.workspace-query-pending = true; } accepted => { root.workspace-refresh(); if root.workspace-search-results.length > 0 { root.workspace-search-open = false; root.workspace-open(root.workspace-search-results[max(0, min(root.workspace-search-results.length - 1, root.workspace-search-index))].key); } } }
                         Text { text: root.workspace-search-status; color: UiColors.muted; font-size: UiColors.body-size; }
                         if root.workspace-error != "": Text { text: root.workspace-error; color: UiColors.error; wrap: word-wrap; }
                         ScrollView { VerticalLayout { spacing: 8px;
@@ -1543,14 +1553,14 @@ export component AppWindow inherits Window {
         Rectangle { width: parent.width; height: parent.height; background: #00000066; TouchArea { }
         Rectangle { x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2; width: min(680px,parent.width - 48px); height: 300px; background: UiColors.surface; border-width: 1px; border-color: UiColors.border;
             VerticalLayout { padding: 24px; spacing: 16px;
-                Text { text: "Review recorded expiry"; color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; }
-                Text { text: "Verify the renewal outside ITGLA. Mark reviewed acknowledges this recorded expiry. It does not change the expiry date or confirm a successful renewal."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+                Text { text: @tr("Review recorded expiry"); color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; }
+                Text { text: @tr("Verify the renewal outside ITGLA. Mark reviewed acknowledges this recorded expiry. It does not change the expiry date or confirm a successful renewal."); color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
                 if root.workspace-error != "": Text { text: root.workspace-error; color: UiColors.error; font-size: UiColors.body-size; wrap: word-wrap; }
                 HorizontalLayout { spacing: 8px;
-                    Button { compact: true; text: "Reviewed"; clicked => { root.workspace-reminder-action(root.workspace-reminder-key,0); if root.workspace-error == "" { root.workspace-reminder-key = ""; } } }
-                    Button { compact: true; text: "Tomorrow"; clicked => { root.workspace-reminder-action(root.workspace-reminder-key,1); if root.workspace-error == "" { root.workspace-reminder-key = ""; } } }
-                    Button { compact: true; text: "Reopen"; clicked => { root.workspace-reminder-action(root.workspace-reminder-key,2); if root.workspace-error == "" { root.workspace-reminder-key = ""; } } }
-                    workspace-review-cancel := Button { compact: true; text: "Cancel review"; clicked => { root.workspace-reminder-key = ""; } }
+                    Button { compact: true; text: @tr("Reviewed"); clicked => { root.workspace-reminder-action(root.workspace-reminder-key,0); if root.workspace-error == "" { root.workspace-reminder-key = ""; } } }
+                    Button { compact: true; text: @tr("Tomorrow"); clicked => { root.workspace-reminder-action(root.workspace-reminder-key,1); if root.workspace-error == "" { root.workspace-reminder-key = ""; } } }
+                    Button { compact: true; text: @tr("Reopen"); clicked => { root.workspace-reminder-action(root.workspace-reminder-key,2); if root.workspace-error == "" { root.workspace-reminder-key = ""; } } }
+                    workspace-review-cancel := Button { compact: true; text: @tr("Cancel review"); clicked => { root.workspace-reminder-key = ""; } }
                 }
             }
         } } }
@@ -1566,9 +1576,9 @@ export component AppWindow inherits Window {
             x: parent.width - self.width - 20px; y: 72px;
             width: min(620px, parent.width - 40px); height: parent.height - 92px;
             background: UiColors.surface; border-width: 1px; border-color: UiColors.action-border; border-radius: 8px;
-            PanelTitle { x: 20px; y: 18px; text: "Appearance"; token-size: UiColors.body-size + 7px; }
-            Button { x: parent.width - 88px; y: 12px; width: 72px; height: 36px; text: "Close"; accessible-label: "Close appearance"; clicked => { root.cancel-appearance(); } }
-            Text { x: 20px; y: 58px; width: parent.width - 40px; height: 34px; text: "Changes appear immediately. Apply to keep them, or Cancel to restore your previous appearance."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+            PanelTitle { x: 20px; y: 18px; text: @tr("Appearance"); token-size: UiColors.body-size + 7px; }
+            Button { x: parent.width - 88px; y: 12px; width: 72px; height: 36px; text: @tr("Close"); accessible-label: @tr("Close appearance"); clicked => { root.cancel-appearance(); } }
+            Text { x: 20px; y: 58px; width: parent.width - 40px; height: 34px; text: @tr("Changes appear immediately. Apply to keep them, or Cancel to restore your previous appearance."); color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
             ScrollView {
                 x: 20px; y: 100px; width: parent.width - 40px; height: parent.height - 200px;
                 content-width: self.width; content-height: 440px + (UiColors.body-size - 11px) * 10;
@@ -1578,9 +1588,9 @@ export component AppWindow inherits Window {
                     edited => { root.appearance-dirty = true; root.appearance-status = ""; root.appearance-error = false; }
                 }
             }
-            Text { x: 20px; y: parent.height - 92px; width: parent.width - 40px; height: 32px; text: root.appearance-error && root.appearance-status != "" ? root.appearance-status : root.appearance-dirty ? "Preview only · not saved yet." : root.appearance-status != "" ? root.appearance-status : "Your workspace updates as you choose."; color: root.appearance-error ? UiColors.error : UiColors.muted; font-size: UiColors.body-size - 1px; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
-            appearance-cancel := Button { x: parent.width - 240px; y: parent.height - 52px; width: 100px; height: 36px; text: "Cancel"; clicked => { root.cancel-appearance(); } }
-            Button { x: parent.width - 128px; y: parent.height - 52px; width: 108px; height: 36px; primary: true; text: "Apply"; clicked => { root.save-settings(); if !root.appearance-error { root.appearance-open = false; appearance-popup.close(); appearance-trigger.focus(); } } }
+            Text { x: 20px; y: parent.height - 92px; width: parent.width - 40px; height: 32px; text: root.appearance-error && root.appearance-status != "" ? root.appearance-status : root.appearance-dirty ? @tr("Preview only · not saved yet.") : root.appearance-status != "" ? root.appearance-status : @tr("Your workspace updates as you choose."); color: root.appearance-error ? UiColors.error : UiColors.muted; font-size: UiColors.body-size - 1px; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
+            appearance-cancel := Button { x: parent.width - 240px; y: parent.height - 52px; width: 100px; height: 36px; text: @tr("Cancel"); clicked => { root.cancel-appearance(); } }
+            Button { x: parent.width - 128px; y: parent.height - 52px; width: 108px; height: 36px; primary: true; text: @tr("Apply"); clicked => { root.save-settings(); if !root.appearance-error { root.appearance-open = false; appearance-popup.close(); appearance-trigger.focus(); } } }
         }
         }
         }
@@ -1594,19 +1604,19 @@ export component AppWindow inherits Window {
                 TouchArea { }
                 Rectangle { x: max(20px,(parent.width - self.width)/2); y: max(24px,(parent.height - self.height)/2); width: min(720px,parent.width - 40px); height: min(440px,parent.height - 48px); background: UiColors.surface; border-radius: 8px; border-width: 1px; border-color: UiColors.border;
                     VerticalLayout { padding: 24px; spacing: 16px;
-                        Text { text: "Update ITGLA"; color: UiColors.text; font-size: root.panel-title-font-size; font-weight: 650; }
+                        Text { text: @tr("Update ITGLA"); color: UiColors.text; font-size: root.panel-title-font-size; font-weight: 650; }
                         Text { text: root.installed-version + "  to  " + root.available-version; color: UiColors.text; font-size: root.body-font-size; }
                         ScrollView { vertical-stretch: 1; Text { width: parent.width; text: root.update-transfer-status; wrap: word-wrap; horizontal-alignment: left; vertical-alignment: top; color: UiColors.text; font-size: root.body-font-size; accessible-role: text; accessible-label: self.text; } }
-                        Rectangle { height: 8px; background: UiColors.raised; border-radius: 4px; accessible-role: progress-indicator; accessible-label: "Update download progress"; accessible-value: round(root.update-transfer-progress*100) + "%";
+                        Rectangle { height: 8px; background: UiColors.raised; border-radius: 4px; accessible-role: progress-indicator; accessible-label: @tr("Update download progress"); accessible-value: round(root.update-transfer-progress*100) + "%";
                             Rectangle { x: 0px; width: parent.width*root.update-transfer-progress; height: parent.height; background: UiColors.primary; border-radius: 4px; }
                         }
-                        Text { text: "Your workspace is kept. A backup is created before installation. ITGLA closes for installation; Windows restarts automatically when installation succeeds. Other systems may ask for installation confirmation."; wrap: word-wrap; color: UiColors.muted; font-size: root.body-font-size; }
+                        Text { text: @tr("Your workspace is kept. A backup is created before installation. ITGLA closes for installation; Windows restarts automatically when installation succeeds. Other systems may ask for installation confirmation."); wrap: word-wrap; color: UiColors.muted; font-size: root.body-font-size; }
                         HorizontalLayout { spacing: 12px;
-                            if !root.update-ready: Button { compact: true; primary: true; text: root.update-transfer-busy ? "Downloading..." : "Download update"; enabled: !root.update-transfer-busy && !root.demo-mode; clicked => { root.begin-update(); } }
-                            if root.update-ready: Button { compact: true; primary: true; text: root.update-restart-supported ? "Install and restart" : "Open installer"; enabled: !root.update-transfer-busy && !root.demo-mode; clicked => { root.install-update(); } }
-                            if root.update-transfer-busy: Button { compact: true; text: "Cancel"; clicked => { root.cancel-update(); } }
+                            if !root.update-ready: Button { compact: true; primary: true; text: root.update-transfer-busy ? @tr("Downloading...") : @tr("Download update"); enabled: !root.update-transfer-busy && !root.demo-mode; clicked => { root.begin-update(); } }
+                            if root.update-ready: Button { compact: true; primary: true; text: root.update-restart-supported ? @tr("Install and restart") : @tr("Open installer"); enabled: !root.update-transfer-busy && !root.demo-mode; clicked => { root.install-update(); } }
+                            if root.update-transfer-busy: Button { compact: true; text: @tr("Cancel"); clicked => { root.cancel-update(); } }
                             Rectangle { horizontal-stretch: 1; background: transparent; }
-                            Button { compact: true; text: "Later"; enabled: !root.update-transfer-busy; clicked => { root.update-dialog-open = false; } }
+                            Button { compact: true; text: @tr("Later"); enabled: !root.update-transfer-busy; clicked => { root.update-dialog-open = false; } }
                         }
                     }
                 }
@@ -1621,16 +1631,16 @@ export component AppWindow inherits Window {
                 TouchArea { }
                 Rectangle { x: max(20px, (parent.width - self.width) / 2); y: 24px; width: min(820px, parent.width - 40px); height: parent.height - 48px; background: UiColors.surface; border-radius: 8px; border-width: 1px; border-color: UiColors.border;
                     VerticalLayout { padding: 24px; spacing: 14px;
-                        Text { text: "Review server collection"; color: UiColors.text; font-size: root.panel-title-font-size; font-weight: 650; }
-                        ComboBox { model: root.collector-items; current-index <=> root.collector-index; accessible-label: "Collected host or listener"; selected => { root.collector-select(); } }
+                        Text { text: @tr("Review server collection"); color: UiColors.text; font-size: root.panel-title-font-size; font-weight: 650; }
+                        ComboBox { model: root.collector-items; current-index <=> root.collector-index; accessible-label: @tr("Collected host or listener"); selected => { root.collector-select(); } }
                         ScrollView { vertical-stretch: 1; Text { text: root.collector-summary; wrap: word-wrap; color: UiColors.text; font-size: root.body-font-size; } }
-                        CheckBox { text: "Replace this existing name with the observed name"; checked <=> root.collector-use-name; toggled => { root.collector-flags(); } }
-                        CheckBox { text: "Replace this existing version when a version was observed"; enabled: root.collector-index > 0; checked <=> root.collector-use-version; toggled => { root.collector-flags(); } }
-                        Text { text: "Import adds all new listeners as proposals. Existing values change only for selected fields. Cancel changes nothing. Repeated imports retain existing services."; wrap: word-wrap; color: UiColors.muted; font-size: root.body-font-size; }
+                        CheckBox { text: @tr("Replace this existing name with the observed name"); checked <=> root.collector-use-name; toggled => { root.collector-flags(); } }
+                        CheckBox { text: @tr("Replace this existing version when a version was observed"); enabled: root.collector-index > 0; checked <=> root.collector-use-version; toggled => { root.collector-flags(); } }
+                        Text { text: @tr("Import adds all new listeners as proposals. Existing values change only for selected fields. Cancel changes nothing. Repeated imports retain existing services."); wrap: word-wrap; color: UiColors.muted; font-size: root.body-font-size; }
                         HorizontalLayout { spacing: 12px;
-                            Button { compact: true; primary: true; text: "Confirm import"; clicked => { root.apply-collector(); } }
+                            Button { compact: true; primary: true; text: @tr("Confirm import"); clicked => { root.apply-collector(); } }
                             Rectangle { horizontal-stretch: 1; background: transparent; }
-                            Button { compact: true; text: "Cancel"; clicked => { root.collector-open = false; } }
+                            Button { compact: true; text: @tr("Cancel"); clicked => { root.collector-open = false; } }
                         }
                     }
                 }
@@ -1643,22 +1653,22 @@ export component AppWindow inherits Window {
             Rectangle { width: parent.width; height: parent.height; background: #00000066; TouchArea {}
                 Rectangle { x: (parent.width - self.width) / 2; y: 30px; width: min(800px,parent.width - 40px); height: parent.height - 60px; background: UiColors.surface; border-radius: 8px;
                     VerticalLayout { padding: 20px; spacing: 12px;
-                        PanelTitle { text: "Check server ports"; token-size: root.panel-title-font-size; }
-                        HelperText { text: "Public or private network. Select exact IPs, names or a small CIDR. Maximum 64 targets, 16 ports and 256 checks. Read-only TCP connections; no login or software identification."; }
-                        FieldLabel { text: "TARGETS (comma-separated)"; }
-                        LineEdit { text <=> root.active-check-targets; enabled: !root.active-checks-busy; placeholder-text: "192.168.1.7, server.example.com"; accessible-label: "Authorized targets"; }
-                        FieldLabel { text: "PORTS"; }
-                        LineEdit { text <=> root.active-check-ports; enabled: !root.active-checks-busy; accessible-label: "Authorized ports"; }
-                        ComboBox { model: ["TCP connection", "HTTP headers", "HTTPS headers and certificate validation"]; current-index <=> root.active-check-profile; enabled: !root.active-checks-busy; accessible-label: "Authorized check profile"; }
-                        CheckBox { text: "I have permission to check these targets and ports"; enabled: !root.active-checks-busy; checked <=> root.active-checks-authorized; }
+                        PanelTitle { text: @tr("Check server ports"); token-size: root.panel-title-font-size; }
+                        HelperText { text: @tr("Public or private network. Select exact IPs, names or a small CIDR. Maximum 64 targets, 16 ports and 256 checks. Read-only TCP connections; no login or software identification."); }
+                        FieldLabel { text: @tr("TARGETS (comma-separated)"); }
+                        LineEdit { text <=> root.active-check-targets; enabled: !root.active-checks-busy; placeholder-text: "192.168.1.7, server.example.com"; accessible-label: @tr("Authorized targets"); }
+                        FieldLabel { text: @tr("PORTS"); }
+                        LineEdit { text <=> root.active-check-ports; enabled: !root.active-checks-busy; accessible-label: @tr("Authorized ports"); }
+                        ComboBox { model: [@tr("TCP connection"), @tr("HTTP headers"), @tr("HTTPS headers and certificate validation")]; current-index <=> root.active-check-profile; enabled: !root.active-checks-busy; accessible-label: @tr("Authorized check profile"); }
+                        CheckBox { text: @tr("I have permission to check these targets and ports"); enabled: !root.active-checks-busy; checked <=> root.active-checks-authorized; }
                         Text { text: root.active-checks-status; color: UiColors.text; font-size: root.body-font-size; wrap: word-wrap; accessible-role: text; accessible-label: self.text; }
                         Rectangle { height: 6px; background: UiColors.raised; border-radius: 3px; Rectangle { width: parent.width * root.active-checks-progress; height: parent.height; background: UiColors.primary; border-radius: 3px; } }
                         ScrollView { vertical-stretch: 1; Text { text: root.active-checks-output; color: UiColors.text; font-size: root.body-font-size; wrap: word-wrap; } }
                         HorizontalLayout { spacing: 12px;
-                            Button { compact: true; primary: true; text: "Start checks"; enabled: root.active-checks-authorized && !root.active-checks-busy; clicked => { root.start-active-checks(); } }
-                            Button { compact: true; text: "Stop"; enabled: root.active-checks-busy; clicked => { root.stop-active-checks(); } }
+                            Button { compact: true; primary: true; text: @tr("Start checks"); enabled: root.active-checks-authorized && !root.active-checks-busy; clicked => { root.start-active-checks(); } }
+                            Button { compact: true; text: @tr("Stop"); enabled: root.active-checks-busy; clicked => { root.stop-active-checks(); } }
                             Rectangle { horizontal-stretch: 1; background: transparent; }
-                            Button { compact: true; text: "Close"; enabled: !root.active-checks-busy; clicked => { root.active-checks-open = false; } }
+                            Button { compact: true; text: @tr("Close"); enabled: !root.active-checks-busy; clicked => { root.active-checks-open = false; } }
                         }
                     }
                 }
@@ -1675,8 +1685,8 @@ export component AppWindow inherits Window {
                 Rectangle { x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2;
                     width: min(720px, parent.width - 40px); height: min(620px, parent.height - 40px); background: UiColors.surface; border-radius: 8px;
                     VerticalLayout { padding: 20px; spacing: 12px;
-                        HorizontalLayout { Text { text: "Hosting server details"; color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
-                            host-details-close := Button { compact: true; text: "Close"; clicked => { root.host-details-open = false; } }
+                        HorizontalLayout { Text { text: @tr("Hosting server details"); color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
+                            host-details-close := Button { compact: true; text: @tr("Close"); clicked => { root.host-details-open = false; } }
                         }
                         ScrollView { vertical-stretch: 1; Text { text: root.host-details-text; color: UiColors.text; font-size: UiColors.body-size; wrap: word-wrap; } }
                     }
@@ -1698,22 +1708,22 @@ export component AppWindow inherits Window {
                     background: UiColors.surface; border-radius: 8px;
                     VerticalLayout { padding: 24px; spacing: 16px;
                         HorizontalLayout { spacing: 16px;
-                            Text { text: "Your IT, at a glance"; color: UiColors.text; font-size: UiColors.body-size + 9px; font-weight: 750; }
-                            guide-close := Button { width: 90px; horizontal-stretch: 0; height: 38px; text: "Close"; accessible-label: "Close guide"; clicked => { root.onboarding-open = false; } }
+                            Text { text: @tr("Your IT, at a glance"); color: UiColors.text; font-size: UiColors.body-size + 9px; font-weight: 750; }
+                            guide-close := Button { width: 90px; horizontal-stretch: 0; height: 38px; text: @tr("Close"); accessible-label: @tr("Close guide"); clicked => { root.onboarding-open = false; } }
                         }
                         ScrollView { horizontal-stretch: 1; vertical-stretch: 1;
                             VerticalLayout { spacing: 18px;
-                                Text { text: "Choose an easy starting point. No account needed."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+                                Text { text: @tr("Choose an easy starting point. No account needed."); color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
                                 HorizontalLayout { spacing: 16px;
-                                    StartChoice { title: "See how ITGLA works"; description: "Explore a complete sample workspace and asset map. Your own data stays untouched."; action: "Try sample data"; selected => { root.onboarding-open = false; root.enter-demo(); } }
-                                    StartChoice { title: "Start with your website"; description: "Enter a public URL, review discovered domains and pages, then confirm what to add."; action: "Discover from URL"; selected => { root.open-url-discovery(); } }
+                                    StartChoice { title: @tr("See how ITGLA works"); description: "Explore a complete sample workspace and asset map. Your own data stays untouched."; action: "Try sample data"; selected => { root.onboarding-open = false; root.enter-demo(); } }
+                                    StartChoice { title: @tr("Start with your website"); description: "Enter a public URL, review discovered domains and pages, then confirm what to add."; action: "Discover from URL"; selected => { root.open-url-discovery(); } }
                                 }
-                                Text { text: "Prefer to start manually? Add a server or import your existing spreadsheet below."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+                                Text { text: @tr("Prefer to start manually? Add a server or import your existing spreadsheet below."); color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
                             }
                         }
                         HorizontalLayout { spacing: 12px;
-                            Button { compact: true; text: "Add first server"; height: 40px; clicked => { root.onboarding-open = false; root.workspace-new(0); } }
-                            Button { compact: true; text: "Import a table"; height: 40px; clicked => { root.onboarding-open = false; root.request-tab(0); root.request-table-import(false); } }
+                            Button { compact: true; text: @tr("Add first server"); height: 40px; clicked => { root.onboarding-open = false; root.workspace-new(0); } }
+                            Button { compact: true; text: @tr("Import a table"); height: 40px; clicked => { root.onboarding-open = false; root.request-tab(0); root.request-table-import(false); } }
                         }
                     }
                 }
@@ -1731,14 +1741,14 @@ export component AppWindow inherits Window {
                 TouchArea {}
                 Rectangle { x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2; width: min(660px, parent.width - 48px); height: min(430px, parent.height - 48px); background: UiColors.surface; border-radius: 8px;
                     VerticalLayout { padding: 24px; spacing: 16px;
-                        Text { text: "Replace this workspace?"; color: UiColors.text; font-size: root.panel-title-font-size; font-weight: 700; }
+                        Text { text: @tr("Replace this workspace?"); color: UiColors.text; font-size: root.panel-title-font-size; font-weight: 700; }
                         ScrollView { VerticalLayout { spacing: 12px;
-                            Text { text: "All current workspace data and settings will be replaced. A recovery copy is saved as backups/pre-restore.db. ITGLA closes after restoring; open it again to load the recovered workspace. Only a full backup from the same database schema is supported."; color: UiColors.text; font-size: root.body-font-size; wrap: word-wrap; }
+                            Text { text: @tr("All current workspace data and settings will be replaced. A recovery copy is saved as backups/pre-restore.db. ITGLA closes after restoring; open it again to load the recovered workspace. Only a full backup from the same database schema is supported."); color: UiColors.text; font-size: root.body-font-size; wrap: word-wrap; }
                             Text { text: root.restore-source; color: UiColors.muted; font-size: root.body-font-size; wrap: word-wrap; }
                         } }
                         HorizontalLayout { spacing: 12px;
-                            restore-cancel := Button { compact: true; text: "Cancel"; clicked => { root.restore-confirm-open = false; root.restore-source = ""; } }
-                            Button { compact: true; text: "Restore and close"; primary: true; clicked => { root.confirm-restore(); } }
+                            restore-cancel := Button { compact: true; text: @tr("Cancel"); clicked => { root.restore-confirm-open = false; root.restore-source = ""; } }
+                            Button { compact: true; text: @tr("Restore and close"); primary: true; clicked => { root.confirm-restore(); } }
                         }
                     }
                 }
@@ -1751,13 +1761,13 @@ export component AppWindow inherits Window {
         TouchArea {}
         Rectangle {
             x: (parent.width - 560px) / 2; y: (parent.height - 500px) / 2; width: 560px; height: 500px; background: UiColors.surface; border-radius: 8px;
-            Text { x: 24px; y: 20px; text: "Work checklist"; color: UiColors.text; font-size: UiColors.body-size + 7px; font-weight: 750; }
-            Button { x: parent.width - 94px; y: 16px; width: 70px; height: 30px; text: "Close"; clicked => { root.checklist-dialog-open = false; } }
-            Text { x: 24px; y: 54px; width: parent.width - 48px; text: "Keep the execution steps visible and mark each one complete."; color: UiColors.muted; font-size: UiColors.body-size - 3px; }
-            ScrollView { x: 24px; y: 84px; width: parent.width - 48px; height: 322px; VerticalLayout { spacing: 4px; for item in root.checklist-items: Rectangle { height: 42px; background: UiColors.surface; border-width: 1px; border-color: UiColors.raised; border-radius: 4px; Button { x: 6px; y: 6px; width: 34px; height: 30px; text: item.completed ? "✓" : "○"; clicked => { root.checklist-toggled(item.id, !item.completed); } } Text { x: 48px; y: 0; width: parent.width - 210px; height: parent.height; text: item.title; color: item.completed ? UiColors.border : UiColors.text; font-size: root.small-font-size; vertical-alignment: center; overflow: elide; } Button { x: parent.width - 154px; y: 6px; width: 34px; height: 30px; text: "↑"; clicked => { root.checklist-moved(item.id, -1); } } Button { x: parent.width - 116px; y: 6px; width: 34px; height: 30px; text: "↓"; clicked => { root.checklist-moved(item.id, 1); } } Button { x: parent.width - 78px; y: 6px; width: 70px; height: 30px; text: "Delete"; clicked => { root.checklist-deleted(item.id); } } } } }
-            if root.checklist-items.length == 0: Text { x: 40px; y: 130px; width: parent.width - 80px; text: "No checklist items. Add the first execution step below."; color: UiColors.border; font-size: root.small-font-size; horizontal-alignment: center; }
-            LineEdit { x: 24px; y: 426px; width: parent.width - 142px; height: 38px; placeholder-text: "Add a verification or execution step"; text <=> root.checklist-input; }
-            Button { x: parent.width - 108px; y: 426px; width: 84px; height: 38px; text: "Add"; clicked => { root.checklist-added(root.selected-work-id, root.checklist-input); } }
+            Text { x: 24px; y: 20px; text: @tr("Work checklist"); color: UiColors.text; font-size: UiColors.body-size + 7px; font-weight: 750; }
+            Button { x: parent.width - 94px; y: 16px; width: 70px; height: 30px; text: @tr("Close"); clicked => { root.checklist-dialog-open = false; } }
+            Text { x: 24px; y: 54px; width: parent.width - 48px; text: @tr("Keep the execution steps visible and mark each one complete."); color: UiColors.muted; font-size: UiColors.body-size - 3px; }
+            ScrollView { x: 24px; y: 84px; width: parent.width - 48px; height: 322px; VerticalLayout { spacing: 4px; for item in root.checklist-items: Rectangle { height: 42px; background: UiColors.surface; border-width: 1px; border-color: UiColors.raised; border-radius: 4px; Button { x: 6px; y: 6px; width: 34px; height: 30px; text: item.completed ? "✓" : "○"; clicked => { root.checklist-toggled(item.id, !item.completed); } } Text { x: 48px; y: 0; width: parent.width - 210px; height: parent.height; text: item.title; color: item.completed ? UiColors.border : UiColors.text; font-size: root.small-font-size; vertical-alignment: center; overflow: elide; } Button { x: parent.width - 154px; y: 6px; width: 34px; height: 30px; text: "↑"; clicked => { root.checklist-moved(item.id, -1); } } Button { x: parent.width - 116px; y: 6px; width: 34px; height: 30px; text: "↓"; clicked => { root.checklist-moved(item.id, 1); } } Button { x: parent.width - 78px; y: 6px; width: 70px; height: 30px; text: @tr("Delete"); clicked => { root.checklist-deleted(item.id); } } } } }
+            if root.checklist-items.length == 0: Text { x: 40px; y: 130px; width: parent.width - 80px; text: @tr("No checklist items. Add the first execution step below."); color: UiColors.border; font-size: root.small-font-size; horizontal-alignment: center; }
+            LineEdit { x: 24px; y: 426px; width: parent.width - 142px; height: 38px; placeholder-text: @tr("Add a verification or execution step"); text <=> root.checklist-input; }
+            Button { x: parent.width - 108px; y: 426px; width: 84px; height: 38px; text: @tr("Add"); clicked => { root.checklist-added(root.selected-work-id, root.checklist-input); } }
         }
     }
 
@@ -1767,10 +1777,10 @@ export component AppWindow inherits Window {
         Rectangle {
             x: (parent.width - 380px) / 2; y: (parent.height - 210px) / 2; width: 380px; height: 210px; background: UiColors.surface; border-radius: 8px; border-width: 1px; border-color: UiColors.border;
             drop-shadow-blur: 24px; drop-shadow-color: #102b3340; drop-shadow-offset-y: 8px;
-            Text { x: 24px; y: 24px; text: "Hide this server?"; color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
-            Text { x: 24px; y: 64px; width: 332px; text: "Move this server out of your active list. You can restore it from Hidden servers at any time."; color: UiColors.muted; font-size: root.small-font-size; wrap: word-wrap; }
-            Button { x: 172px; y: 146px; width: 84px; height: 36px; text: "Cancel"; clicked => { root.hide-target-id = 0; } }
-            Button { x: 268px; y: 146px; width: 88px; height: 36px; text: "Hide"; primary: true; clicked => { root.hide-server(root.hide-target-id); } }
+            Text { x: 24px; y: 24px; text: @tr("Hide this server?"); color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
+            Text { x: 24px; y: 64px; width: 332px; text: @tr("Move this server out of your active list. You can restore it from Hidden servers at any time."); color: UiColors.muted; font-size: root.small-font-size; wrap: word-wrap; }
+            Button { x: 172px; y: 146px; width: 84px; height: 36px; text: @tr("Cancel"); clicked => { root.hide-target-id = 0; } }
+            Button { x: 268px; y: 146px; width: 88px; height: 36px; text: @tr("Hide"); primary: true; clicked => { root.hide-server(root.hide-target-id); } }
         }
     }
 
@@ -1780,10 +1790,10 @@ export component AppWindow inherits Window {
         Rectangle {
             x: (parent.width - 380px) / 2; y: (parent.height - 210px) / 2; width: 380px; height: 210px; background: UiColors.surface; border-radius: 8px; border-width: 1px; border-color: UiColors.border;
             drop-shadow-blur: 24px; drop-shadow-color: #102b3340; drop-shadow-offset-y: 8px;
-            Text { x: 24px; y: 24px; text: "Hide this site?"; color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
-            Text { x: 24px; y: 64px; width: 332px; text: "Move this site out of your active list. You can restore it from Hidden sites at any time."; color: UiColors.muted; font-size: root.small-font-size; wrap: word-wrap; }
-            Button { x: 172px; y: 146px; width: 84px; height: 36px; text: "Cancel"; clicked => { root.hide-site-target-id = 0; } }
-            Button { x: 268px; y: 146px; width: 88px; height: 36px; text: "Hide"; primary: true; clicked => { root.hide-site(root.hide-site-target-id); } }
+            Text { x: 24px; y: 24px; text: @tr("Hide this site?"); color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
+            Text { x: 24px; y: 64px; width: 332px; text: @tr("Move this site out of your active list. You can restore it from Hidden sites at any time."); color: UiColors.muted; font-size: root.small-font-size; wrap: word-wrap; }
+            Button { x: 172px; y: 146px; width: 84px; height: 36px; text: @tr("Cancel"); clicked => { root.hide-site-target-id = 0; } }
+            Button { x: 268px; y: 146px; width: 88px; height: 36px; text: @tr("Hide"); primary: true; clicked => { root.hide-site(root.hide-site-target-id); } }
         }
     }
 
@@ -1794,11 +1804,11 @@ export component AppWindow inherits Window {
             x: 32px; y: 32px; width: parent.width - 64px; height: parent.height - 64px;
             background: UiColors.surface; border-radius: 8px;
             VerticalLayout { padding: 20px; spacing: 12px;
-                Text { text: "Review your handover"; color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; }
-                Text { text: "Choose all assets or one business and its saved downstream dependencies. Shared dependencies may be included. Hidden records and saved credentials are excluded. Review before sharing."; color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
+                Text { text: @tr("Review your handover"); color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; }
+                Text { text: @tr("Choose all assets or one business and its saved downstream dependencies. Shared dependencies may be included. Hidden records and saved credentials are excluded. Review before sharing."); color: UiColors.muted; font-size: UiColors.body-size; wrap: word-wrap; }
                 ComboBox { model: root.handover-business-labels; current-index <=> root.handover-business-index; selected(value) => { root.refresh-handover-preview(); } }
-                CheckBox { text: "Include purpose, notes, document links and sources"; checked <=> root.handover-include-notes; toggled => { root.refresh-handover-preview(); } }
-                if root.handover-include-notes: Text { text: "Notes and links may contain sensitive information entered manually."; color: UiColors.warning; font-size: UiColors.body-size; wrap: word-wrap; }
+                CheckBox { text: @tr("Include purpose, notes, document links and sources"); checked <=> root.handover-include-notes; toggled => { root.refresh-handover-preview(); } }
+                if root.handover-include-notes: Text { text: @tr("Notes and links may contain sensitive information entered manually."); color: UiColors.warning; font-size: UiColors.body-size; wrap: word-wrap; }
                 ScrollView {
                     vertical-stretch: 1;
                     viewport-width: self.visible-width;
@@ -1810,8 +1820,8 @@ export component AppWindow inherits Window {
                 if root.status-is-error: Text { text: root.status-message; color: UiColors.error; wrap: word-wrap; }
                 HorizontalLayout { spacing: 12px;
                     Rectangle { horizontal-stretch: 1; background: transparent; }
-                    Button { compact: true; text: "Cancel"; clicked => { root.handover-preview-open = false; } }
-                    Button { compact: true; primary: true; text: "Save reviewed document"; enabled: root.handover-preview-text != ""; clicked => { root.save-handover(); } }
+                    Button { compact: true; text: @tr("Cancel"); clicked => { root.handover-preview-open = false; } }
+                    Button { compact: true; primary: true; text: @tr("Save reviewed document"); enabled: root.handover-preview-text != ""; clicked => { root.save-handover(); } }
                 }
             }
         }
@@ -1827,25 +1837,25 @@ export component AppWindow inherits Window {
         TouchArea {}
         Rectangle {
             x: (parent.width - 760px) / 2; y: (parent.height - 590px) / 2; width: 760px; height: 590px; background: UiColors.surface; border-radius: 6px;
-            Text { x: 24px; y: 20px; text: root.importing-sites ? "Import sites" : "Import servers"; color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; }
-            HelperText { x: 24px; y: 49px; width: 540px; height: 28px; text: root.importing-sites ? "Name and URL are required. Map source columns automatically or choose each destination." : "IP Address is required. Ports are optional; imported ports become linked services for review."; token-size: root.caption-font-size; }
-            Button { x: 578px; y: 18px; width: 158px; height: 32px; text: "Save CSV template"; clicked => { root.save-import-template(); } }
-            LineEdit { x: 24px; y: 78px; width: 474px; height: 36px; placeholder-text: "Choose a table or enter its full path"; text <=> root.import-file-path; }
-            Button { x: 510px; y: 78px; width: 102px; height: 36px; text: "Browse"; clicked => { root.choose-import-file(); } }
-            Button { x: 624px; y: 78px; width: 112px; height: 36px; text: "Load file"; clicked => { root.load-import(root.import-file-path); } }
-            FieldLabel { x: 24px; y: 124px; text: "Defaults for empty or missing columns"; token-size: root.caption-font-size; }
-            if root.importing-sites: LineEdit { x: 24px; y: 142px; width: 210px; height: 32px; placeholder-text: "Default environment"; text <=> root.import-default-tags; }
-            if root.importing-sites: LineEdit { x: 244px; y: 142px; width: 210px; height: 32px; placeholder-text: "Default status"; text <=> root.import-default-ip-address; }
-            if root.importing-sites: LineEdit { x: 464px; y: 142px; width: 140px; height: 32px; placeholder-text: "Default tags"; text <=> root.import-default-ports; }
-            if !root.importing-sites: LineEdit { x: 24px; y: 142px; width: 210px; height: 32px; placeholder-text: "Default name (or uses IP)"; text <=> root.import-default-name; }
-            if !root.importing-sites: LineEdit { x: 244px; y: 142px; width: 210px; height: 32px; placeholder-text: "Default IP address"; text <=> root.import-default-ip-address; }
-            if !root.importing-sites: LineEdit { x: 464px; y: 142px; width: 140px; height: 32px; placeholder-text: "Default ports"; text <=> root.import-default-ports; }
-            if !root.importing-sites: LineEdit { x: 24px; y: 182px; width: 210px; height: 32px; placeholder-text: "Default environment"; text <=> root.import-default-environment; }
-            if !root.importing-sites: LineEdit { x: 244px; y: 182px; width: 210px; height: 32px; placeholder-text: "Default status"; text <=> root.import-default-status; }
-            if !root.importing-sites: LineEdit { x: 464px; y: 182px; width: 140px; height: 32px; placeholder-text: "Default tags"; text <=> root.import-default-tags; }
-            Button { x: 614px; y: 142px; width: 122px; height: 32px; text: "Auto match"; enabled: root.import-ready; clicked => { root.auto-map-import(); } }
-            Text { x: 24px; y: 224px; width: 712px; text: root.importing-sites ? "Site fields: Name, URL, Environment, Status, Purpose, and Tags. Empty environment/status values use the defaults above." : "Server fields: Name, IP Address, Ports, Environment, Status, Purpose, and Tags. Missing names use the IP address."; color: UiColors.muted; font-size: root.tiny-font-size; wrap: word-wrap; }
-            Text { x: 24px; y: 252px; text: root.import-ready ? root.import-row-count + " rows ready · auto-matched where possible" : "Load a file to configure column mapping"; color: UiColors.muted; font-size: root.small-font-size; font-weight: 600; }
+            Text { x: 24px; y: 20px; text: root.importing-sites ? @tr("Import sites") : @tr("Import servers"); color: UiColors.text; font-size: UiColors.body-size + 6px; font-weight: 700; }
+            HelperText { x: 24px; y: 49px; width: 540px; height: 28px; text: root.importing-sites ? @tr("Name and URL are required. Map source columns automatically or choose each destination.") : "IP Address is required. Ports are optional; imported ports become linked services for review."; token-size: root.caption-font-size; }
+            Button { x: 578px; y: 18px; width: 158px; height: 32px; text: @tr("Save CSV template"); clicked => { root.save-import-template(); } }
+            LineEdit { x: 24px; y: 78px; width: 474px; height: 36px; placeholder-text: @tr("Choose a table or enter its full path"); text <=> root.import-file-path; }
+            Button { x: 510px; y: 78px; width: 102px; height: 36px; text: @tr("Browse"); clicked => { root.choose-import-file(); } }
+            Button { x: 624px; y: 78px; width: 112px; height: 36px; text: @tr("Load file"); clicked => { root.load-import(root.import-file-path); } }
+            FieldLabel { x: 24px; y: 124px; text: @tr("Defaults for empty or missing columns"); token-size: root.caption-font-size; }
+            if root.importing-sites: LineEdit { x: 24px; y: 142px; width: 210px; height: 32px; placeholder-text: @tr("Default environment"); text <=> root.import-default-tags; }
+            if root.importing-sites: LineEdit { x: 244px; y: 142px; width: 210px; height: 32px; placeholder-text: @tr("Default status"); text <=> root.import-default-ip-address; }
+            if root.importing-sites: LineEdit { x: 464px; y: 142px; width: 140px; height: 32px; placeholder-text: @tr("Default tags"); text <=> root.import-default-ports; }
+            if !root.importing-sites: LineEdit { x: 24px; y: 142px; width: 210px; height: 32px; placeholder-text: @tr("Default name (or uses IP)"); text <=> root.import-default-name; }
+            if !root.importing-sites: LineEdit { x: 244px; y: 142px; width: 210px; height: 32px; placeholder-text: @tr("Default IP address"); text <=> root.import-default-ip-address; }
+            if !root.importing-sites: LineEdit { x: 464px; y: 142px; width: 140px; height: 32px; placeholder-text: @tr("Default ports"); text <=> root.import-default-ports; }
+            if !root.importing-sites: LineEdit { x: 24px; y: 182px; width: 210px; height: 32px; placeholder-text: @tr("Default environment"); text <=> root.import-default-environment; }
+            if !root.importing-sites: LineEdit { x: 244px; y: 182px; width: 210px; height: 32px; placeholder-text: @tr("Default status"); text <=> root.import-default-status; }
+            if !root.importing-sites: LineEdit { x: 464px; y: 182px; width: 140px; height: 32px; placeholder-text: @tr("Default tags"); text <=> root.import-default-tags; }
+            Button { x: 614px; y: 142px; width: 122px; height: 32px; text: @tr("Auto match"); enabled: root.import-ready; clicked => { root.auto-map-import(); } }
+            Text { x: 24px; y: 224px; width: 712px; text: root.importing-sites ? @tr("Site fields: Name, URL, Environment, Status, Purpose, and Tags. Empty environment/status values use the defaults above.") : @tr("Server fields: Name, IP Address, Ports, Environment, Status, Purpose, and Tags. Missing names use the IP address."); color: UiColors.muted; font-size: root.tiny-font-size; wrap: word-wrap; }
+            Text { x: 24px; y: 252px; text: root.import-ready ? root.import-row-count + " rows ready · auto-matched where possible" : @tr("Load a file to configure column mapping"); color: UiColors.muted; font-size: root.small-font-size; font-weight: 600; }
             if root.import-ready: Rectangle {
                 x: 24px; y: 276px; width: 712px; height: 208px; background: UiColors.surface; border-width: 1px; border-color: UiColors.raised;
                 ScrollView {
@@ -1857,8 +1867,8 @@ export component AppWindow inherits Window {
                 }
             }
             if root.import-error != "": Text { x: 24px; y: 498px; width: 530px; text: root.import-error; color: UiColors.error; font-size: UiColors.body-size - 3px; wrap: word-wrap; }
-            Button { x: 532px; y: 532px; width: 94px; height: 36px; text: "Cancel"; clicked => { root.import-dialog-open = false; } }
-            Button { x: 638px; y: 532px; width: 98px; height: 36px; text: "Import"; enabled: root.import-ready; clicked => { root.confirm-import(); } }
+            Button { x: 532px; y: 532px; width: 94px; height: 36px; text: @tr("Cancel"); clicked => { root.import-dialog-open = false; } }
+            Button { x: 638px; y: 532px; width: 98px; height: 36px; text: @tr("Import"); enabled: root.import-ready; clicked => { root.confirm-import(); } }
         }
     }
 
@@ -1867,10 +1877,10 @@ export component AppWindow inherits Window {
         TouchArea {}
         Rectangle {
             x: (parent.width - 480px) / 2; y: (parent.height - 190px) / 2; width: 480px; height: 190px; background: UiColors.surface; border-radius: 6px;
-            Text { x: 24px; y: 22px; text: "Edit cell"; color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
+            Text { x: 24px; y: 22px; text: @tr("Edit cell"); color: UiColors.text; font-size: UiColors.body-size + 5px; font-weight: 700; }
             LineEdit { x: 24px; y: 64px; width: 432px; height: 40px; text <=> root.editing-cell-value; }
-            Button { x: 250px; y: 128px; width: 96px; height: 36px; text: "Cancel"; clicked => { root.editing-cell-column = -1; } }
-            Button { x: 360px; y: 128px; width: 96px; height: 36px; text: "Save"; primary: true; clicked => { if root.editing-cell-is-site { root.save-site-cell-edit(root.editing-cell-id, root.editing-cell-column, root.editing-cell-value); } else { root.save-cell-edit(root.editing-cell-id, root.editing-cell-column, root.editing-cell-value); } } }
+            Button { x: 250px; y: 128px; width: 96px; height: 36px; text: @tr("Cancel"); clicked => { root.editing-cell-column = -1; } }
+            Button { x: 360px; y: 128px; width: 96px; height: 36px; text: @tr("Save"); primary: true; clicked => { if root.editing-cell-is-site { root.save-site-cell-edit(root.editing-cell-id, root.editing-cell-column, root.editing-cell-value); } else { root.save-cell-edit(root.editing-cell-id, root.editing-cell-column, root.editing-cell-value); } } }
         }
     }
     }

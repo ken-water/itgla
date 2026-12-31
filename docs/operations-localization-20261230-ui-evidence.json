@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "task_id": "operations-localization-ui-20261230",
+  "target_version": "unpublished 2026-12-31 working-tree candidate; no production publication",
+  "gates": {
+    "lint": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/security-fix/clippy.log",
+        "output/operations-20261231/final-candidate/format.log"
+      ]
+    },
+    "typecheck": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/final-candidate/check.log"
+      ]
+    },
+    "focused_tests": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/final-candidate/operations.log",
+        "output/operations-20261231/final-candidate/website.log",
+        "output/operations-20261231/security-fix/tests.log"
+      ]
+    },
+    "build": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/final-candidate/build-results.json",
+        "output/operations-20261231/final-candidate/candidate.json"
+      ]
+    },
+    "responsive": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/final-candidate/website.log",
+        "output/operations-20261231/operations-fr-390.png",
+        "output/operations-20261231/operations-fr-1440.png"
+      ]
+    },
+    "accessibility": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/final-candidate/ui-contracts.log",
+        "output/operations-20261231/final-candidate/website.log",
+        "operations/index.html"
+      ]
+    },
+    "visual_review": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/operations-de-390.png",
+        "output/operations-20261231/operations-fr-390.png",
+        "output/operations-20261231/operations-fr-1440.png",
+        "output/operations-20261231/native/results.json"
+      ]
+    },
+    "authentication_review": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/final-candidate/operations.log",
+        "operations/authorization.py",
+        "operations/README.md"
+      ]
+    },
+    "authorization_review": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/final-candidate/operations.log",
+        "operations/authorization.py",
+        "operations/test_service.py"
+      ]
+    },
+    "input_browser_security": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/final-candidate/operations.log",
+        "output/operations-20261231/final-candidate/website.log",
+        "operations/runner.py"
+      ]
+    },
+    "supply_chain": {
+      "status": "pass",
+      "evidence": [
+        "output/operations-20261231/dependency-audit-updated.log",
+        "output/operations-20261231/security-fix/results.json",
+        "Cargo.lock",
+        "docs/operations-localization-20261230.md"
+      ]
+    }
+  }
+}

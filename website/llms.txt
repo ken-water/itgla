@@ -51,3 +51,47 @@
 - Official source and releases: https://github.com/ken-water/itgla
 
 Reviewed against 0.6.6 on 2026-11-29. Future proposals are not shipping capabilities. Workspace records stay local; website logs and optional anonymous update reports have separate purposes and retention described in the privacy policy.
+
+## German pages
+- https://itgla.com/de/
+- https://itgla.com/de/downloads.html
+- https://itgla.com/de/release-notes.html
+- https://itgla.com/de/server-inventory.html
+- https://itgla.com/de/import-server-inventory.html
+- https://itgla.com/de/custom-server-fields.html
+- https://itgla.com/de/server-spreadsheet-alternative.html
+- https://itgla.com/de/local-first-server-inventory.html
+- https://itgla.com/de/server-inventory-example.html
+- https://itgla.com/de/privacy.html
+- https://itgla.com/de/legal.html
+- https://itgla.com/de/refund.html
+- https://itgla.com/de/cookies.html
+- https://itgla.com/de/getting-started.html
+- https://itgla.com/de/plans.html
+- https://itgla.com/de/guides.html
+- https://itgla.com/de/discover-assets.html
+- https://itgla.com/de/handover-guide.html
+- https://itgla.com/de/about.html
+- https://itgla.com/de/security.html
+
+## French pages
+- https://itgla.com/fr/
+- https://itgla.com/fr/downloads.html
+- https://itgla.com/fr/release-notes.html
+- https://itgla.com/fr/server-inventory.html
+- https://itgla.com/fr/import-server-inventory.html
+- https://itgla.com/fr/custom-server-fields.html
+- https://itgla.com/fr/server-spreadsheet-alternative.html
+- https://itgla.com/fr/local-first-server-inventory.html
+- https://itgla.com/fr/server-inventory-example.html
+- https://itgla.com/fr/privacy.html
+- https://itgla.com/fr/legal.html
+- https://itgla.com/fr/refund.html
+- https://itgla.com/fr/cookies.html
+- https://itgla.com/fr/getting-started.html
+- https://itgla.com/fr/plans.html
+- https://itgla.com/fr/guides.html
+- https://itgla.com/fr/discover-assets.html
+- https://itgla.com/fr/handover-guide.html
+- https://itgla.com/fr/about.html
+- https://itgla.com/fr/security.html

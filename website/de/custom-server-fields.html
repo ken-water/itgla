@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="/site-language.js"></script>
+<link rel="stylesheet" href="/site-language.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eigene Felder für ein Serverinventar - ITGLA</title>
+  <meta name="description" content="Verwenden Sie Tags für flexible Kennzeichnungen und eigene Serverfelder für einheitliche Angaben wie Cloud-Anbieter, Betriebssystem, Projekt, Region und Verantwortlichen.">
+  <link rel="canonical" href="https://itgla.com/de/custom-server-fields.html">
+  <meta property="og:type" content="article"><meta property="og:title" content="Tags oder eigene Felder für das Serverinventar?"><meta property="og:description" content="Ein praktischer Leitfaden für Serverangaben mit flexiblen Tags und strukturierten eigenen Feldern."><meta property="og:url" content="https://itgla.com/de/custom-server-fields.html"><meta property="og:image" content="https://itgla.com/assets/itgla-social.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tags oder eigene Felder für das Serverinventar?"><meta name="twitter:description" content="Verwenden Sie flexible Tags gemeinsam mit strukturierten eigenen Feldern."><meta name="twitter:image" content="https://itgla.com/assets/itgla-social.png">
+  <link rel="icon" href="/assets/favicon.ico?v=20261001" sizes="any"><link rel="stylesheet" href="/styles.css?v=20261112-auth-nav-r2"><link rel="stylesheet" href="/marketing.css?v=20261112-auth-nav-r2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tags oder eigene Felder für das Serverinventar?", "mainEntityOfPage": "https://itgla.com/de/custom-server-fields.html", "author": {"@id": "https://itgla.com/#organization", "@type": "Organization", "name": "ITGLA", "url": "https://itgla.com/de/about.html"}, "publisher": {"@id": "https://itgla.com/#organization"}, "dateModified": "2026-11-29", "isPartOf": {"@id": "https://itgla.com/#website"}}</script>
+
+
+
+
+
+
+<link rel="alternate" hreflang="en" href="https://itgla.com/custom-server-fields.html">
+<link rel="alternate" hreflang="de" href="https://itgla.com/de/custom-server-fields.html">
+<link rel="alternate" hreflang="fr" href="https://itgla.com/fr/custom-server-fields.html">
+<link rel="alternate" hreflang="x-default" href="https://itgla.com/custom-server-fields.html">
+</head>
+<body class="marketing-site">
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<header class="site-header"><a class="brand" href="/de/" aria-label="ITGLA-Startseite"><img src="/assets/itgla-node-map.svg" width="34" height="34" alt=""><span>ITGLA</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="/de/">Produkt</a><a href="/de/server-inventory.html">Inventar</a><a href="/de/downloads.html">Downloads</a><a class="nav-signin" href="/de/signin.html" title="Optionales Website-Konto; für die Desktop-App nicht erforderlich" aria-label="Website-Konto (optional)">Konto</a></nav></header>
+<main id="main" tabindex="-1" class="document-main legal-document">
+  <header class="page-heading"><p class="eyebrow">Feldgestaltung</p><h1>Tags oder eigene Felder für das Serverinventar?</h1><p>Verwenden Sie beides. Tags sind flexibel; Felder enthalten Angaben mit fester Bedeutung, die Sie getrennt vergleichen oder durchsuchen möchten.</p></header><p class="guide-review">Dokumentation anhand von ITGLA 0.6.6 geprüft am <time datetime="2026-11-29">2026-11-29</time>. <a href="/de/about.html#documentation">Prüfumfang und Korrekturen</a>.</p>
+  <section><h2>Tags für flexible Kategorien verwenden</h2><p>Tags eignen sich für übergreifende Kennzeichnungen: <code>production</code>, <code>customer-a</code>, <code>nginx</code>oder <code>needs-review</code>. Ein Server kann mehrere Tags haben. Neue Tags erfordern keine Änderung der Inventarstruktur.</p></section>
+  <section><h2>Felder für Angaben mit fester Bedeutung verwenden</h2><p>Verwenden Sie ein eigenes Feld, wenn eine Angabe bei vielen Einträgen dieselbe Bedeutung hat, etwa Cloud-Anbieter, Region, Betriebssystem, Projekt, Umgebung, Verantwortlicher, Dienst oder Domain. Einheitliche Felder erleichtern Vergleiche und zeigen fehlende Werte.</p></section>
+  <section><h2>Mit einem kleinen Modell beginnen</h2><p>Beginnen Sie mit Servername, IP-Adresse und Zweck und ergänzen Sie Tags zur flexiblen Gruppierung. Erfassen Sie jeden tatsächlichen Port als verknüpften Dienst statt als Sammelangabe in einem eigenen Serverfeld. Ergänzen Sie Felder nur für regelmäßig gesuchte, sortierte oder verglichene Angaben. Vermeiden Sie doppelte Werte in Tags und Feldern, sofern diese nicht verschiedene Zwecke erfüllen.</p></section>
+  <section><h2>Felder sind kein Speicher für Geheimnisse</h2><p>Speichern Sie keine Passwörter, privaten Schlüssel, Zugriffstoken, Wiederherstellungscodes oder sonstigen Zugangsdaten in Tags, Notizen oder eigenen Feldern. Verwenden Sie eine eigene Geheimnisverwaltung und verlinken Sie freigegebene Einträge nur bei Bedarf.</p><p>ITGLA unterstützt Tags und eigene Spalten in seinem <a href="/de/downloads.html">lokales Desktop-Inventar</a>. Sie können außerdem <a href="/de/import-server-inventory.html">Felder beim Tabellenimport zuordnen</a>.</p></section>
+<section><h2>Nächste Aufgabe wählen</h2><p><a href="/de/guides.html">Alle Anleitungen durchsuchen</a> · <a href="/de/discover-assets.html">Aus einer URL ermitteln</a> · <a href="/de/handover-guide.html">Übergabe vorbereiten</a> · <a href="/de/about.html">Projektbetreuung und Korrekturen</a>.</p></section></main>
+<footer class="site-footer compact-footer"><a class="brand footer-brand" href="/de/"><img src="/assets/itgla-node-map.svg" width="30" height="30" alt=""><span>ITGLA</span></a><p class="footer-slogan">IT auf einen Blick.</p><nav aria-label="Fußzeilennavigation"><a href="/de/server-inventory.html">Serverinventar</a><a href="/de/import-server-inventory.html">Importanleitung</a><a href="/de/downloads.html">Downloads</a><a href="/de/privacy.html">Datenschutz</a><a href="/de/legal.html">Nutzungsbedingungen</a><a href="/de/refund.html">Erstattungen</a><a href="/de/cookies.html">Cookies</a></nav></footer>
+<script src="/site-auth.js?v=20261217-de-r1" defer></script></body>
+</html>

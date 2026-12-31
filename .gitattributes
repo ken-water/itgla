@@ -1,2 +1,4 @@
 scripts/*.sh text eol=lf
 packaging/windows/*.nsi text eol=lf
+# Catalog fragments intentionally preserve trailing spaces in translated labels.
+locales/*.tsv text eol=lf whitespace=-blank-at-eol

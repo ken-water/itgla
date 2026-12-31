@@ -1,0 +1,250 @@
+Keep your existing spreadsheet. ITGLA lets you decide how each source column should become a server field.	Behalten Sie Ihre vorhandene Tabelle. In ITGLA legen Sie selbst fest, welchem Serverfeld jede Quellspalte zugeordnet wird.
+Keep your infrastructure clear.	Behalten Sie Ihre Infrastruktur im Blick.
+A safe example of structured server records with tags and custom fields.	Ein sicheres Beispiel strukturierter Servereinträge mit Tags und eigenen Feldern.
+Compare a general spreadsheet with a focused local server inventory.	Vergleichen Sie eine allgemeine Tabellenkalkulation mit einem spezialisierten lokalen Serverinventar.
+Download ITGLA and verify the official checksums.	Laden Sie ITGLA herunter und prüfen Sie die offiziellen Prüfsummen.
+IT in a glance. Know what you have, how it connects, and what to pass on.	IT auf einen Blick. Wissen, was vorhanden ist, wie es zusammenhängt und was übergeben werden muss.
+Server records stay in a local SQLite workspace.	Servereinträge bleiben in einem lokalen SQLite-Arbeitsbereich.
+Use flexible tags and structured custom fields together.	Verwenden Sie flexible Tags gemeinsam mit strukturierten eigenen Feldern.
+Know the trade-offs	Vor- und Nachteile verstehen
+Know when a spreadsheet is enough and when a focused local server inventory can help.	Erkennen Sie, wann eine Tabelle genügt und wann ein spezialisiertes lokales Serverinventar hilft.
+Last updated: November 29, 2026	Zuletzt aktualisiert: 29. November 2026
+Last updated: November 8, 2026	Zuletzt aktualisiert: 8. November 2026
+Last updated: September 25, 2026	Zuletzt aktualisiert: 25. September 2026
+Learn how to import a server spreadsheet, map an IP column and optional legacy port columns, use tags, and add suggested or custom fields in ITGLA.	Erfahren Sie, wie Sie eine Servertabelle importieren, IP- und optionale bisherige Portspalten zuordnen, Tags verwenden und vorgeschlagene oder eigene Felder ergänzen.
+Loading account…	Konto wird geladen…
+Local project storage	Lokale Projektspeicherung
+Local storage means you choose the device, file access, backup location, and deletion process. Protect the database as you would other infrastructure documentation. Avoid storing credentials or private keys in notes and custom fields.	Bei lokaler Speicherung bestimmen Sie Gerät, Dateizugriff, Sicherungsort und Löschverfahren. Schützen Sie die Datenbank wie andere Infrastrukturunterlagen. Speichern Sie keine Zugangsdaten oder privaten Schlüssel in Notizen und eigenen Feldern.
+Local-First Server Inventory and Privacy	Lokales Serverinventar und Datenschutz
+Local-First Server Inventory and Privacy - ITGLA	Lokales Serverinventar und Datenschutz - ITGLA
+Local-first does not make a device immune to malware, theft, unauthorized accounts, or disk failure. Use operating-system protections, encryption and backups appropriate to your environment. ITGLA is an inventory, not a secrets manager or access-control system.	Lokale Speicherung schützt ein Gerät nicht automatisch vor Schadsoftware, Diebstahl, unberechtigten Konten oder Festplattenausfällen. Verwenden Sie passende Betriebssystemschutzmaßnahmen, Verschlüsselung und Sicherungen. ITGLA ist ein Inventar, keine Geheimnisverwaltung oder Zugriffskontrolle.
+Local-first is not a security guarantee	Lokale Speicherung ist keine Sicherheitsgarantie
+Local-first storage	Lokale Datenhaltung
+Manage individual service ports in a table and inspect linked server details.	Verwalten Sie einzelne Dienstports in einer Tabelle und prüfen Sie verknüpfte Serverangaben.
+Mandatory rights	Zwingende Rechte
+Map columns to tags or structured fields	Spalten Tags oder strukturierten Feldern zuordnen
+Map server IPs, tags and custom fields; review optional legacy ports as services.	Server-IPs, Tags und eigene Felder zuordnen; optionale bisherige Ports als Dienste prüfen.
+Material changes will be dated on this page. For a privacy request, use the	Wesentliche Änderungen werden auf dieser Seite datiert. Für Datenschutzanfragen nutzen Sie den
+Meaningful imported host and pending service labels, preserving your original records.	Aussagekräftige Bezeichnungen für importierte Hosts und ausstehende Dienste; ursprüngliche Einträge bleiben erhalten.
+Move data without rebuilding the sheet	Daten übernehmen, ohne die Tabelle neu aufzubauen
+New record	Neuer Eintrag
+Next step	Nächster Schritt
+No account or workspace upload	Kein Konto und kein Upload des Arbeitsbereichs
+No current paid transaction	Derzeit keine kostenpflichtigen Transaktionen
+No password to remember. The link expires after a short time and can only be used once.	Kein Passwort zu merken. Der Link läuft nach kurzer Zeit ab und ist nur einmal verwendbar.
+Nothing in this policy limits refund, cancellation, cooling-off, warranty, or other consumer rights that cannot be excluded under applicable law.	Diese Richtlinie beschränkt keine Erstattungs-, Kündigungs-, Widerrufs-, Gewährleistungs- oder sonstigen Verbraucherrechte, die nach anwendbarem Recht nicht ausgeschlossen werden dürfen.
+Open desktop app	Desktop-App öffnen
+Open the desktop Guide and choose	Öffnen Sie den Leitfaden in der Desktop-App und wählen Sie
+Open the desktop app and choose Import table.	Öffnen Sie die Desktop-App und wählen Sie „Tabelle importieren“.
+Optional desktop update reports	Optionale Desktop-Update-Berichte
+Optional website account	Optionales Website-Konto
+Optional website accounts	Optionale Website-Konten
+Optional website sign-in	Optionale Website-Anmeldung
+Optionally protect service accounts with Windows user-profile encryption, explicit reveal/copy, and a 30-second unlock. Linux/macOS support metadata only; a different Windows profile may require re-entering credentials.	Schützen Sie Dienstkonten optional mit Windows-Benutzerprofilverschlüsselung, bewusstem Anzeigen/Kopieren und 30 Sekunden Entsperrzeit. Linux und macOS unterstützen nur Metadaten. Ein anderes Windows-Profil kann die erneute Eingabe von Zugangsdaten erfordern.
+Orders database	Bestelldatenbank
+Orders primary database	Primäre Bestelldatenbank
+Organize domains, servers and services by business and explore their connections.	Ordnen Sie Domains, Server und Dienste nach Unternehmen und erkunden Sie ihre Verbindungen.
+Persisted font-size and column-width preferences in the local SQLite workspace.	Schriftgröße und Spaltenbreiten werden im lokalen SQLite-Arbeitsbereich gespeichert.
+Personal settings and a safe Demo workspace	Persönliche Einstellungen und sicherer Demo-Arbeitsbereich
+Please try again shortly.	Bitte versuchen Sie es in Kürze erneut.
+Portable desktop packaging	Portable Desktop-Pakete
+Prepare a handover and protect records	Übergabe vorbereiten und Einträge schützen
+Prepare a metadata handover	Metadatenübergabe vorbereiten
+Prepare a reliable spreadsheet	Zuverlässige Tabelle vorbereiten
+Prepare an IT asset handover	Übergabe von IT-Ressourcen vorbereiten
+Prepare an IT asset handover - ITGLA	Übergabe von IT-Ressourcen vorbereiten - ITGLA
+Prepare the records	Einträge vorbereiten
+Primary and secondary desktop actions now have distinct visual states, focus feedback, and safer disabled behavior.	Primäre und sekundäre Desktop-Aktionen haben nun unterscheidbare Darstellungen, Fokusfeedback und sichereres Verhalten im deaktivierten Zustand.
+Privacy Policy	Datenschutzerklärung
+Privacy Policy - ITGLA	Datenschutzerklärung - ITGLA
+Privacy model	Datenschutzmodell
+Privacy policy	Datenschutzerklärung
+Private workspace	Privater Arbeitsbereich
+Project, Environment, Cloud Provider, and OS have one consistent meaning across rows, so they work well as structured fields. Tags are more flexible: they capture concerns that can overlap, such as	Projekt, Umgebung, Cloud-Anbieter und Betriebssystem haben in allen Zeilen dieselbe Bedeutung und eignen sich als strukturierte Felder. Tags sind flexibler und erfassen überlappende Aspekte wie
+Projects, operations, and persistent planning	Projekte, Vorgänge und dauerhafte Planung
+Promoted Server Name, Environment, Status, and Purpose to standard fields while preserving custom data and column widths.	Servername, Umgebung, Status und Zweck zu Standardfeldern gemacht; eigene Daten und Spaltenbreiten bleiben erhalten.
+Public HTTPS	Öffentliches HTTPS
+Public and internal environments	Öffentliche und interne Umgebungen
+Public entry point	Öffentlicher Einstiegspunkt
+Public website	Öffentliche Website
+Published Windows, Linux DEB/RPM/AppImage, and macOS DMG packages.	Windows-, Linux-DEB/RPM/AppImage- und macOS-DMG-Pakete veröffentlicht.
+Published verified Windows EXE/ZIP, Linux DEB/RPM/AppImage, and macOS arm64 DMG packages.	Geprüfte Windows-EXE/ZIP-, Linux-DEB/RPM/AppImage- und macOS-arm64-DMG-Pakete veröffentlicht.
+Purpose and legal basis	Zweck und Rechtsgrundlage
+Questions about these terms can be raised through the	Fragen zu diesen Bedingungen richten Sie an den
+Quick server list	Schnelle Serverliste
+Raw web access logs are retained for up to 180 days. Country-level traffic and download events are retained for up to 180 days. Feedback messages and an optional reply email are retained for support and product follow-up until they are no longer needed, and can be removed on request. Source IP addresses and detailed location fields are not retained in analytics records. Administrator sessions expire after eight hours and expired session records are deleted. Desktop data remains on your device until you remove it. Backup copies you create remain until you delete them.	Rohe Webzugriffsprotokolle sowie länderbezogene Zugriffs- und Downloadereignisse werden höchstens 180 Tage aufbewahrt. Feedback und eine optionale Antwortadresse bleiben für Support und Produktnachfragen gespeichert, bis sie nicht mehr benötigt werden, und können auf Anfrage gelöscht werden. Quell-IP-Adressen und detaillierte Standortangaben werden nicht in Analysedatensätzen gespeichert. Administrationssitzungen enden nach acht Stunden; abgelaufene Sitzungseinträge werden gelöscht. Desktop-Daten und eigene Sicherungen bleiben auf Ihrem Gerät, bis Sie diese löschen.
+Read the	Lesen Sie den
+Read the preview. Saved credential fields and custom columns are excluded, but names, IPs, contacts and selected notes can still expose sensitive information.	Prüfen Sie die Vorschau. Gespeicherte Zugangsdatenfelder und eigene Spalten sind ausgeschlossen. Namen, IPs, Kontakte und ausgewählte Notizen können dennoch vertrauliche Informationen enthalten.
+Reasonable technical and organizational measures are used, but no system is completely secure. Version 0.5.0 optionally stores service usernames/passwords in dedicated Windows-protected fields using the current Windows user profile (DPAPI). Metadata, tags, notes, and ordinary fields are not encrypted: do not put passwords, private keys, or access tokens there. Linux/macOS support metadata only. Copying a credential can leave a copy in operating-system clipboard history; moving a database to another Windows account or device may require re-entering credentials. Use full database backups in Settings for the new service/domain inventory; legacy project JSON excludes it. Remove sensitive infrastructure details before sending feedback.	Es werden angemessene technische und organisatorische Maßnahmen eingesetzt, doch kein System ist vollständig sicher. Version 0.5.0 speichert Dienstbenutzernamen und -passwörter optional in eigenen, durch das aktuelle Windows-Benutzerprofil geschützten Feldern (DPAPI). Metadaten, Tags, Notizen und normale Felder sind unverschlüsselt; speichern Sie dort keine Passwörter, privaten Schlüssel oder Zugriffstoken. Linux und macOS unterstützen nur Metadaten. Kopierte Zugangsdaten können im Zwischenablageverlauf verbleiben. Beim Wechsel des Windows-Kontos oder Geräts kann eine erneute Eingabe erforderlich sein. Verwenden Sie für das neue Dienst-/Domaininventar vollständige Datenbanksicherungen in den Einstellungen; ältere Projekt-JSON-Dateien enthalten es nicht. Entfernen Sie vertrauliche Infrastrukturdetails vor dem Senden von Feedback.
+Receive a one-time verification link by email. Open the link on your phone or computer; this browser will sign in automatically.	Erhalten Sie einen einmaligen Bestätigungslink per E-Mail. Öffnen Sie ihn auf Ihrem Telefon oder Computer; dieser Browser wird automatisch angemeldet.
+Record one confirmed host, one service with its actual port, and its domain. For example: domain	Erfassen Sie einen bestätigten Host, einen Dienst mit tatsächlichem Port und dessen Domain. Beispiel: Domain
+Record service versions, ports, access addresses, tags, notes, and hosting servers.	Erfassen Sie Dienstversionen, Ports, Zugriffsadressen, Tags, Notizen und Hosting-Server.
+Recovery and portability	Wiederherstellung und Übertragbarkeit
+Refreshed the homepage, first-use guide and Free, Pro and Team comparison to match the shipping desktop features.	Startseite, Einstiegsleitfaden und Free-/Pro-/Team-Vergleich an die ausgelieferten Desktop-Funktionen angepasst.
+Refreshed the official homepage, downloads, release notes, sitemap, and llms.txt.	Offizielle Startseite, Downloads, Versionshinweise, Sitemap und llms.txt aktualisiert.
+Refund Policy	Erstattungsrichtlinie
+Refund Policy - ITGLA	Erstattungsrichtlinie - ITGLA
+Refund and cancellation information for ITGLA.	Informationen zu Erstattung und Kündigung bei ITGLA.
+Relationship workspace	Beziehungsarbeitsbereich
+Release notes	Versionshinweise
+Release notes - ITGLA	Versionshinweise - ITGLA
+Releases may add, remove, or change features. Review release notes and back up your local database before upgrading. ITGLA 0.6.6 uses local database schema 25 and migrates supported older workspaces. Older releases may refuse to open a newer schema. Keep a separate full backup before upgrading; current full-backup restore requires the same database schema. Windows packages are currently unsigned and may trigger operating-system warnings.	Versionen können Funktionen ergänzen, entfernen oder ändern. Lesen Sie die Versionshinweise und sichern Sie vor einem Upgrade Ihre lokale Datenbank. ITGLA 0.6.6 verwendet Datenbankschema 25 und migriert unterstützte ältere Arbeitsbereiche. Ältere Versionen können neuere Schemas ablehnen. Bewahren Sie vor dem Upgrade eine separate vollständige Sicherung auf; die Wiederherstellung erfordert derzeit dasselbe Schema. Windows-Pakete sind aktuell unsigniert und können Betriebssystemwarnungen auslösen.
+Replaced Archive with reversible Hide and Restore.	Archivierung durch rückgängig machbares Ausblenden und Wiederherstellen ersetzt.
+Replaced prototype placeholders with local-save and version information.	Prototyp-Platzhalter durch lokale Speicher- und Versionsangaben ersetzt.
+Replaced repeated Environment and Status typing with consistent dropdown editors.	Wiederholte Eingaben von Umgebung und Status durch einheitliche Auswahllisten ersetzt.
+Report a documentation issue	Dokumentationsproblem melden
+Resource inventory foundation	Grundlage des Ressourceninventars
+Review and save the document	Dokument prüfen und speichern
+Review dependencies and shared infrastructure. A saved graph shows recorded relationships, not a verified live architecture.	Prüfen Sie Abhängigkeiten und gemeinsam genutzte Infrastruktur. Ein gespeicherter Graph zeigt erfasste Beziehungen, keine verifizierte aktuelle Architektur.
+Review discovery boundaries	Grenzen der Erkennung prüfen
+Review each candidate and its evidence. A linked hostname may belong to a third party; skip unrelated assets. Do not equate a CDN edge address with your origin server.	Prüfen Sie jeden Kandidaten und seine Belege. Verknüpfte Hostnamen können Dritten gehören; überspringen Sie fremde Ressourcen. Setzen Sie CDN-Edge-Adressen nicht mit Ihrem Ursprungsserver gleich.
+Review the duplicate-import policy and confirm the import. Check the resulting rows before importing a larger list.	Prüfen Sie die Duplikatregel und bestätigen Sie den Import. Kontrollieren Sie die resultierenden Zeilen vor einem größeren Import.
+Review the fictional asset example	Fiktives Ressourcenbeispiel ansehen
+Run read-only checks on an explicitly authorized target list, or review Windows/Linux TCP-listener collection before importing.	Führen Sie nur lesende Prüfungen auf einer ausdrücklich autorisierten Zielliste aus oder prüfen Sie Windows-/Linux-TCP-Listener-Daten vor dem Import.
+Safer imports, flexible fields, and local backups	Sicherere Importe, flexible Felder und lokale Sicherungen
+Save a full local backup before major changes. Keep it separate from the document you intend to share.	Erstellen Sie vor größeren Änderungen eine vollständige lokale Sicherung. Bewahren Sie diese getrennt vom zu teilenden Dokument auf.
+Save server	Server speichern
+Schema 16 creates a pre-upgrade database backup. Use full database backups in Settings; legacy project JSON excludes this inventory. Rolling back requires the older binary and pre-upgrade database, losing later edits.	Schema 16 erstellt vor dem Upgrade eine Datenbanksicherung. Nutzen Sie vollständige Sicherungen in den Einstellungen; ältere Projekt-JSON-Dateien enthalten dieses Inventar nicht. Ein Zurücksetzen erfordert die ältere Anwendung und die Datenbank vor dem Upgrade; spätere Änderungen gehen verloren.
+Schema 22 adds local reminder review history. The app makes a pre-migration database backup; keep a separate full backup before upgrading.	Schema 22 ergänzt einen lokalen Prüfverlauf für Erinnerungen. Die App erstellt vor der Migration eine Datenbanksicherung; bewahren Sie vor dem Upgrade zusätzlich eine separate vollständige Sicherung auf.
+Search your list	Liste durchsuchen
+Security and sensitive data	Sicherheit und vertrauliche Daten
+See a fictional small-project server inventory and learn how tags, projects, environments, cloud providers, and custom fields fit together.	Sehen Sie ein fiktives Serverinventar eines kleinen Projekts und erfahren Sie, wie Tags, Projekte, Umgebungen, Cloud-Anbieter und eigene Felder zusammenpassen.
+See separate server and service tables	Getrennte Server- und Diensttabellen ansehen
+See the	Lesen Sie den
+See the current Windows workflow	Aktuellen Windows-Arbeitsablauf ansehen
+Select the records to add and confirm. Add the purpose, environment and relationships that only you can verify.	Wählen und bestätigen Sie die zu übernehmenden Einträge. Ergänzen Sie Zweck, Umgebung und Beziehungen, die nur Sie bestätigen können.
+Select your file and map one IP Address column. Ports is optional for an older spreadsheet. Map or skip the remaining columns.	Wählen Sie Ihre Datei und ordnen Sie eine IP-Adressspalte zu. Ports sind bei älteren Tabellen optional. Ordnen Sie weitere Spalten zu oder überspringen Sie diese.
+Separate multiple tags with commas.	Trennen Sie mehrere Tags durch Kommas.
+Server Inventory Software for Small Teams - ITGLA	Serverinventar-Software für kleine Teams - ITGLA
+Server Inventory Spreadsheet Alternative - ITGLA	Tabellenalternative für das Serverinventar - ITGLA
+Server and service inventory	Server- und Dienstinventar
+Server inventory guide	Leitfaden zum Serverinventar
+Server inventory software for small teams	Serverinventar-Software für kleine Teams
+Server logs are not cookies	Serverprotokolle sind keine Cookies
+Servers: one row per machine	Server: eine Zeile pro Maschine
+Services, domains, and their connections	Dienste, Domains und ihre Verbindungen
+Services: one row per actual port	Dienste: eine Zeile pro tatsächlichem Port
+Settings now gives Status its own input, keeping status and environment drafts independent.	Status hat in den Einstellungen nun ein eigenes Eingabefeld; Status- und Umgebungsentwürfe bleiben unabhängig.
+Sharing and international processing	Weitergabe und internationale Verarbeitung
+Sign in to your optional ITGLA website account with Google or an email verification link.	Melden Sie sich mit Google oder einem E-Mail-Bestätigungslink bei Ihrem optionalen ITGLA-Website-Konto an.
+Simpler inventory actions, aligned table headers and connection-map columns.	Einfachere Inventaraktionen, ausgerichtete Spaltenköpfe und Spalten der Verbindungskarte.
+Smaller Windows installer with upgrade recovery; Linux packages target glibc 2.35.	Kleinerer Windows-Installer mit Upgrade-Wiederherstellung; Linux-Pakete für glibc 2.35.
+Software license	Softwarelizenz
+Something went wrong.	Ein Fehler ist aufgetreten.
+Stabilized spreadsheet imports with custom columns so the app remains open after import.	Tabellenimporte mit eigenen Spalten stabilisiert, sodass die App nach dem Import geöffnet bleibt.
+Start and review	Starten und prüfen
+Start discovery, watch its progress and cancel if the scope is wrong.	Starten Sie die Erkennung, verfolgen Sie den Fortschritt und brechen Sie bei falschem Umfang ab.
+Start with a URL, review bounded DNS and HTTPS evidence, and confirm candidates before adding assets.	Beginnen Sie mit einer URL, prüfen Sie begrenzte DNS- und HTTPS-Belege und bestätigen Sie Kandidaten vor der Übernahme.
+Start with a URL, review public domain and address observations, then confirm the servers and services that belong in your inventory.	Beginnen Sie mit einer URL, prüfen Sie öffentliche Domain- und Adressbeobachtungen und bestätigen Sie zugehörige Server und Dienste für Ihr Inventar.
+Start with a server name, IP address and purpose, then add Tags for flexible grouping. Put each actual port in a linked service record, rather than combining ports in a custom server field. Add a field only when you repeatedly search, sort, or compare that kind of information. Avoid duplicating the same value in both Tags and a field unless the two labels serve different purposes.	Beginnen Sie mit Servername, IP-Adresse und Zweck und ergänzen Sie Tags zur flexiblen Gruppierung. Erfassen Sie jeden tatsächlichen Port als verknüpften Dienst statt als Sammelangabe in einem eigenen Serverfeld. Ergänzen Sie Felder nur für regelmäßig gesuchte, sortierte oder verglichene Angaben. Vermeiden Sie doppelte Werte in Tags und Feldern, sofern diese nicht verschiedene Zwecke erfüllen.
+Start with a small example	Mit einem kleinen Beispiel beginnen
+Start with one useful task: discover candidates, import hosts, follow service relationships or prepare a reviewed handover.	Beginnen Sie mit einer nützlichen Aufgabe: Kandidaten entdecken, Hosts importieren, Dienstbeziehungen verfolgen oder eine geprüfte Übergabe vorbereiten.
+Start with the host name, IP address, purpose and tags. Keep each actual port in a separate service linked to that host. Add structured fields such as cloud provider, region, operating system, project, environment or owner when those facts help you search, filter or hand work to someone else.	Beginnen Sie mit Hostname, IP-Adresse, Zweck und Tags. Erfassen Sie jeden tatsächlichen Port als eigenen verknüpften Dienst. Ergänzen Sie strukturierte Felder wie Cloud-Anbieter, Region, Betriebssystem, Projekt, Umgebung oder Verantwortlichen, wenn diese Suche, Filterung oder Übergabe erleichtern.
+Start your inventory	Inventar starten
+Strictly necessary administrator cookie	Erforderliches Administrationscookie
+Supported files and required columns	Unterstützte Dateien und erforderliche Spalten
+Suspension and termination	Sperrung und Beendigung
+Tags and custom fields	Tags und eigene Felder
+Tags are useful for cross-cutting labels:	Tags eignen sich für übergreifende Kennzeichnungen:
+Tags or Custom Fields for Server Inventory?	Tags oder eigene Felder für das Serverinventar?
+Tags or custom fields for server inventory?	Tags oder eigene Felder für das Serverinventar?
+Tags work well for cross-cutting labels such as	Tags eignen sich für übergreifende Kennzeichnungen wie
+Terms governing use of the ITGLA desktop application, website, and downloads.	Bedingungen für die Nutzung der ITGLA-Desktop-App, Website und Downloads.
+The current Windows and Linux releases can be downloaded without an account, subscription, or purchase. Because ITGLA does not currently charge you, there is no payment to cancel or refund.	Die aktuellen Windows- und Linux-Versionen können ohne Konto, Abonnement oder Kauf heruntergeladen werden. Da ITGLA derzeit keine Gebühren erhebt, gibt es keine Zahlung zu kündigen oder zu erstatten.
+The current desktop application does not require an account, provide cloud synchronization, or automatically upload your server records. Spreadsheet import is also processed locally by the desktop application.	Die aktuelle Desktop-App benötigt kein Konto, bietet keine Cloud-Synchronisierung und lädt Servereinträge nicht automatisch hoch. Auch Tabellenimporte werden lokal verarbeitet.
+The current desktop is free with no asset-count limit. Paid options may be considered later.	Die aktuelle Desktop-App ist kostenlos und begrenzt die Ressourcenanzahl nicht. Kostenpflichtige Optionen können später hinzukommen.
+The desktop app parses the selected file locally and stores records in its SQLite database. The current product does not upload your spreadsheet or server records to ITGLA.	Die Desktop-App liest die ausgewählte Datei lokal und speichert Einträge in ihrer SQLite-Datenbank. Das aktuelle Produkt lädt weder Ihre Tabelle noch Servereinträge zu ITGLA hoch.
+The hosting server processes limited request information even when cookies are disabled. See the	Der Hosting-Server verarbeitet auch bei deaktivierten Cookies begrenzte Anfrageinformationen. Siehe
+The link may have changed or the address may be incorrect.	Der Link wurde möglicherweise geändert oder die Adresse ist falsch.
+The public product, download, feedback, and policy pages do not set analytics, advertising, preference, or personalization cookies. Public traffic measurement is performed from minimized server request logs rather than browser tracking scripts.	Die öffentlichen Produkt-, Download-, Feedback- und Richtlinienseiten setzen keine Analyse-, Werbe-, Einstellungs- oder Personalisierungscookies. Zugriffe werden anhand minimierter Serveranfrageprotokolle statt mit Browser-Trackingskripten gemessen.
+The request could not be understood. Check the address or return to ITGLA and try again.	Die Anfrage konnte nicht verarbeitet werden. Prüfen Sie die Adresse oder kehren Sie zu ITGLA zurück und versuchen Sie es erneut.
+The service did not respond in time. Please try again in a moment.	Der Dienst hat nicht rechtzeitig geantwortet. Bitte versuchen Sie es gleich erneut.
+These are fictional service records, not discovered facts. Each host link points to the server above.	Dies sind fiktive Dienste, keine erkannten Tatsachen. Jede Host-Verknüpfung verweist auf den obigen Server.
+These terms apply when you access itgla.com, download ITGLA, or use the desktop application.	Diese Bedingungen gelten beim Aufruf von itgla.com, beim Herunterladen von ITGLA und bei Nutzung der Desktop-App.
+Third-party purchases	Käufe bei Drittanbietern
+Third-party services	Dienste von Drittanbietern
+This account is for website features. The desktop app needs no account, and signing in here does not sync your desktop inventory.	Dieses Konto dient Website-Funktionen. Die Desktop-App benötigt kein Konto; die Anmeldung synchronisiert Ihr Desktop-Inventar nicht.
+This example deliberately has no usernames, passwords, private keys, access tokens, or real server addresses. Put secrets in a dedicated secrets manager, not in an inventory table.	Dieses Beispiel enthält bewusst keine Benutzernamen, Passwörter, privaten Schlüssel, Zugriffstoken oder echten Serveradressen. Verwenden Sie für Geheimnisse eine eigene Verwaltung statt einer Inventartabelle.
+This page describes cookies and similar browser storage used by itgla.com.	Diese Seite beschreibt Cookies und ähnliche Browserspeicher von itgla.com.
+This page does not exist.	Diese Seite existiert nicht.
+This page is restricted.	Diese Seite ist zugriffsbeschränkt.
+This policy explains how the ITGLA desktop application and itgla.com handle information.	Diese Erklärung beschreibt den Umgang mit Informationen in der ITGLA-Desktop-App und auf itgla.com.
+This request took too long.	Diese Anfrage hat zu lange gedauert.
+This sample uses documentation-only IP addresses and made-up names. It contains no real infrastructure, customers, or credentials.	Dieses Beispiel verwendet Dokumentations-IP-Adressen und erfundene Namen. Es enthält keine reale Infrastruktur, Kunden oder Zugangsdaten.
+This service is temporarily busy or undergoing maintenance.	Dieser Dienst ist vorübergehend ausgelastet oder wird gewartet.
+This service is temporarily unavailable.	Dieser Dienst ist vorübergehend nicht verfügbar.
+This workflow imports server records. Review the linked Services after import. When no port information is supplied, ITGLA proposes an SSH service on port 22 for confirmation; this is not evidence that SSH is running. Add or correct actual service ports, versions and hosts yourself. Domain records and other relationships need separate review.	Dieser Ablauf importiert Servereinträge. Prüfen Sie danach verknüpfte Dienste. Ohne Portangaben schlägt ITGLA einen SSH-Dienst auf Port 22 zur Bestätigung vor; dies beweist keinen laufenden SSH-Dienst. Ergänzen oder korrigieren Sie tatsächliche Dienstports, Versionen und Hosts selbst. Domains und weitere Beziehungen müssen separat geprüft werden.
+To the maximum extent permitted by law, ITGLA is provided on an "as is" and "as available" basis without warranties of uninterrupted operation, fitness for a particular purpose, merchantability, non-infringement, data preservation, or error-free results. Mandatory consumer rights remain unaffected.	Soweit gesetzlich zulässig, wird ITGLA „wie besehen“ und „wie verfügbar“ bereitgestellt, ohne Gewähr für unterbrechungsfreien Betrieb, Eignung für bestimmte Zwecke, Marktgängigkeit, Rechtsmängelfreiheit, Datenerhalt oder fehlerfreie Ergebnisse. Zwingende Verbraucherrechte bleiben unberührt.
+To the maximum extent permitted by law, the ITGLA project and its contributors are not liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of data, credentials, revenue, profits, business, or goodwill arising from use or inability to use ITGLA. Liability that cannot lawfully be excluded remains subject to applicable law.	Soweit gesetzlich zulässig, haften das ITGLA-Projekt und seine Mitwirkenden nicht für mittelbare, beiläufige, besondere oder Folgeschäden, Strafschadensersatz oder Verluste von Daten, Zugangsdaten, Umsatz, Gewinn, Geschäft oder Firmenwert aus der Nutzung oder Nichtnutzbarkeit von ITGLA. Gesetzlich nicht ausschließbare Haftung richtet sich weiterhin nach anwendbarem Recht.
+Track domains, parent hostnames, registrars, registration/expiry dates, CDN targets, and multiple origins.	Erfassen Sie Domains, übergeordnete Hostnamen, Registrare, Registrierungs- und Ablaufdaten, CDN-Ziele und mehrere Ursprungsserver.
+Understand export and backup differences	Unterschiede zwischen Export und Sicherung verstehen
+Understand what local-first means in ITGLA: server inventory records stay in a local SQLite workspace without account or cloud sync.	Lokale Datenhaltung in ITGLA verstehen: Das Serverinventar bleibt ohne Konto und Cloud-Synchronisierung im lokalen SQLite-Arbeitsbereich.
+Understand what runs where	Verstehen, was wo läuft
+Up to 8 hours, or until logout	Bis zu 8 Stunden oder bis zur Abmeldung
+Updated homepage and screenshots, helpful error pages, and sign-in independent of chart loading.	Startseite und Screenshots aktualisiert, hilfreiche Fehlerseiten ergänzt und Anmeldung vom Laden der Diagramme entkoppelt.
+Updated terms will show a new effective date. Continued use after an update means acceptance where permitted by law. These terms do not limit rights that cannot be waived under the law applicable to you. Any dispute remains subject to mandatory applicable law and competent jurisdiction.	Aktualisierte Bedingungen erhalten ein neues Gültigkeitsdatum. Die weitere Nutzung gilt als Zustimmung, soweit gesetzlich zulässig. Nicht verzichtbare Rechte nach dem für Sie geltenden Recht bleiben unberührt. Für Streitigkeiten gelten zwingendes Recht und die zuständige Gerichtsbarkeit.
+Updates and compatibility	Updates und Kompatibilität
+Use Tags for flexible labels such as	Verwenden Sie Tags für flexible Kennzeichnungen wie
+Use a field when the meaning is stable	Felder für Angaben mit fester Bedeutung verwenden
+Use both. Tags are flexible labels; fields are for information with a consistent meaning that you want to compare or search separately.	Verwenden Sie beides. Tags sind flexibel; Felder enthalten Angaben mit fester Bedeutung, die Sie getrennt vergleichen oder durchsuchen möchten.
+Use consistent names, agree on a small set of environment tags, avoid putting credentials in notes, and review records when a server is retired or reassigned. An inventory documents infrastructure; it is not a substitute for monitoring, access controls, backups, or a secrets manager.	Nutzen Sie einheitliche Namen und wenige abgestimmte Umgebungstags. Speichern Sie keine Zugangsdaten in Notizen und prüfen Sie Einträge bei Stilllegung oder neuer Zuordnung eines Servers. Ein Inventar dokumentiert Infrastruktur und ersetzt weder Überwachung noch Zugriffskontrollen, Sicherungen oder Geheimnisverwaltung.
+Use consistent values for fields such as Environment and Cloud Provider.	Verwenden Sie einheitliche Werte für Felder wie Umgebung und Cloud-Anbieter.
+Use of the software is subject to the license and notices distributed with the applicable release. No ownership, trademark, or other rights are transferred except those expressly granted. Do not remove notices or misrepresent ITGLA as your product.	Die Nutzung unterliegt der mit der jeweiligen Version bereitgestellten Lizenz und den Hinweisen. Außer ausdrücklich gewährten Rechten werden keine Eigentums-, Marken- oder sonstigen Rechte übertragen. Entfernen Sie keine Hinweise und geben Sie ITGLA nicht als Ihr Produkt aus.
+Use one header row and one server per row.	Verwenden Sie eine Kopfzeile und eine Zeile je Server.
+Use tags for flexible grouping	Tags zur flexiblen Gruppierung verwenden
+Use tags when categories are flexible	Tags für flexible Kategorien verwenden
+Use the desktop app for full inventory	Desktop-App für das vollständige Inventar verwenden
+Version history	Versionsverlauf
+Visiting the ITGLA website is separate from using the desktop app. The website's limited analytics and retention practices are described in the	Website-Besuche und Nutzung der Desktop-App sind getrennt. Die begrenzten Website-Analysen und Aufbewahrungsregeln beschreibt die
+We could not complete this request. Please try again in a moment.	Diese Anfrage konnte nicht abgeschlossen werden. Bitte versuchen Sie es gleich erneut.
+We could not reach the service behind this page. Please try again in a moment.	Der Dienst hinter dieser Seite ist nicht erreichbar. Bitte versuchen Sie es gleich erneut.
+Website analytics are separate	Website-Analysen sind getrennt
+Website entry	Website-Einstieg
+Website information	Website-Informationen
+What belongs in a server inventory?	Was gehört in ein Serverinventar?
+What can one URL tell you?	Was lässt sich aus einer URL erkennen?
+What is available today?	Was ist heute verfügbar?
+What local-first means for a server inventory	Was lokale Speicherung für ein Serverinventar bedeutet
+When a focused inventory may help	Wann ein spezialisiertes Inventar hilft
+When a server inventory spreadsheet becomes hard to search and keep consistent, consider a local-first table with tags, mapped imports, and custom fields.	Wenn sich Ihre Servertabelle schwer durchsuchen und vereinheitlichen lässt, hilft eine lokale Inventartabelle mit Tags, zugeordneten Importen und eigenen Feldern.
+When a spreadsheet is still a good fit	Wann eine Tabellenkalkulation weiterhin passt
+When you visit itgla.com, the web server processes the request time, requested path without query parameters, response status, response size, referrer without query parameters or fragments, browser user-agent, and network address. This is used to operate the site, investigate failures, measure aggregate page and download activity, and protect the service.	Beim Besuch von itgla.com verarbeitet der Webserver Anfragezeit, Pfad ohne Abfrageparameter, Antwortstatus und -größe, Referrer ohne Abfrageparameter oder Fragmente, Browserkennung und Netzwerkadresse. Dies dient Betrieb, Fehleranalyse, zusammengefasster Messung von Seitenaufrufen und Downloads sowie Schutz des Dienstes.
+Where applicable law requires a legal basis, processing is based on the legitimate interests of operating, securing, debugging, and understanding use of this limited website, balanced against data minimization. Information submitted voluntarily through the feedback route is processed to respond to the request and is also subject to the policies of the service provider.	Soweit eine Rechtsgrundlage erforderlich ist, beruht die Verarbeitung auf berechtigten Interessen an Betrieb, Sicherheit, Fehlerbehebung und Verständnis der Nutzung dieser begrenzten Website, unter Berücksichtigung der Datenminimierung. Freiwillig übermitteltes Feedback wird zur Beantwortung verarbeitet und unterliegt zusätzlich den Richtlinien des Dienstanbieters.
+Why this example uses both tags and fields	Warum dieses Beispiel Tags und Felder verwendet
+Work email	Geschäftliche E-Mail-Adresse
+Workflow guide	Arbeitsablauf-Leitfaden
+Workspace summary	Arbeitsbereichsübersicht
+You are responsible for the accuracy, legality, security, backups, and authorized use of information you enter or import. IP addresses, ports, credentials, and infrastructure details can be sensitive. ITGLA is an inventory tool, not a password vault, monitoring service, backup service, or substitute for professional security review.	Sie sind für Richtigkeit, Rechtmäßigkeit, Sicherheit, Sicherung und autorisierte Nutzung eingegebener oder importierter Informationen verantwortlich. IP-Adressen, Ports, Zugangsdaten und Infrastrukturdetails können vertraulich sein. ITGLA ist ein Inventarwerkzeug und ersetzt weder Passwortverwaltung, Überwachung, Sicherungsdienste noch fachkundige Sicherheitsprüfung.
+You can avoid website analytics by not using the website and can obtain releases through the feedback route. You can delete desktop data and imported files directly from your device. Depending on your location, you may have rights to access, correct, delete, restrict, object to, or receive a copy of information associated with you. Because website analytics uses minimized pseudonymous identifiers and no account, it may not be possible to reliably identify a particular record without additional information.	Sie können Website-Analysen vermeiden, indem Sie die Website nicht nutzen, und Versionen über den Feedbackkanal beziehen. Desktop-Daten und importierte Dateien können Sie direkt auf Ihrem Gerät löschen. Je nach Standort bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch oder Datenkopie. Da die Website-Analyse minimierte pseudonyme Kennungen ohne Konto nutzt, lassen sich einzelne Datensätze ohne weitere Informationen möglicherweise nicht zuverlässig zuordnen.
+You can start from the in-app CSV template, but it is optional. Existing spreadsheets do not need to use ITGLA's exact column names.	Die CSV-Vorlage der App ist optional. Vorhandene Tabellen müssen nicht die genauen ITGLA-Spaltennamen verwenden.
+You control storage and backups	Sie kontrollieren Speicherung und Sicherungen
+You do not have permission to open this page. Return to ITGLA or sign in with an authorized account.	Sie dürfen diese Seite nicht öffnen. Kehren Sie zu ITGLA zurück oder melden Sie sich mit einem berechtigten Konto an.
+Your choices and rights	Ihre Wahlmöglichkeiten und Rechte
+Your data and responsibilities	Ihre Daten und Pflichten
+Your hosted quick list	Ihre gehostete Schnellliste
+Your servers	Ihre Server
+and PostgreSQL on	und PostgreSQL auf
+and a new filename. Inspect the resulting file before sending it through an approved channel.	und einen neuen Dateinamen. Prüfen Sie die Datei vor dem Versand über einen freigegebenen Kanal.
+as a domain linked to	als Domain verknüpft mit
+download ITGLA	ITGLA herunterladen
+download the desktop app	Desktop-App herunterladen
+for categories, purposes, minimization, and retention.	zu Kategorien, Zwecken, Datenminimierung und Aufbewahrung.
+for up to 10 minutes to verify that the callback belongs to your browser; this cookie is cleared after the callback. Google may use cookies on its own sign-in pages under its policies. Signing in does not sync desktop inventory.	für höchstens 10 Minuten, um die Rückmeldung Ihrem Browser zuzuordnen; danach wird dieses Cookie gelöscht. Google kann auf eigenen Anmeldeseiten Cookies gemäß seinen Richtlinien verwenden. Die Anmeldung synchronisiert kein Desktop-Inventar.
+how tags and custom fields differ	Unterschied zwischen Tags und eigenen Feldern
+is optional and supports legacy spreadsheets; keep ongoing port details in Services, linked to the host. Tags are optional; if you do not provide tags, imported records receive an	ist optional und unterstützt ältere Tabellen. Pflegen Sie laufende Portangaben unter Dienste, verknüpft mit dem Host. Tags sind optional; ohne eigene Tags erhalten importierte Einträge ein
+keeps your optional website account signed in for up to 30 days, or until logout. It is Secure, HttpOnly and SameSite=Lax. Google sign-in also uses	hält Ihr optionales Website-Konto höchstens 30 Tage oder bis zur Abmeldung angemeldet. Das Cookie hat Secure, HttpOnly und SameSite=Lax. Die Google-Anmeldung verwendet außerdem
+local-first desktop inventory	lokales Desktop-Inventar
+macOS 14+ packages are available for both Apple silicon (arm64) and Intel (x86_64).	Pakete für macOS 14+ sind für Apple Silicon (arm64) und Intel (x86_64) verfügbar.
+macOS 14+ · Apple silicon	macOS 14+ · Apple Silicon
+map fields when importing a spreadsheet	Felder beim Tabellenimport zuordnen
+or read the	oder lesen Sie den
+or use your email	oder mit Ihrer E-Mail-Adresse
+points to your edge host; the host runs an HTTPS service on port	verweist auf Ihren Edge-Host; dort läuft ein HTTPS-Dienst auf Port
+resolves to an edge network, first keep the domain observation. Link it to a server only after checking your hosting or DNS configuration. The example is fictional; do not treat its addresses as a real deployment.	auf ein Edge-Netzwerk verweist, behalten Sie zunächst die Domainbeobachtung. Verknüpfen Sie sie erst nach Prüfung der Hosting- oder DNS-Konfiguration mit einem Server. Das Beispiel ist fiktiv; seine Adressen beschreiben keine reale Bereitstellung.
+server inventory guide	Leitfaden zum Serverinventar
+server inventory workflow	Arbeitsablauf für das Serverinventar
+spreadsheet import guide	Leitfaden zum Tabellenimport
+tags and custom fields guide	Leitfaden zu Tags und eigenen Feldern
+to request a private contact route. Do not post payment details or other sensitive information publicly.	um einen privaten Kontaktweg anzufragen. Veröffentlichen Sie keine Zahlungsdaten oder anderen vertraulichen Informationen.
+to try the import without using real infrastructure data.	um den Import ohne echte Infrastrukturinformationen zu testen.
+without including sensitive information.	ohne vertrauliche Informationen anzugeben.
