@@ -592,8 +592,24 @@ mod tests {
         let release = parse_release(include_bytes!("../website/release.json"))
             .expect("checked release manifest");
         assert_eq!(release.version, CURRENT);
-        assert_eq!(release.packages.len(), 5);
-        assert!(release.packages.iter().all(|package| package.platform != "macos"));
+        let expected = [
+            ("windows", "exe"),
+            ("linux", "deb"),
+            ("linux", "rpm"),
+            ("linux", "appimage"),
+        ];
+        assert_eq!(release.packages.len(), expected.len());
+        for (platform, format) in expected {
+            assert!(release.packages.iter().any(|package| {
+                package.platform == platform && package.format == format && package.arch == "x86_64"
+            }));
+        }
+        assert!(
+            release
+                .packages
+                .iter()
+                .all(|package| package.platform != "macos")
+        );
     }
 
     #[test]
