@@ -591,8 +591,9 @@ mod tests {
     fn published_manifest_is_readable_and_never_advertises_an_unbuilt_version() {
         let release = parse_release(include_bytes!("../website/release.json"))
             .expect("checked release manifest");
-        assert_eq!(release.packages.len(), 6);
-        assert!(!newer(&release.version, CURRENT));
+        assert_eq!(release.version, CURRENT);
+        assert_eq!(release.packages.len(), 5);
+        assert!(release.packages.iter().all(|package| package.platform != "macos"));
     }
 
     #[test]
