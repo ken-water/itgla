@@ -9,27 +9,27 @@
     {
       "name": "itgla-v0.6.7-linux-x86_64.AppImage",
       "bytes": 16869880,
-      "sha256": "7ec1068298744db55f2dcf65e361448a831634ceb9881713f10a475720209703"
+      "sha256": "775216730dfa09a9e97b1403661cb1e89462efaf8fdc4275eb266ea720effb3a"
     },
     {
       "name": "itgla-v0.6.7-linux-x86_64.deb",
-      "bytes": 13470142,
-      "sha256": "c367ab99d1b5d64e2b37bac26b70f4a5245df72e081219b8c061ed931c8c89d1"
+      "bytes": 13469688,
+      "sha256": "769be9a105e639b02c01943335b2594febd48355e4580bfe5f629d4d089cf7db"
     },
     {
       "name": "itgla-v0.6.7-linux-x86_64.rpm",
-      "bytes": 17729790,
-      "sha256": "a285595a1964af6105b0a88369e4e4b757ce3195c4c8083cb784e5f0768cabc3"
+      "bytes": 17729726,
+      "sha256": "71328520fcd740507651b27bdf24f28faa3e45f4a1306624ba4796819b4e4ebc"
     },
     {
       "name": "itgla-v0.6.7-windows-x86_64-setup.exe",
-      "bytes": 10660797,
-      "sha256": "421018e1ca413b151fe9d3235a6e8ec017e881d15d983224676b34b1bf5092f8"
+      "bytes": 10661172,
+      "sha256": "3057d72ac4d5515d8f836b495e025c5d05386d4b0a25ff95462b8b6a886e593a"
     },
     {
       "name": "itgla-v0.6.7-windows-x86_64.zip",
-      "bytes": 15120619,
-      "sha256": "a19dc5aa6ca4273696f7ba20148d058b92f6db77f185943728882b756ce5f411"
+      "bytes": 15120579,
+      "sha256": "fb1ca0aa9070bf1e543311d784576a37334f2809f1e9144d6cc6b08da165954e"
     }
   ]
 }
