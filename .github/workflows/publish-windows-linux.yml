@@ -1,0 +1,103 @@
+name: Publish verified Windows and Linux packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing draft release and immutable source tag
+        required: true
+        type: string
+        default: v0.6.7
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-publication-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [windows, linux]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.release_tag }}
+      - name: Validate immutable source and draft destination
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="$(cargo metadata --locked --no-deps --format-version 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["packages"][0]["version"])')"
+          test "v$version" = "$RELEASE_TAG"
+          test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = true
+          git rev-parse HEAD
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y build-essential pkg-config libfontconfig1-dev libxkbcommon-dev libx11-dev libxcb1-dev libxrandr-dev libxi-dev libxcursor-dev libxinerama-dev libxkbcommon-x11-0 libxcb-shape0 libxcb-xfixes0 python3 python3-pil fonts-dejavu-core binutils rpm file patchelf squashfs-tools curl wget desktop-file-utils librsvg2-bin libfuse2 xvfb xauth gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 nsis imagemagick zip
+          rustup toolchain install 1.92.0 --profile minimal
+          rustup default 1.92.0
+          rustup target add x86_64-pc-windows-gnu
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: desktop-${{ runner.os }}-${{ matrix.platform }}-${{ hashFiles('Cargo.lock') }}
+      - name: Build and inspect Windows packages
+        if: matrix.platform == 'windows'
+        run: |
+          bash scripts/package-windows.sh
+          version="${{ inputs.release_tag }}"
+          python3 scripts/verify-release-packages.py dist --version "${version#v}" --platform windows --write-manifest
+      - name: Build and inspect Linux packages
+        if: matrix.platform == 'linux'
+        run: |
+          cargo install cargo-packager --locked --version 0.11.8
+          bash scripts/package-linux-installers.sh
+          version="${{ inputs.release_tag }}"
+          python3 scripts/verify-release-packages.py dist --version "${version#v}" --platform linux --write-manifest
+          mkdir -p "$RUNNER_TEMP/itgla-smoke"
+          set +e
+          ITGLA_DATA_DIR="$RUNNER_TEMP/itgla-smoke" SLINT_BACKEND=winit-software timeout 12s xvfb-run -a target/release/itgla > "$RUNNER_TEMP/itgla-launch.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/itgla-launch.log"
+          test "$status" = 124
+          test -s "$RUNNER_TEMP/itgla-smoke/itgla.db"
+      - name: Normalize and verify checksums
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          python3 scripts/verify-release-packages.py dist --version "${RELEASE_TAG#v}" --platform "$PLATFORM" --write-manifest
+          python3 - <<'PY'
+          import pathlib
+          for manifest in pathlib.Path('dist').glob('sha256sums-*'):
+              for line in manifest.read_text().splitlines():
+                  digest, name = line.split(None, 1)
+                  (manifest.parent / (name + '.sha256')).write_text(digest + '  ' + name + '\n')
+          PY
+          (cd dist && sha256sum -c "sha256sums-$PLATFORM")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+      - name: Upload only to draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = true
+          gh release upload "$RELEASE_TAG" dist/* --clobber
