@@ -16,6 +16,18 @@ The official website is a dependency-free static site under `website/`. Windows 
 
 ## Desktop update manifest and optional reports
 
+### Local Windows/Linux 0.6.7 publication — 2026-12-31
+
+Published `v0.6.7-local-20261231-dafc100196` to `https://itgla.com/downloads.html` from locally built and verified Windows EXE/ZIP and Linux DEB/RPM/AppImage packages. No GitHub-built binary was used, and no GitHub Release was published. The mistakenly added Windows/Linux build workflow and unpublished GitHub draft were removed. Networking used the user-selected local proxy `127.0.0.1:5670`.
+
+The candidate archive SHA-256 is `562a51f17f94a778e1752203e82e171f2303d023f222c42666bff42cedd07e12`. All 143 uploaded chunks and the reassembled archive were verified. The production root is `/var/www/itgla-site/releases/v0.6.7-local-20261231-dafc100196`; the previous root `/var/www/itgla-site/releases/de-20261218-2611df1830` and verified static backup `/var/backups/itgla/v0.6.7-local-20261231-dafc100196` remain available for rollback. All historical downloads were retained.
+
+The desktop manifest now advertises only the four 0.6.7 Windows/Linux installer formats. The portable ZIP is also available on the download page. macOS ARM64 and Intel packages explicitly remain at 0.6.6, recorded separately in `website/macos-release.json`. The server verified all five new public downloads by fetching their actual HTTPS bytes and matching SHA-256 against `sha256sums`; all six manifest package HEAD responses and sizes passed, including both existing macOS downloads.
+
+Local website regression: 74 passed. Locale contracts: 6 passed. SEO, footer, plan, language and platform-scoped manifest checks passed. The Rust current-manifest regression passed with the explicit four-format Windows/Linux scope. Candidate and public browser checks confirmed the French download page, German/French manual choice persistence and mobile presentation. The French mobile download page has a one-pixel layout overflow in the synthetic 390-pixel viewport; controls and text remained usable. No physical-device, native editorial or legal-review claim is added.
+
+Nginx syntax, public health, English/German/French pages, download pages, sitemap, llms and admin entry passed. No analytics database, backend process, DNS, TLS configuration or VeloWrite vhost was changed. Detailed local receipts are in ignored `output/official-v0.6.7/` and browser captures in `output/playwright/`. Exact package sizes/hashes remain in `docs/releases/v0.6.7-packages.json`.
+
 ### English/German static-site release — 2026-12-18
 
 Published `de-20261218-2611df1830` from the verified working-tree website artifact with content SHA-256 `2611df18304b3324c2c747f414d9efd81c3f3f17325b1442bde2698333b5b0e4` and archive SHA-256 `9e965262197a03f2a479ac861e4b65a46610cbe21b21e6d9bf5db7f8bba6193d`. The production root is `/var/www/itgla-site/releases/de-20261218-2611df1830`; previous root `/var/www/itgla-site/releases/seo-9a05ae7` is retained for rollback. A verified static backup is `/var/backups/itgla/de-20261218-2611df1830`. The separate release marker is `website-release.json`; desktop `release.json` stays byte-identical at 0.6.6. All six immutable packages returned HTTP 200 with their existing sizes. Local regression passed 67 tests; the candidate browser smoke and live HTTPS/browser checks passed in English and German. No backend restart, Nginx configuration, analytics schema, database, DNS, auth session, desktop package or download changed. The detailed receipt and browser evidence are in ignored local artifacts under `output/website-de-release/`.
