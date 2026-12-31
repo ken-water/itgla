@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "version": "0.6.6",
+  "packages": [
+    {
+      "platform": "macos",
+      "arch": "aarch64",
+      "format": "dmg",
+      "url": "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-arm64.dmg",
+      "size": 13352316,
+      "sha256": "6d5b809d4c972fdc82c2c05ad50119b5914bee0b14ed7af10dc9a2c332ca2421"
+    },
+    {
+      "platform": "macos",
+      "arch": "x86_64",
+      "format": "dmg",
+      "url": "https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-x86_64.dmg",
+      "size": 14302808,
+      "sha256": "659a35d27956b1e3f8927b06658325bc70fc6ef2a3f9b0932f758b0f138bb96a"
+    }
+  ]
+}

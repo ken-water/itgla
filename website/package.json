@@ -1,7 +1,7 @@
 {
   "name": "itgla-website",
   "private": true,
-  "version": "0.6.6",
+  "version": "0.6.7",
   "scripts": {
     "test": "npm run test:language && npm run test:localization && npm run test:footer && npm run test:plans && npm run test:seo && playwright test",
     "test:localization": "python ../scripts/test_localization.py",
