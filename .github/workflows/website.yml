@@ -54,7 +54,7 @@ jobs:
               if hashlib.sha256(data).hexdigest() != digest:
                   raise SystemExit('Portable ZIP checksum mismatch')
               (directory / name).write_bytes(data)
-          # macOS intentionally stays on its last locally recorded release.
+          # Verify macOS download metadata as well as the unified update manifest.
           legacy = json.loads(pathlib.Path('macos-release.json').read_text())
           for package in legacy['packages']:
               with urllib.request.urlopen(package['url'], timeout=120) as response:

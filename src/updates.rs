@@ -593,23 +593,19 @@ mod tests {
             .expect("checked release manifest");
         assert_eq!(release.version, CURRENT);
         let expected = [
-            ("windows", "exe"),
-            ("linux", "deb"),
-            ("linux", "rpm"),
-            ("linux", "appimage"),
+            ("windows", "x86_64", "exe"),
+            ("linux", "x86_64", "deb"),
+            ("linux", "x86_64", "rpm"),
+            ("linux", "x86_64", "appimage"),
+            ("macos", "aarch64", "dmg"),
+            ("macos", "x86_64", "dmg"),
         ];
         assert_eq!(release.packages.len(), expected.len());
-        for (platform, format) in expected {
+        for (platform, arch, format) in expected {
             assert!(release.packages.iter().any(|package| {
-                package.platform == platform && package.format == format && package.arch == "x86_64"
+                package.platform == platform && package.format == format && package.arch == arch
             }));
         }
-        assert!(
-            release
-                .packages
-                .iter()
-                .all(|package| package.platform != "macos")
-        );
     }
 
     #[test]

@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "0.6.7",
   "download_url": "https://itgla.com/downloads.html",
-  "summary": "ITGLA 0.6.7 adds German and French presentation, direct SSH access and an optional local server/container operations console. Windows/Linux only; macOS remains on 0.6.6. Operations require Python 3.10+ and OpenSSH. Back up your workspace before upgrading.",
+  "summary": "English, German and French desktop support for Windows, Linux and macOS. Back up your workspace before upgrading.",
   "packages": [
     {
       "platform": "windows",
@@ -35,6 +35,22 @@
       "url": "https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-linux-x86_64.AppImage",
       "size": 16869880,
       "sha256": "775216730dfa09a9e97b1403661cb1e89462efaf8fdc4275eb266ea720effb3a"
+    },
+    {
+      "platform": "macos",
+      "arch": "aarch64",
+      "format": "dmg",
+      "url": "https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-arm64.dmg",
+      "size": 13502253,
+      "sha256": "4e66ecf2d96ade3fbc21d3e9b914e10d465bcaeb4617bb021b738512731a2523"
+    },
+    {
+      "platform": "macos",
+      "arch": "x86_64",
+      "format": "dmg",
+      "url": "https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-x86_64.dmg",
+      "size": 14455976,
+      "sha256": "634a60fea240565e0819561c04b776ab9481f503347c5d2d6e3faeff7313ffb3"
     }
   ]
 }

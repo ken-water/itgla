@@ -29,3 +29,5 @@
 
 - Windows/Linux 安装包仅在本地构建并上传官网；GitHub 用于代码存储，不用 GitHub runner 构建这两个平台。
 - 外部网络异常时使用本地代理 `127.0.0.1:5670`。
+- macOS DMG 允许使用 GitHub Actions，仅手动触发 ARM64 和 Intel 两个 DMG 构建。Windows/Linux 仍仅在本地构建。
+- 为节省额度，官网及其他工作流不要因 push/PR 自动触发；检查和验收在本地执行。DMG 使用 Actions artifact 交付后上传官网，不创建 GitHub Release。

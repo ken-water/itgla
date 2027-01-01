@@ -95,12 +95,12 @@ test("download page exposes current verified artifacts", async ({ page, request 
     "itgla-v0.6.7-linux-x86_64.deb",
     "itgla-v0.6.7-linux-x86_64.rpm",
     "itgla-v0.6.7-linux-x86_64.AppImage",
-    "itgla-v0.6.6-macos-arm64.dmg",
-    "itgla-v0.6.6-macos-x86_64.dmg",
+    "itgla-v0.6.7-macos-arm64.dmg",
+    "itgla-v0.6.7-macos-x86_64.dmg",
     "sha256sums",
   ];
   for (const artifact of artifacts) {
-    const response = await request.head(`${process.env.ITGLA_RELEASE_ORIGIN || ""}/downloads/v${artifact.includes("macos") ? "0.6.6" : "0.6.7"}/${artifact}`);
+    const response = await request.head(`${process.env.ITGLA_RELEASE_ORIGIN || ""}/downloads/v0.6.7/${artifact}`);
     expect(response.ok(), `${artifact} should be downloadable`).toBeTruthy();
     expect(Number(response.headers()["content-length"] ?? 0), `${artifact} should not be empty`).toBeGreaterThan(0);
   }
@@ -329,7 +329,7 @@ for (const viewport of viewports) {
     await page.goto("/downloads.html");
     for (const [label, arch] of [["Apple silicon", "arm64"], ["Intel", "x86_64"]]) {
       await expect(page.getByRole("heading", { name: `macOS 14+ \u00b7 ${label}`, exact: true })).toBeVisible();
-      await expect(page.getByRole("link", { name: `Download ${label} DMG`, exact: true })).toHaveAttribute("href", `https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-${arch}.dmg`);
+      await expect(page.getByRole("link", { name: `Download ${label} DMG`, exact: true })).toHaveAttribute("href", `https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-${arch}.dmg`);
     }
     const downloads = page.locator(".package-row a");
     await expect(downloads).toHaveCount(7);

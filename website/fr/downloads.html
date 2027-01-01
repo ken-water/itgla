@@ -80,11 +80,11 @@
         </article>
 
         <article class="platform-card mac-platform" id="macos">
-          <header class="platform-card-heading"><img class="platform-icon" src="/assets/platform-macos.svg" width="32" height="32" alt=""><p class="platform-label">MACOS 14+</p><h2>Mac</h2><p>macOS reste en version 0.6.6.</p><p>Choisissez le type de puce affiché dans le menu Pomme &gt; À propos de ce Mac.</p></header>
+          <header class="platform-card-heading"><img class="platform-icon" src="/assets/platform-macos.svg" width="32" height="32" alt=""><p class="platform-label">MACOS 14+</p><h2>Mac</h2><p>macOS 0.6.7 inclut l’anglais, l’allemand et le français.</p><p>Choisissez le type de puce affiché dans le menu Pomme &gt; À propos de ce Mac.</p></header>
           <p class="package-note"><strong>Non signé et non notarié.</strong> macOS peut bloquer le premier lancement. Vérifiez la source et le hachage, puis suivez les conseils d'Apple si vous choisissez de l'ouvrir. Métadonnées uniquement ; aucune information d'identification de service protégée.</p>
           <div class="package-list mac-packages">
-            <section class="package-row" id="mac-arm"><h3>macOS 14+ · Silicium Apple</h3><div><strong>Silicium Apple</strong><span>DMG · arm64 · 13.4 MB</span><small>Apple M1, M2, M3 et versions ultérieures</small></div><a class="button button-dark" href="https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-arm64.dmg">Télécharger Apple Silicon DMG</a></section>
-            <section class="package-row" id="mac-intel"><h3>macOS 14+ · Intel</h3><div><strong>Intel</strong><span>DMG · x86_64 · 14.3 MB</span><small>Processeur Intel</small></div><a class="button button-light" href="https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-x86_64.dmg">Télécharger Intel DMG</a></section>
+            <section class="package-row" id="mac-arm"><h3>macOS 14+ · Silicium Apple</h3><div><strong>Silicium Apple</strong><span>DMG · arm64 · 13.5 MB</span><small>Apple M1, M2, M3 et versions ultérieures</small></div><a class="button button-dark" href="https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-arm64.dmg">Télécharger Apple Silicon DMG</a></section>
+            <section class="package-row" id="mac-intel"><h3>macOS 14+ · Intel</h3><div><strong>Intel</strong><span>DMG · x86_64 · 14.5 MB</span><small>Processeur Intel</small></div><a class="button button-light" href="https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-x86_64.dmg">Télécharger Intel DMG</a></section>
           </div>
           <a class="inline-guide" href="#verify-macos">Étapes de vérification macOS</a>
         </article>
@@ -95,7 +95,7 @@
         <div class="verify-guides">
           <details id="verify-windows"><summary>Windows · PowerShell</summary><p>Calculez le hachage de votre EXE téléchargé :</p><pre><code>Get-FileHash .\itgla-v0.6.7-windows-x86_64-setup.exe -Algorithm SHA256</code></pre><p>Comparez-le avec la ligne du même nom de fichier dans <code>sha256sums</code>. Utilisez plutôt le nom de fichier ZIP si vous avez choisi l'archive portable.</p></details>
           <details id="verify-linux"><summary>Linux · Terminal</summary><pre><code>sha256sum --ignore-missing -c sha256sums</code></pre><p>Exécutez ceci dans le dossier de téléchargement. Votre package téléchargé doit signaler <code>OK</code>; les fichiers que vous n'avez pas téléchargés sont ignorés.</p></details>
-          <details id="verify-macos"><summary>macOS · Terminal</summary><pre><code>shasum -a 256 itgla-v0.6.6-macos-arm64.dmg</code></pre><p>Comparez avec le même nom de fichier dans <a href="https://itgla.com/downloads/v0.6.6/sha256sums">macOS 0.6.6 sha256sums</a>. Pour Intel, remplacez <code>arm64</code> avec <code>x86_64</code>.</p></details>
+          <details id="verify-macos"><summary>macOS · Terminal</summary><pre><code>shasum -a 256 itgla-v0.6.7-macos-arm64.dmg</code></pre><p>Comparez avec le même nom de fichier dans <a href="https://itgla.com/downloads/v0.6.7/sha256sums">macOS 0.6.7 sha256sums</a>. Pour Intel, remplacez <code>arm64</code> avec <code>x86_64</code>.</p></details>
         </div>
       </section>
       <p class="account-boundary">Bureau local gratuit. Aucun compte requis. <a href="/fr/getting-started.html">Mise en route</a> · <a href="/fr/plans.html">Limites du plan</a>. La présentation, la recherche globale, les rappels de date d'enregistrement, la récupération de sauvegarde et le transfert de métadonnées sont inclus dans ces packages 0.6.7.</p>

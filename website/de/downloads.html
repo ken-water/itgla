@@ -80,11 +80,11 @@
         </article>
 
         <article class="platform-card mac-platform" id="macos">
-          <header class="platform-card-heading"><img class="platform-icon" src="/assets/platform-macos.svg" width="32" height="32" alt=""><p class="platform-label">MACOS 14+</p><h2>Mac</h2><p>macOS bleibt auf Version 0.6.6.</p><p>Wählen Sie den Chiptyp unter Apple-Menü &gt; Über diesen Mac.</p></header>
+          <header class="platform-card-heading"><img class="platform-icon" src="/assets/platform-macos.svg" width="32" height="32" alt=""><p class="platform-label">MACOS 14+</p><h2>Mac</h2><p>macOS 0.6.7 enthält Englisch, Deutsch und Französisch.</p><p>Wählen Sie den Chiptyp unter Apple-Menü &gt; Über diesen Mac.</p></header>
           <p class="package-note"><strong>Nicht signiert und nicht notarisiert.</strong> macOS kann den ersten Start blockieren. Prüfen Sie Quelle und Prüfsumme und befolgen Sie bei Bedarf Apples Anleitung. Nur Metadaten; keine geschützten Dienstzugangsdaten.</p>
           <div class="package-list mac-packages">
-            <section class="package-row" id="mac-arm"><h3>macOS 14+ · Apple Silicon</h3><div><strong>Apple Silicon</strong><span>DMG · arm64 · 13.4 MB</span><small>Apple M1, M2, M3 und neuer</small></div><a class="button button-dark" href="https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-arm64.dmg">DMG für Apple silicon herunterladen</a></section>
-            <section class="package-row" id="mac-intel"><h3>macOS 14+ · Intel</h3><div><strong>Intel</strong><span>DMG · x86_64 · 14.3 MB</span><small>Intel-Prozessor</small></div><a class="button button-light" href="https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-x86_64.dmg">DMG für Intel herunterladen</a></section>
+            <section class="package-row" id="mac-arm"><h3>macOS 14+ · Apple Silicon</h3><div><strong>Apple Silicon</strong><span>DMG · arm64 · 13.5 MB</span><small>Apple M1, M2, M3 und neuer</small></div><a class="button button-dark" href="https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-arm64.dmg">DMG für Apple silicon herunterladen</a></section>
+            <section class="package-row" id="mac-intel"><h3>macOS 14+ · Intel</h3><div><strong>Intel</strong><span>DMG · x86_64 · 14.5 MB</span><small>Intel-Prozessor</small></div><a class="button button-light" href="https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-x86_64.dmg">DMG für Intel herunterladen</a></section>
           </div>
           <a class="inline-guide" href="#verify-macos">Prüfschritte für macOS</a>
         </article>
@@ -95,7 +95,7 @@
         <div class="verify-guides">
           <details id="verify-windows"><summary>Windows · PowerShell</summary><p>Berechnen Sie die Prüfsumme der heruntergeladenen EXE:</p><pre><code>Get-FileHash .\itgla-v0.6.7-windows-x86_64-setup.exe -Algorithm SHA256</code></pre><p>Vergleichen Sie sie mit der Zeile desselben Dateinamens in <code>sha256sums</code>. Bei einem portablen Archiv verwenden Sie stattdessen den ZIP-Dateinamen.</p></details>
           <details id="verify-linux"><summary>Linux · Terminal</summary><pre><code>sha256sum --ignore-missing -c sha256sums</code></pre><p>Führen Sie dies im Downloadordner aus. Das heruntergeladene Paket muss Folgendes melden: <code>OK</code>; nicht heruntergeladene Dateien werden übersprungen.</p></details>
-          <details id="verify-macos"><summary>macOS · Terminal</summary><pre><code>shasum -a 256 itgla-v0.6.6-macos-arm64.dmg</code></pre><p>Vergleichen Sie mit demselben Dateinamen in <a href="https://itgla.com/downloads/v0.6.6/sha256sums">macOS 0.6.6 sha256sums</a>. Für Intel ersetzen Sie <code>arm64</code> durch <code>x86_64</code>.</p></details>
+          <details id="verify-macos"><summary>macOS · Terminal</summary><pre><code>shasum -a 256 itgla-v0.6.7-macos-arm64.dmg</code></pre><p>Vergleichen Sie mit demselben Dateinamen in <a href="https://itgla.com/downloads/v0.6.7/sha256sums">macOS 0.6.7 sha256sums</a>. Für Intel ersetzen Sie <code>arm64</code> durch <code>x86_64</code>.</p></details>
         </div>
       </section>
       <p class="account-boundary">Kostenlose lokale Desktop-App. Kein Konto erforderlich. <a href="/de/getting-started.html">Erste Schritte</a> · <a href="/de/plans.html">Funktionsumfang</a>. Übersicht, globale Suche, erfasste Terminerinnerungen, Sicherungswiederherstellung und Metadatenübergabe sind in diesen 0.6.7-Paketen enthalten.</p>

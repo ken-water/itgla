@@ -2,9 +2,11 @@
   "version": "0.6.7",
   "platforms": [
     "windows-x86_64",
-    "linux-x86_64"
+    "linux-x86_64",
+    "macos-arm64",
+    "macos-x86_64"
   ],
-  "macos": "Not built for this release; 0.6.6 remains available",
+  "macos": "Two GitHub DMG builds; both bundle English, German and French; unsigned and not notarized.",
   "packages": [
     {
       "name": "itgla-v0.6.7-linux-x86_64.AppImage",
@@ -20,6 +22,16 @@
       "name": "itgla-v0.6.7-linux-x86_64.rpm",
       "bytes": 17729726,
       "sha256": "71328520fcd740507651b27bdf24f28faa3e45f4a1306624ba4796819b4e4ebc"
+    },
+    {
+      "name": "itgla-v0.6.7-macos-arm64.dmg",
+      "bytes": 13502253,
+      "sha256": "4e66ecf2d96ade3fbc21d3e9b914e10d465bcaeb4617bb021b738512731a2523"
+    },
+    {
+      "name": "itgla-v0.6.7-macos-x86_64.dmg",
+      "bytes": 14455976,
+      "sha256": "634a60fea240565e0819561c04b776ab9481f503347c5d2d6e3faeff7313ffb3"
     },
     {
       "name": "itgla-v0.6.7-windows-x86_64-setup.exe",

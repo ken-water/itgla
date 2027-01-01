@@ -16,6 +16,18 @@ The official website is a dependency-free static site under `website/`. Windows 
 
 ## Desktop update manifest and optional reports
 
+### Website, platform analytics and macOS 0.6.7 — 2027-01-01
+
+The multilingual design/readability improvements and authenticated download platform reports were published to `/var/www/itgla-site/releases/design-platform-20270101`, with backend `/opt/itgla-analytics-releases/platform-20270101`. The final download update is `/var/www/itgla-site/releases/macos-067-20270101`. Rollback roots and backups remain under `/var/backups/itgla/platform-20270101` and `/var/backups/itgla/macos-067-20270101`; the former includes a verified custom-format analytics database backup. Existing VeloWrite service, credentials, Nginx virtual hosts, DNS and TLS were preserved.
+
+macOS ARM64 and Intel 0.6.7 DMGs, each bundling English/German/French, were built by manual GitHub runs `53109120689` and `53109128236` from immutable source commit `26a05b8`. Both passed architecture and `hdiutil` verification. GitHub artifact archive digests, local DMG hashes and server artifact/DMG hashes matched. The official host fetched the authorized artifacts directly after local upload timeouts; credentials were transmitted only through encrypted stdin, never persisted or printed. No GitHub Release was created. Both DMGs remain unsigned and not notarized; native Mac install/use acceptance remains open.
+
+The unified update manifest now contains all six verified installers; the portable Windows ZIP is the seventh download. The official host checked all seven against the combined `sha256sums`, HEAD-checked installer sizes and downloaded both new DMGs through public HTTPS to verify hashes. Both macOS entries now advertise 0.6.7. Historical 0.6.6 files remain available.
+
+The Downloads analytics tab has platform, architecture and format totals plus UTC daily trends, derived from existing retained events/daily facts. Success, failure, partial and cancelled requests remain distinct. Authenticated report checks passed for 7/30/90/365 days; unauthenticated access returns 401. No schema or dependency change was needed. Local verification passed 78 browser regressions, 24 backend tests with all database integrations enabled and the Rust complete-manifest regression. Detailed receipts and logs remain in ignored `output/platform-release-20270101/`.
+
+Only the two DMG jobs ran for this publication. Website CI now requires manual dispatch, preventing push/PR consumption of Actions quota. Windows/Linux remain local builds; only macOS DMGs use GitHub runners.
+
 ### Local Windows/Linux 0.6.7 publication — 2026-12-31
 
 Published `v0.6.7-local-20261231-dafc100196` to `https://itgla.com/downloads.html` from locally built and verified Windows EXE/ZIP and Linux DEB/RPM/AppImage packages. No GitHub-built binary was used, and no GitHub Release was published. The mistakenly added Windows/Linux build workflow and unpublished GitHub draft were removed. Networking used the user-selected local proxy `127.0.0.1:5670`.

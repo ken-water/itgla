@@ -75,11 +75,11 @@
         </article>
 
         <article class="platform-card mac-platform" id="macos">
-          <header class="platform-card-heading"><img class="platform-icon" src="/assets/platform-macos.svg" width="32" height="32" alt="" /><p class="platform-label">MACOS 14+</p><h2>Mac</h2><p>macOS remains on version 0.6.6.</p><p>Choose the chip type shown in Apple menu &gt; About This Mac.</p></header>
+          <header class="platform-card-heading"><img class="platform-icon" src="/assets/platform-macos.svg" width="32" height="32" alt="" /><p class="platform-label">MACOS 14+</p><h2>Mac</h2><p>macOS 0.6.7 includes English, German and French.</p><p>Choose the chip type shown in Apple menu &gt; About This Mac.</p></header>
           <p class="package-note"><strong>Unsigned and not notarized.</strong> macOS may block first launch. Verify the source and hash, then follow Apple's guidance if you choose to open it. Metadata only; no protected service credentials.</p>
           <div class="package-list mac-packages">
-            <section class="package-row" id="mac-arm"><h3>macOS 14+ · Apple silicon</h3><div><strong>Apple silicon</strong><span>DMG · arm64 · 13.4 MB</span><small>Apple M1, M2, M3 and later</small></div><a class="button button-dark" href="https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-arm64.dmg">Download Apple silicon DMG</a></section>
-            <section class="package-row" id="mac-intel"><h3>macOS 14+ · Intel</h3><div><strong>Intel</strong><span>DMG · x86_64 · 14.3 MB</span><small>Intel processor</small></div><a class="button button-light" href="https://itgla.com/downloads/v0.6.6/itgla-v0.6.6-macos-x86_64.dmg">Download Intel DMG</a></section>
+            <section class="package-row" id="mac-arm"><h3>macOS 14+ · Apple silicon</h3><div><strong>Apple silicon</strong><span>DMG · arm64 · 13.5 MB</span><small>Apple M1, M2, M3 and later</small></div><a class="button button-dark" href="https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-arm64.dmg">Download Apple silicon DMG</a></section>
+            <section class="package-row" id="mac-intel"><h3>macOS 14+ · Intel</h3><div><strong>Intel</strong><span>DMG · x86_64 · 14.5 MB</span><small>Intel processor</small></div><a class="button button-light" href="https://itgla.com/downloads/v0.6.7/itgla-v0.6.7-macos-x86_64.dmg">Download Intel DMG</a></section>
           </div>
           <a class="inline-guide" href="#verify-macos">macOS verification steps</a>
         </article>
@@ -90,7 +90,7 @@
         <div class="verify-guides">
           <details id="verify-windows"><summary>Windows · PowerShell</summary><p>Calculate the hash of your downloaded EXE:</p><pre><code>Get-FileHash .\itgla-v0.6.7-windows-x86_64-setup.exe -Algorithm SHA256</code></pre><p>Compare it with the line for the same filename in <code>sha256sums</code>. Use the ZIP filename instead if you chose the portable archive.</p></details>
           <details id="verify-linux"><summary>Linux · Terminal</summary><pre><code>sha256sum --ignore-missing -c sha256sums</code></pre><p>Run this in the download folder. Your downloaded package must report <code>OK</code>; files you did not download are skipped.</p></details>
-          <details id="verify-macos"><summary>macOS · Terminal</summary><pre><code>shasum -a 256 itgla-v0.6.6-macos-arm64.dmg</code></pre><p>Compare with the same filename in <a href="https://itgla.com/downloads/v0.6.6/sha256sums">macOS 0.6.6 sha256sums</a>. For Intel, replace <code>arm64</code> with <code>x86_64</code>.</p></details>
+          <details id="verify-macos"><summary>macOS · Terminal</summary><pre><code>shasum -a 256 itgla-v0.6.7-macos-arm64.dmg</code></pre><p>Compare with the same filename in <a href="https://itgla.com/downloads/v0.6.7/sha256sums">macOS 0.6.7 sha256sums</a>. For Intel, replace <code>arm64</code> with <code>x86_64</code>.</p></details>
         </div>
       </section>
       <p class="account-boundary">Free local desktop. No account required. <a href="/getting-started.html">Getting started</a> · <a href="/plans.html">Plan boundaries</a>. Overview, global search, recorded-date reminders, backup recovery and metadata handover are included in these 0.6.7 packages.</p>

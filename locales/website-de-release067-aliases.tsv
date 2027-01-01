@@ -20,3 +20,4 @@ macOS remains on version 0.6.6.	macOS bleibt auf Version 0.6.6.
 macOS 0.6.6 sha256sums	macOS 0.6.6 sha256sums
 New in 0.6.7	Neu in 0.6.7
 English, German and French presentation, direct SSH access and an optional local server/container operations console. Operations require Python 3.10+ and OpenSSH.	Englische, deutsche und französische Oberfläche, direkter SSH-Zugriff und eine optionale lokale Operationskonsole für Server und Container. Operations benötigen Python 3.10+ und OpenSSH.
+macOS 0.6.7 includes English, German and French.	macOS 0.6.7 enthält Englisch, Deutsch und Französisch.
