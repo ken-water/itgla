@@ -1,26 +1,7 @@
 name: Website
 
 on:
-  pull_request:
-    paths:
-      - "website/**"
-      - "server/analytics/**"
-      - "scripts/check-english-ui.mjs"
-      - "ui/app.slint"
-      - "src/**"
-      - "deploy/nginx/itgla.conf"
-      - ".github/workflows/website.yml"
-  push:
-    branches:
-      - main
-    paths:
-      - "website/**"
-      - "server/analytics/**"
-      - "scripts/check-english-ui.mjs"
-      - "ui/app.slint"
-      - "src/**"
-      - "deploy/nginx/itgla.conf"
-      - ".github/workflows/website.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read

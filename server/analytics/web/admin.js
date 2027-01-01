@@ -424,6 +424,27 @@ async function loadDashboard() {
   } else if (selected === "traffic") {
     tasks.push(section("/countries", "Countries", ["country-summary", "country-trend"], (data) => renderCountrySummary("country-summary", data.summary), (data) => renderCountryTrend("country-trend", data.daily)));
   } else if (selected === "downloads") {
+    tasks.push(section("/download-platforms", "Download platforms", ["download-platform-summary", "download-platform-trend"], (data) => {
+      element("download-platform-summary").innerHTML = table(data.summary, [
+        ["Platform", "platform"], ["Architecture", "architecture"], ["Format", "format"],
+        ["Successful requests", "downloads", formatNumber, "numeric"],
+        ["Failed requests", "failures", formatNumber, "numeric"],
+        ["Partial / resume (206)", "partials", formatNumber, "numeric"],
+        ["Cancelled (499)", "cancelled", formatNumber, "numeric"],
+      ]);
+      const today = new Date();
+      const labels = Array.from({ length: Number(days) + 1 }, (_, index) => {
+        const date = new Date(today);
+        date.setUTCDate(date.getUTCDate() - Number(days) + index);
+        return date.toISOString().slice(0, 10);
+      });
+      const platforms = ["Windows", "macOS", "Linux", ...new Set(data.daily.filter(row => !["Windows", "macOS", "Linux"].includes(row.platform)).map(row => row.platform))];
+      const colors = ["#2563a6", "#0f7664", "#9250a5", "#946212"];
+      renderLineChart("download-platform-trend", labels, platforms.map((platform, index) => ({
+        label: platform, color: colors[index % colors.length],
+        values: labels.map(day => data.daily.filter(row => row.day === day && row.platform === platform).reduce((sum, row) => sum + Number(row.downloads), 0)),
+      })), "Daily successful package requests by platform (UTC)");
+    }));
     tasks.push(section("/client-updates", "Client upgrades", ["client-update-metrics","client-update-versions","client-update-trend"], (data) => {
       const labels={check:"Checked",offered:"Update offered",download_started:"Started download",download_verified:"Verified download",install_started:"Started installer",upgraded:"New-version startup",download_cancelled:"Cancelled download",download_failed:"Failed download"};
       const values=new Map(data.summary.map(row=>[row.event_name,row]));

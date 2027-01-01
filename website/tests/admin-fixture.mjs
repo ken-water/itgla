@@ -7,6 +7,14 @@ import { adminCredentialRedirect } from "../../server/analytics/lib.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../server/analytics/web");
 const sessionCookie = "itgla_admin_session=test-session";
 const fixtures = {
+  "/admin/api/download-platforms": {
+    summary: [
+      {platform:"Windows",architecture:"x86_64",format:"exe",downloads:12,failures:1,partials:2,cancelled:0},
+      {platform:"macOS",architecture:"ARM64",format:"dmg",downloads:4,failures:0,partials:0,cancelled:1},
+      {platform:"Linux",architecture:"x86_64",format:"deb",downloads:6,failures:0,partials:0,cancelled:0},
+    ],
+    daily: [{day:new Date().toISOString().slice(0,10),platform:"Windows",architecture:"x86_64",format:"exe",downloads:12,failures:1,partials:2,cancelled:0}],
+  },
   "/admin/api/client-updates": {days:30,summary:[],versions:[],daily:[]},
   "/admin/api/overview": { days: 30, page_views: 1284, unique_visitors: 462, downloads: 87, download_page_views: 381, download_failures: 3, errors: 3, latest_event_at: "2026-09-23T14:25:00Z" },
   "/admin/api/daily": [

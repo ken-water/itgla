@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { downloadPlatforms } from './download-platforms.mjs';
 import { fileURLToPath } from 'node:url';
 
 const connectionString = process.env.ITGLA_TEST_DATABASE_URL;
@@ -20,7 +21,7 @@ function service(file, raw = false){
     .replaceAll('coalesce(sum(event_count),0)::int', 'count(*)::int');
  }
  const body=source.slice(source.indexOf('async function overview('),source.indexOf('async function handle('));
- return new AsyncFunction('pool','ingestAccessLog','console',body+'\nreturn {overview,daily,countries,downloadCountries,pages,downloadSummary'+(body.includes('refreshDailyFacts')?',refreshDailyFacts,refreshReportSnapshots,readReportSnapshot':'')+'};')(pool,async()=>{}, {info:()=>{}});
+ return new AsyncFunction('pool','ingestAccessLog','console','downloadPlatforms',body+'\nreturn {overview,daily,countries,downloadCountries,pages,downloadSummary'+(body.includes('refreshDailyFacts')?',refreshDailyFacts,refreshReportSnapshots,readReportSnapshot':'')+'};')(pool,async()=>{}, {info:()=>{}}, downloadPlatforms);
 }
 const stable=value=>Array.isArray(value)?value.map(stable).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))):value&&typeof value==='object'&&!(value instanceof Date)?Object.fromEntries(Object.entries(value).sort().map(([k,v])=>[k,stable(v)])):value;
 try {
@@ -50,7 +51,7 @@ try {
  const repaired=await candidate.refreshDailyFacts();assert.ok(repaired.includes(historical));
  const refreshed=await candidate.refreshReportSnapshots();
  const rows=(await pool.query('select count(*)::int as count,count(distinct computed_at)::int as versions from analytics_report_snapshots')).rows[0];
- assert.equal(rows.count,32);assert.equal(rows.versions,1);
+ assert.equal(rows.count,36);assert.equal(rows.versions,1);
  const snapshot=await candidate.readReportSnapshot('overview',30);
  assert.ok(snapshot.payload.latest_event_at);assert.ok(refreshed);
  await pool.query(`create function fail_snapshot_publication() returns trigger language plpgsql as $$begin raise exception 'simulated publication failure'; end;$$`);

@@ -8,9 +8,15 @@ const targets = ["ui/app.slint", "src", "website", "server/analytics", "README.m
 const extensions = new Set([".html", ".js", ".mjs", ".md", ".rs", ".slint"]);
 const forbidden = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 const ignoredDirectories = new Set(["node_modules"]);
+const ignoredFiles = new Set([
+  "docs/website-design-proposal-20270101.md",
+  "docs/website-design-preview-20270101.html",
+  "docs/website-design-proposal-20270101.html",
+]);
 const failures = [];
 
 function scan(relativePath) {
+  if (ignoredFiles.has(relativePath.replaceAll("\\", "/"))) return;
   const absolutePath = path.join(root, relativePath);
   const stat = fs.statSync(absolutePath);
   if (stat.isDirectory()) {

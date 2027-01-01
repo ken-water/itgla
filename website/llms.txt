@@ -95,5 +95,3 @@ Reviewed against 0.6.6 on 2026-11-29. Future proposals are not shipping capabili
 - https://itgla.com/fr/handover-guide.html
 - https://itgla.com/fr/about.html
 - https://itgla.com/fr/security.html
-
-Windows and Linux downloads are version 0.6.7; macOS downloads remain version 0.6.6. Packages are built locally and published on itgla.com.

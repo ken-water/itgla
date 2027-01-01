@@ -1,0 +1,11 @@
+# Website design and platform download reports — 2027-01-01
+
+The website now uses a consistent developer-focused visual style across English, German and French, sticky navigation, a keyboard-accessible mobile menu and explicit readable contrast for dark download sections. Existing manual language selection and browser-language detection remain covered by regression tests.
+
+The authenticated analytics Downloads tab groups package responses by Windows, macOS and Linux, architecture and format, with UTC daily trends and an accessible data table. The package path determines the platform, independent of the visitor's browser OS. Successful HTTP 200 responses, failures, partial responses (206) and client cancellations (499) stay separate. Metadata and checksum requests are excluded. Counts describe requests, not completed installations. Reports derive from existing retained events and daily facts, so historical data does not need a destructive migration. No schema or dependency change is introduced.
+
+Validation: 78 browser tests passed; 24 backend tests passed against a dedicated disposable PostgreSQL database, with no skipped integration tests. This includes platform/architecture/format and outcome grouping, anonymous visitor exclusion, incremental report equivalence, atomic snapshot publication and recovery after failed publication.
+
+GitHub is used only for the two explicitly dispatched macOS DMG builds in this release. Website automation is manual to avoid spending Actions minutes on pushes and pull requests. macOS workflows upload Actions artifacts and never create or modify GitHub Releases. Windows/Linux remain locally built and published on itgla.com. Both DMG architectures must pass artifact verification before download metadata changes. The existing 0.6.6 macOS downloads remain advertised until that gate passes; no signing, notarization or native Mac acceptance is implied.
+
+The authorized production deployment stages new website/backend directories, verifies immutable downloads, keeps source backups and switches pointers atomically with health-checked rollback. Detailed receipts remain in ignored local `output/platform-release-20270101/` and restricted production backups.

@@ -1,0 +1,23 @@
+Find the service. Take the next step.	Den Dienst finden. Den nächsten Schritt machen.
+Keep businesses, servers and containers in context. Open SSH, inspect logs and build reusable tasks through the optional local operations console.	Unternehmen, Server und Container im Zusammenhang verwalten. SSH öffnen, Protokolle prüfen und wiederverwendbare Aufgaben mit der optionalen lokalen Operationskonsole erstellen.
+Local inventory. Optional operations require Python 3.10+ and OpenSSH.	Lokales Inventar. Optionale Operations benötigen Python 3.10+ und OpenSSH.
+Illustration · fictional data	Illustration · fiktive Daten
+Business / Production / edge-01	Unternehmen / Produktion / edge-01
+From a service to its running container	Vom Dienst zum laufenden Container
+Running	Läuft
+Application logs	Anwendungsprotokolle
+Illustrative layout, not a product screenshot. No commands are running.	Schematische Darstellung, kein Produkt-Screenshot. Es werden keine Befehle ausgeführt.
+Built for your daily environment	Für Ihre tägliche Umgebung
+Windows / Linux 0.6.7	Windows / Linux 0.6.7
+macOS 0.6.6	macOS 0.6.6
+Your next operation, with context.	Der nächste Arbeitsschritt im richtigen Kontext.
+Connect, inspect and review. Keep everyday operations close to the resources they belong to.	Verbinden, prüfen und nachvollziehen. Alltägliche Operations mit den zugehörigen Ressourcen verknüpfen.
+Open the right environment	Die richtige Umgebung öffnen
+Find the business and host before opening SSH. Keep production and test resources clearly identified.	Unternehmen und Host vor dem SSH-Zugriff finden. Produktions- und Testressourcen klar kennzeichnen.
+Find the container and its logs	Container und Protokolle finden
+Discover Docker or Podman containers, link them to a business, and open their shell or logs.	Docker- oder Podman-Container entdecken, einem Unternehmen zuordnen und Shell oder Protokolle öffnen.
+Keep a record of the work	Arbeitsschritte nachvollziehen
+Reuse commands and workflows with configured approval, schedules and execution history. The execution computer must stay running.	Befehle und Abläufe mit konfigurierter Freigabe, Zeitplanung und Ausführungsverlauf wiederverwenden. Der ausführende Computer muss eingeschaltet bleiben.
+View the operations guide	Operations-Anleitung ansehen
+ITGLA combines local asset records with an optional operations console. Configure SSH targets and authorize commands explicitly; it is not hosted infrastructure provisioning or a replacement for monitoring and access-control systems.	ITGLA verbindet lokale Ressourcendaten mit einer optionalen Operationskonsole. SSH-Ziele konfigurieren und Befehle ausdrücklich autorisieren; kein gehostetes Infrastruktur-Provisioning und kein Ersatz für Überwachung und Zugriffskontrolle.
+Northstar API	Northstar API

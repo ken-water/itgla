@@ -7,6 +7,7 @@ import { Pool } from "pg";
 import { adminCredentialRedirect, daysFromUrl, hash, isMeaningfulVisitor, parseLogLine, passwordDigest, publicPagePaths, safeEqual } from "./lib.mjs";
 import { saveUpdateEvent, updateSummary } from "./client-updates.mjs";
 import { reclassifyDownloads } from "./download-classification.mjs";
+import { downloadPlatforms } from "./download-platforms.mjs";
 import { lookupGeo } from "./geo.mjs";
 import { createGoogleAuth } from "./google-auth.mjs";
 import { attachPoolErrorHandler, runRetentionCleanup } from "./database-resilience.mjs";
@@ -549,6 +550,7 @@ async function refreshReportSnapshots() {
         ["daily", daily(days)],
         ["countries", countries(days)],
         ["download-countries", downloadCountries(days)],
+        ["download-platforms", downloadPlatforms(pool, days)],
         ["pages", pages(days)],
         ["events", recentEvents(days)],
         ["download-summary", downloadSummary(days)],
@@ -861,6 +863,7 @@ async function handle(request, response) {
     if (pathname === "/admin/api/daily") return sendReportSnapshot(response, "daily", days);
     if (pathname === "/admin/api/countries") return sendReportSnapshot(response, "countries", days);
     if (pathname === "/admin/api/download-countries") return sendReportSnapshot(response, "download-countries", days);
+    if (pathname === "/admin/api/download-platforms") return sendReportSnapshot(response, "download-platforms", days);
     if (pathname === "/admin/api/pages") return sendReportSnapshot(response, "pages", days);
     if (pathname === "/admin/api/events") return sendReportSnapshot(response, "events", days);
     if (pathname === "/admin/api/download-summary") return sendReportSnapshot(response, "download-summary", days);

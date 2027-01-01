@@ -17,14 +17,15 @@ for (const viewport of viewports) {
     await page.goto("/");
 
     await expect(page.locator("h1")).toHaveText("IT in a glance.");
-    await expect(page.locator(".hero-lead")).toHaveText("Know what you have. See how it connects.");
+    await expect(page.locator(".hero-lead")).toHaveText("Find the service. Take the next step.");
     await expect(page.getByRole("link", { name: "Download current release", exact: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /All platforms & checksums/ }).first()).toBeVisible();
     await expect(page.locator(".hero-product img")).toHaveJSProperty("naturalWidth", 1100);
     await expect(page.locator(".hero-product img")).toHaveAttribute("src", "/assets/itgla-overview-preview-20261122.webp");
     await expect(page.locator(".hero-product img")).toHaveAttribute("alt", /ITGLA desktop/);
     await expect(page.locator(".release-line")).toContainText("Free local desktop");
-    await expect(page.locator(".hero-note")).toContainText("ITGLA 0.6.6");
+    await expect(page.locator(".hero-note")).toContainText("Python 3.10+ and OpenSSH");
+    await expect(page.locator(".ops-preview-note")).toContainText("not a product screenshot");
     await expect(page.locator(".nav-login")).toHaveText("Log in");
     await expect(page.locator(".nav-signup")).toHaveText("Sign up");
     await expect(page.getByRole("heading", { name: "Import your table" })).toBeHidden();

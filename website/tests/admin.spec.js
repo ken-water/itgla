@@ -32,6 +32,10 @@ for (const viewport of [
     await page.getByRole("tab", { name: "Downloads" }).click();
     await expect(page.getByRole("heading", { name: "Package downloads by day" })).toBeVisible();
     await expect(page.locator("#downloads-trend > svg")).toBeVisible();
+    await expect(page.locator("#download-platform-summary tbody tr")).toHaveCount(3);
+    await expect(page.locator("#download-platform-summary")).toContainText("ARM64");
+    await expect(page.locator("#download-platform-summary")).toContainText("Linux");
+    await expect(page.locator("#download-platform-trend > svg")).toBeVisible();
     await page.getByRole("tab", { name: "Errors" }).click();
     await expect(page.getByRole("heading", { name: "Failed requests by day" })).toBeVisible();
     await expect(page.locator("#errors-trend > svg")).toBeVisible();
@@ -48,7 +52,7 @@ for (const viewport of [
 }
 
 test("analytics API rejects unauthenticated metrics", async ({ request }) => {
-  for (const name of ["overview", "download-summary", "download-events", "download-events-page"]) {
+  for (const name of ["overview", "download-summary", "download-events", "download-events-page", "download-platforms"]) {
     const response = await request.get(`${adminBase}/admin/api/${name}`);
     expect(response.status()).toBe(401);
   }
