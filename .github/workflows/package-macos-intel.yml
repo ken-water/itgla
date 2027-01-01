@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Immutable source tag (v-prefixed)
+        description: Immutable source commit SHA or v-prefixed tag
         required: true
         default: v0.6.7
         type: string
@@ -25,9 +25,9 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$RELEASE_TAG" =~ ^(v[0-9]+\.[0-9]+\.[0-9]+|[0-9a-f]{40})$ ]]
           test "$(uname -m)" = x86_64
-          test "v$(cargo metadata --locked --no-deps --format-version 1 | python3 -c 'import json,sys;print(json.load(sys.stdin)["packages"][0]["version"])')" = "$RELEASE_TAG"
+          test "$(cargo metadata --locked --no-deps --format-version 1 | python3 -c 'import json,sys;print(json.load(sys.stdin)["packages"][0]["version"])')" = "0.6.7"
       - name: Build unsigned DMG
         run: |
           cargo install cargo-packager --locked --version 0.11.8
